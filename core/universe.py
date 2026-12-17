@@ -8,8 +8,12 @@ saved to data/history/summary_latest.json so the app opens instantly).
 
 from __future__ import annotations
 
+import gzip
+import io
 import json
+import os
 from datetime import date, timedelta
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -18,9 +22,32 @@ import pandas as pd
 from .analytics import compute_screener_summaries
 from .features import all_frames
 from .rs_analytics import build_sectoral_plain_summary, classify_combined_signal, compute_universe_relative_strength
-from .storage import HIST, Storage
+from .storage import DATA_DIR, Storage
 
-SUMMARY_FILE = HIST / "summary_latest.json"
+# Precomputed outputs are NOT committed to main (they change completely every night). The daily Action
+# force-pushes them to the repo's `cache` branch (one commit, no history); the app reads them from there.
+CACHE_DIR = DATA_DIR / "cache"
+SUMMARY_FILE = CACHE_DIR / "summary_latest.json"
+SCAN_FILE = CACHE_DIR / "scan_latest.csv.gz"
+CACHE_URL = os.environ.get(
+    "PRECOMPUTED_URL",
+    "https://raw.githubusercontent.com/drshantanusamanta-cell/nifty500-stock-valuation/cache",
+)
+
+
+def _fetch_cache_file(path: Path) -> bool:
+    """Download a precomputed file from the cache branch into data/cache/. Returns True on success."""
+    try:
+        import requests
+
+        r = requests.get(f"{CACHE_URL}/{path.name}", timeout=20)
+        if r.status_code != 200 or not r.content:
+            return False
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(r.content)
+        return True
+    except Exception:
+        return False
 DEFAULTS = {"lookback_years": 3.0, "window_mode": "calendar"}
 COLS = ["index_name", "trade_date", "close", "pe", "pb", "div_yield"]
 
@@ -88,6 +115,7 @@ def write_precomputed(st: Storage, benchmarks: tuple[str, ...] = ("NIFTY 500", "
     asof = st.df("SELECT MAX(trade_date) AS d FROM prices")["d"].iloc[0]
     payload = _clean({"asof": asof, **DEFAULTS, "summaries": summaries, "rs": rs})
     data = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8")
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
     if SUMMARY_FILE.exists() and SUMMARY_FILE.read_bytes() == data:
         return False
     SUMMARY_FILE.write_bytes(data)
@@ -95,11 +123,47 @@ def write_precomputed(st: Storage, benchmarks: tuple[str, ...] = ("NIFTY 500", "
 
 
 def read_precomputed(asof: str) -> dict[str, Any] | None:
-    """Precomputed defaults, if they match the latest stored trading day."""
-    if not SUMMARY_FILE.exists():
-        return None
-    try:
-        d = json.loads(SUMMARY_FILE.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
-    return d if d.get("asof") == asof else None
+    """Precomputed defaults, if they match the latest stored trading day (local file, else cache branch)."""
+    for attempt in (0, 1):
+        if SUMMARY_FILE.exists():
+            try:
+                d = json.loads(SUMMARY_FILE.read_text(encoding="utf-8"))
+                if d.get("asof") == asof:
+                    return d
+            except (OSError, ValueError):
+                pass
+        if attempt == 0 and not _fetch_cache_file(SUMMARY_FILE):
+            break
+    return None
+
+
+def write_scan(st: Storage, peg_zwin: int = 5, log=print) -> int:
+    """Latest two days of every Backtest-Lab metric for every NIFTY 500 member, both benchmarks."""
+    from .features import stock_frame
+    from .scan import build_scan
+
+    syms = [m["index_name"] for m in members(st)]
+    bm = {b: st.index_df(b) for b in ("NIFTY 500", "NIFTY 50")}
+    items = ((s, stock_frame(st.prices(s), st.fundamentals(s), st.corp_actions(s))) for s in syms)
+    df = build_scan(items, bm, st.gsec(), peg_zwin=peg_zwin, log=log)
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    raw = io.BytesIO()
+    with gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz:
+        gz.write(df.to_csv(index=False).encode("utf-8"))
+    SCAN_FILE.write_bytes(raw.getvalue())
+    return len(df)
+
+
+def read_scan(asof: str) -> pd.DataFrame | None:
+    """Tonight's metric snapshot, if it matches the latest stored trading day (local file, else cache branch)."""
+    for attempt in (0, 1):
+        if SCAN_FILE.exists():
+            try:
+                df = pd.read_csv(SCAN_FILE, compression="gzip")
+                if not df.empty and str(df.loc[df["day"] == "t0", "date"].max()) == asof:
+                    return df
+            except (OSError, ValueError):
+                pass
+        if attempt == 0 and not _fetch_cache_file(SCAN_FILE):
+            break
+    return None

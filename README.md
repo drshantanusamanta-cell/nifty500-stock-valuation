@@ -8,7 +8,7 @@ The stock-level twin of the *Nifty Indices Valuation & RS Terminal*: every curre
 - **Stock picker:** type a symbol to open it directly, or part of a name to get a list of probable scrips. You can also browse by industry.
 - **Linked charts** (one crosshair through every panel): split/bonus-adjusted candlesticks, Z-score coloured from deep value to very expensive, ratio vs rolling mean, and RS vs NIFTY 500 / NIFTY 50.
 - **7 valuation Z-scores:** PEG, P/E, P/B, P/B-to-growth, dividend yield, earnings yield, bond-equity gap. P/B is the default for financial-services stocks.
-- **🧪 Backtest Lab:** build your own entry rule from 34 valuation and momentum metrics (P/E, P/B, PEG YoY and 3Y/5Y-CAGR, P/B-to-growth, yields, bond-equity gap and their Z-scores; RS-Ratio/Momentum, RS vs its 50/200-DMA, Mansfield RS, 1/3/6M alpha; 1–12M returns, price vs 50/200-DMA, RSI, distance from 52-week high). Conditions combine with AND/OR, support "crosses above/below", and can require an RRG quadrant. Presets cover the original PEG Z < −1 test and the four bucket rules. Results show forward returns at 1M, 3M, 6M, 1Y, 3Y and 5Y, absolute and vs the benchmark, for fresh signals vs every day vs all days, with a downloadable signal list.
+- **🧪 Backtest Lab:** build your own entry rule from 34 valuation and momentum metrics (P/E, P/B, PEG YoY and 3Y/5Y-CAGR, P/B-to-growth, yields, bond-equity gap and their Z-scores; RS-Ratio/Momentum, RS vs its 50/200-DMA, Mansfield RS, 1/3/6M alpha; 1–12M returns, price vs 50/200-DMA, RSI, distance from 52-week high). Conditions combine with AND/OR, support "crosses above/below", and can require an RRG quadrant. Presets cover the original PEG Z < −1 test and the four bucket rules. Results show forward returns at 1M, 3M, 6M, 1Y, 3Y and 5Y, absolute and vs the benchmark, for fresh signals vs every day vs all days, with a downloadable signal list. **🔎 Who meets this rule today?** runs the same rule across all 500 stocks using a nightly snapshot of every metric (default settings), lists the matches, opens any of them, and exports CSV.
 - **Relative strength:** NIFTY 500 breadth summary, industry rotation chart, 4 signal buckets (*Value Inflection*, *Momentum Leaders*, *Extended / Exhaustion*, *Value Traps*), RRG, and a leaderboard.
 - **NIFTY 500 screener** and **valuation matrix**, with CSV export.
 
@@ -42,7 +42,6 @@ data/history/
   corp_actions.csv             bonus / split / consolidation / demerger events (NSE)
   indices.csv                  NIFTY 500 / NIFTY 50
   gsec_10y.csv, bhav_dates.csv
-  summary_latest.json          tonight's scores for all 500 stocks at default settings (instant app start)
 ```
 - The **2010 history is downloaded once**. After that, only trading days not yet stored are fetched.
 - A **GitHub Action** (`.github/workflows/update-data.yml`) runs every weekday at **19:22 IST**. It adds the day's bhavcopy, refreshes about 100 companies' fundamentals in rotation (so every stock is re-checked weekly), backfills any **new NIFTY 500 entrant** from 2010 once, and commits only the changed files. Stocks that leave the index keep their data.
@@ -53,6 +52,8 @@ Manual update:
 python update_data.py                 # new days + ~100 fundamentals
 python update_data.py --rotate 500    # refresh every company's fundamentals
 ```
+
+**Precomputed nightly outputs** (default scores, today's metric snapshot) are not committed to `main`, since they change completely every night. The Action force-pushes them to the repo's **`cache` branch** (one commit, no history), and the app downloads them from there.
 
 ## Run locally
 ```bash

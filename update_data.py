@@ -25,7 +25,7 @@ from core.nse_client import NSEClient  # noqa: E402
 from core.screener_client import ScreenerClient  # noqa: E402
 from core.storage import Storage  # noqa: E402
 from core import updater  # noqa: E402
-from core.universe import write_precomputed  # noqa: E402
+from core.universe import write_precomputed, write_scan  # noqa: E402
 
 
 def log(msg: str) -> None:
@@ -73,6 +73,12 @@ def main() -> int:
             log(f"Precomputed default scores for all stocks ({time.time() - t1:.0f}s)")
     except Exception as exc:
         log(f"! precompute failed: {exc}")
+    try:
+        t1 = time.time()
+        n = write_scan(st, log=log)
+        log(f"Scan snapshot: {n} rows ({time.time() - t1:.0f}s)")
+    except Exception as exc:
+        log(f"! scan snapshot failed: {exc}")
     log(f"Done in {time.time() - t0:.0f}s: {len(months)} price months touched, {len(changed)} history files changed.")
     return 0
 
