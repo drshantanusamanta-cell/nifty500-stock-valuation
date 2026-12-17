@@ -8,7 +8,7 @@ The stock-level twin of the *Nifty Indices Valuation & RS Terminal*: every curre
 - **Stock picker:** type a symbol to open it directly, or part of a name to get a list of probable scrips. You can also browse by industry.
 - **Linked charts** (one crosshair through every panel): split/bonus-adjusted candlesticks, Z-score coloured from deep value to very expensive, ratio vs rolling mean, and RS vs NIFTY 500 / NIFTY 50.
 - **7 valuation Z-scores:** PEG, P/E, P/B, P/B-to-growth, dividend yield, earnings yield, bond-equity gap. P/B is the default for financial-services stocks.
-- **PEG (3Y/5Y EPS CAGR) & forward returns:** returns 1, 3 and 5 years after PEG Z fell below your threshold.
+- **🧪 Backtest Lab:** build your own entry rule from 34 valuation and momentum metrics (P/E, P/B, PEG YoY and 3Y/5Y-CAGR, P/B-to-growth, yields, bond-equity gap and their Z-scores; RS-Ratio/Momentum, RS vs its 50/200-DMA, Mansfield RS, 1/3/6M alpha; 1–12M returns, price vs 50/200-DMA, RSI, distance from 52-week high). Conditions combine with AND/OR, support "crosses above/below", and can require an RRG quadrant. Presets cover the original PEG Z < −1 test and the four bucket rules. Results show forward returns at 1M, 3M, 6M, 1Y, 3Y and 5Y, absolute and vs the benchmark, for fresh signals vs every day vs all days, with a downloadable signal list.
 - **Relative strength:** NIFTY 500 breadth summary, industry rotation chart, 4 signal buckets (*Value Inflection*, *Momentum Leaders*, *Extended / Exhaustion*, *Value Traps*), RRG, and a leaderboard.
 - **NIFTY 500 screener** and **valuation matrix**, with CSV export.
 
