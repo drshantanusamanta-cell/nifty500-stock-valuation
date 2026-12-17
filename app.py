@@ -303,6 +303,36 @@ def cached_universe_analytics(
     return catalog, summaries, rs_universe, latest_gsec
 
 
+# Short industry tags for the signal cards: (label, Streamlit colour)
+INDUSTRY_TAG = {
+    "Financial Services": ("Fin", "blue"),
+    "Capital Goods": ("CapGds", "orange"),
+    "Healthcare": ("Health", "green"),
+    "Automobile and Auto Components": ("Auto", "violet"),
+    "Fast Moving Consumer Goods": ("FMCG", "green"),
+    "Chemicals": ("Chem", "orange"),
+    "Information Technology": ("IT", "blue"),
+    "Consumer Services": ("ConsSvc", "violet"),
+    "Metals & Mining": ("Metals", "gray"),
+    "Power": ("Power", "yellow"),
+    "Oil Gas & Consumable Fuels": ("Oil&Gas", "red"),
+    "Consumer Durables": ("ConsDur", "violet"),
+    "Services": ("Svcs", "gray"),
+    "Realty": ("Realty", "yellow"),
+    "Construction": ("Constr", "orange"),
+    "Telecommunication": ("Telecom", "blue"),
+    "Construction Materials": ("Cement", "gray"),
+    "Textiles": ("Textile", "red"),
+    "Media Entertainment & Publication": ("Media", "red"),
+    "Diversified": ("Divers", "gray"),
+}
+
+
+def industry_tag(industry: str | None) -> str:
+    lab, col = INDUSTRY_TAG.get(industry or "", ((industry or "Other")[:7], "gray"))
+    return f":{col}-background[{lab}]"
+
+
 def find_matches(q: str, catalog: list[dict[str, Any]], limit: int = 15) -> list[str]:
     """Probable scrips for a typed query: symbol prefix, then symbol/name contains, then fuzzy."""
     import difflib
@@ -1006,7 +1036,8 @@ with tab_rs:
             st.markdown(
                 f"<div class='signal-card' style='border-color:{clr}55;'>"
                 f"<div style='font-weight:700;color:{clr};'>{title} ({len(matches)})</div>"
-                f"<div style='font-size:11px;color:#94a3b8;margin-bottom:6px;'>{sub} · top 8 shown</div>"
+                f"<div style='font-size:11px;color:#94a3b8;margin-bottom:6px;'>{sub} · top 8 · "
+                f"<span style='color:#cbd5e1'>1M alpha · val Z · industry</span></div>"
                 f"</div>",
                 unsafe_allow_html=True,
             )
@@ -1016,8 +1047,10 @@ with tab_rs:
                 for it in matches[:8]:
                     a1 = it.get("alpha_1m")
                     vz = it.get("val_z")
-                    lbl = f"{it['index_name']} ({f'{a1:+.1f}% 1M' if a1 is not None else '—'}, {f'{vz:+.1f}σ' if vz is not None else '—'})"
-                    if st.button(lbl, key=f"sig_{title}_{it['index_name']}", width="stretch"):
+                    lbl = (f"{it['index_name']} {f'{a1:+.1f}%' if a1 is not None else '—'} · "
+                           f"{f'{vz:+.1f}σ' if vz is not None else '—'} {industry_tag(it.get('category'))}")
+                    if st.button(lbl, key=f"sig_{title}_{it['index_name']}", width="stretch",
+                                 help=it.get("category")):
                         st.session_state.pending_q = it["index_name"]
                         st.rerun()
 
