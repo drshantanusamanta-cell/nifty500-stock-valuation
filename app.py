@@ -1,0 +1,1231 @@
+"""
+NIFTY 500 Stocks — Valuation, Z-Score & Relative Strength Terminal (Streamlit App)
+--------------------
+Every current NIFTY 500 stock: PEG, P/E, P/B, P/B-to-growth, dividend yield,
+earnings yield and bond-equity gap Z-scores against its own history (from 2010),
+plus relative strength / RRG rotation vs NIFTY 500 (default) or NIFTY 50.
+
+(c) Dr Shantanu Samanta. For education only - not investment advice.
+"""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+from typing import Any
+
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+import streamlit as st
+
+from core.analytics import compute_series_and_summary
+from core.rs_analytics import compute_relative_strength_series
+from core.features import stock_frame
+from core.universe import read_precomputed, reclassify, score_universe
+from core.storage import Storage
+from core.peg_cagr import ZONES, build_peg, entry_backtest, zone_of
+
+st.set_page_config(
+    page_title="NIFTY 500 Stocks — Valuation & RS Terminal",
+    page_icon="📈",
+    layout="wide",
+    initial_sidebar_state="expanded",
+    menu_items={"About": "NIFTY 500 Stocks Valuation & RS Terminal · © Dr Shantanu Samanta · "
+                         "Educational tool, not investment advice."},
+)
+
+AUTHOR_LINE = "© Dr Shantanu Samanta · Educational tool, not investment advice."
+
+# Subtle dark-terminal polish
+st.markdown(
+    """
+    <style>
+      .block-container { padding-top: 1.25rem; padding-bottom: 2rem; }
+      div[data-testid="stMetric"] {
+        background: rgba(15, 23, 42, 0.65);
+        border: 1px solid rgba(51, 65, 85, 0.65);
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+      .signal-card {
+        border-radius: 12px;
+        padding: 12px 14px;
+        border: 1px solid rgba(51, 65, 85, 0.7);
+        background: rgba(15, 23, 42, 0.55);
+        margin-bottom: 8px;
+      }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+METRIC_SPECS: list[dict[str, Any]] = [
+    {
+        "key": "peg",
+        "z_label": "PEG (P/E ÷ EPS growth) Z",
+        "short": "PEG Z",
+        "raw": "PEG Ratio",
+        "unit": "x",
+        "color": "#ec4899",
+        "lower_is_cheaper": True,
+        "desc": "P/E divided by YoY implied index EPS growth (Close/PE YoY %, min +1%)",
+    },
+    {
+        "key": "pe",
+        "z_label": "P/E Z",
+        "short": "P/E Z",
+        "raw": "P/E Ratio",
+        "unit": "x",
+        "color": "#a78bfa",
+        "lower_is_cheaper": True,
+        "desc": "Price-to-Earnings multiple published by NSE Indices",
+    },
+    {
+        "key": "pb",
+        "z_label": "P/B Z",
+        "short": "P/B Z",
+        "raw": "P/B Ratio",
+        "unit": "x",
+        "color": "#f59e0b",
+        "lower_is_cheaper": True,
+        "desc": "Price-to-Book multiple published by NSE Indices",
+    },
+    {
+        "key": "pbg",
+        "z_label": "P/B-to-growth (P/B ÷ book growth) Z",
+        "short": "P/B-Growth Z",
+        "raw": "P/B-to-Growth",
+        "unit": "x",
+        "color": "#06b6d4",
+        "lower_is_cheaper": True,
+        "desc": "P/B divided by YoY implied book value growth (Close/PB YoY %, min +1%)",
+    },
+    {
+        "key": "div_yield",
+        "z_label": "Dividend yield % Z",
+        "short": "Div Yield Z",
+        "raw": "Dividend Yield",
+        "unit": "%",
+        "color": "#10b981",
+        "lower_is_cheaper": False,
+        "desc": "Trailing index dividend yield % (higher Z-score = higher yield vs history)",
+    },
+    {
+        "key": "ey",
+        "z_label": "Earnings yield % (1/PE) Z",
+        "short": "EY % Z",
+        "raw": "Earnings Yield",
+        "unit": "%",
+        "color": "#3b82f6",
+        "lower_is_cheaper": False,
+        "desc": "Earnings yield 100 / P/E % (higher Z-score = cheaper valuation)",
+    },
+    {
+        "key": "bond_equity_gap",
+        "z_label": "Bond-equity gap (EY – 10Y G-Sec) Z",
+        "short": "Bond-Eq Gap Z",
+        "raw": "Bond-Equity Gap",
+        "unit": "pp",
+        "color": "#f97316",
+        "lower_is_cheaper": False,
+        "desc": "Earnings yield minus India 10Y G-Sec yield (higher Z-score = equities cheaper vs bonds)",
+    },
+]
+METRIC_BY_KEY = {m["key"]: m for m in METRIC_SPECS}
+METRIC_BY_LABEL = {m["z_label"]: m for m in METRIC_SPECS}
+
+
+ZONE_COLOURS = {  # signed zone (negative = cheap) -> colour
+    -2: "#16a34a",  # deep value
+    -1: "#4ade80",  # cheap
+    0: "#94a3b8",   # fair
+    1: "#fb923c",   # expensive
+    2: "#ef4444",   # very expensive
+}
+
+
+def zone_coloured_z(x, z, lower_is_cheaper: bool = True, width: float = 2.2) -> list[go.Scatter]:
+    """Split a Z-score line into segments coloured by cheap/expensive zone (hover-silent).
+
+    For yield-type metrics (higher = cheaper) the zones are mirrored so green always means cheap."""
+    zs = pd.Series(pd.to_numeric(pd.Series(z), errors="coerce").to_numpy(dtype=float))
+    signed = zs if lower_is_cheaper else -zs
+    zone = pd.cut(signed, [-np.inf, -2, -1, 1, 2, np.inf], labels=[-2, -1, 0, 1, 2], right=False)
+    zone = zone.astype("float")
+    prev = zone.shift(1)
+    xs = list(x)
+    out = []
+    for k, col in ZONE_COLOURS.items():
+        # draw point i in colour k if it is in zone k, or if the previous point was (joins segments)
+        m = (zone == k) | ((prev == k) & zs.notna())
+        if not m.any():
+            continue
+        out.append(go.Scatter(x=xs, y=zs.where(m).to_numpy(), mode="lines", hoverinfo="skip",
+                              showlegend=False, connectgaps=False, line=dict(color=col, width=width)))
+    return out
+
+
+def zone_legend_html(lower_is_cheaper: bool = True) -> str:
+    labs = [(-2, "Deep value"), (-1, "Cheap"), (0, "Fair"), (1, "Expensive"), (2, "Very expensive")]
+    rng = {-2: "≤ −2σ", -1: "−2 to −1σ", 0: "−1 to +1σ", 1: "+1 to +2σ", 2: "≥ +2σ"} if lower_is_cheaper else \
+          {-2: "≥ +2σ", -1: "+1 to +2σ", 0: "−1 to +1σ", 1: "−2 to −1σ", 2: "≤ −2σ"}
+    return " ".join(
+        f"<span style='background:{ZONE_COLOURS[k]};color:#0b1120;padding:2px 8px;border-radius:6px;"
+        f"margin-right:6px;font-size:12px;font-weight:600'>{lab} {rng[k]}</span>" for k, lab in labs)
+
+
+def link_crosshair(fig: go.Figure, n_rows: int) -> go.Figure:
+    """Put every stacked panel on ONE shared x-axis so a single vertical crosshair runs through
+    all panels and one hover box lists every series' value for the hovered date."""
+    import re
+
+    # Candlestick hover is unreliable across linked subplots: add an invisible close-line proxy
+    proxies = []
+    for src in fig.data:
+        if src.type == "candlestick":
+            proxies.append(dict(
+                x=list(src.x), y=list(src.close), yaxis=src.yaxis or "y",
+                ohlc=[[o, h, l] for o, h, l in zip(src.open, src.high, src.low)],
+            ))
+    d = fig.to_dict()
+    lay = d["layout"]
+    extra = []
+    for pr in proxies:
+        extra.append(dict(
+            type="scatter", x=pr["x"], y=pr["y"], xaxis="x", yaxis=pr["yaxis"],
+            mode="lines", line=dict(width=0, color="rgba(0,0,0,0)"), showlegend=False, name="OHLC",
+            customdata=pr["ohlc"],
+            hovertemplate="O %{customdata[0]:,.2f} · H %{customdata[1]:,.2f} · "
+                          "L %{customdata[2]:,.2f} · C %{y:,.2f}",
+        ))
+    for tr in d["data"]:
+        tr["xaxis"] = "x"
+        if tr.get("type") == "candlestick":
+            tr["hoverinfo"] = "skip"
+            continue
+        if tr.get("type", "scatter") == "scatter" and not tr.get("hovertemplate") and tr.get("hoverinfo") != "skip":
+            tr["hovertemplate"] = "%{y:,.2f}"
+    d["data"] = extra + list(d["data"])  # OHLC first in the hover box
+    for shp in lay.get("shapes", []) or []:
+        if "xref" in shp:
+            shp["xref"] = re.sub(r"^x\d+", "x", shp["xref"])
+    for i in range(2, n_rows + 1):
+        lay.pop(f"xaxis{i}", None)
+    xa = lay.setdefault("xaxis", {})
+    xa.pop("matches", None)
+    xa.update(
+        anchor=f"y{n_rows}" if n_rows > 1 else "y",
+        showticklabels=True,
+        showspikes=True,
+        spikemode="across",
+        spikesnap="cursor",
+        spikedash="dot",
+        spikethickness=1,
+        spikecolor="#cbd5e1",
+    )
+    for i in range(1, n_rows + 1):
+        ya = lay.setdefault("yaxis" if i == 1 else f"yaxis{i}", {})
+        ya["anchor"] = "x"
+    lay["hovermode"] = "x unified"
+    lay["hoversubplots"] = "axis"
+    lay["spikedistance"] = -1
+    lay["hoverlabel"] = dict(bgcolor="rgba(15,23,42,0.92)", bordercolor="#334155", font=dict(size=12),
+                             namelength=-1)
+    lay.setdefault("xaxis", {})["hoverformat"] = "%d %b %Y"
+    return go.Figure(d)
+
+@st.cache_resource
+def get_storage() -> Storage:
+    return Storage()
+
+
+storage = get_storage()
+
+# Pick up history files updated in the repo (daily GitHub Action) without needing a reboot
+if storage.sync_from_history():
+    st.cache_data.clear()
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_catalog(cache_nonce: int) -> list[dict[str, Any]]:
+    del cache_nonce
+    uni = storage.universe()
+    uni = uni[uni["in_nifty500"] == 1]
+    return [{"index_name": r["symbol"], "category": r["industry"] or "Other", "name": r["name"]}
+            for _, r in uni.sort_values("symbol").iterrows()]
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_stock(symbol: str, cache_nonce: int) -> pd.DataFrame:
+    del cache_nonce
+    return stock_frame(storage.prices(symbol), storage.fundamentals(symbol), storage.corp_actions(symbol))
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_gsec(cache_nonce: int) -> pd.DataFrame:
+    del cache_nonce
+    return storage.gsec()
+
+
+@st.cache_data(ttl=3600, show_spinner="Scoring all 500 stocks at these settings (about a minute, then cached)…")
+def _score(lookback_years: float, window_mode: str, gsec_override: float | None, cache_nonce: int):
+    return score_universe(storage, lookback_years, window_mode, ("NIFTY 500", "NIFTY 50"), gsec_override)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _precomputed(asof: str, cache_nonce: int):
+    return read_precomputed(asof)
+
+
+def cached_universe_analytics(
+    lookback_years: float,
+    window_mode: str,
+    benchmark: str,
+    rs_metric: str,
+    gsec_override: float | None,
+    cache_nonce: int,
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[str, Any], float | None]:
+    catalog = load_catalog(cache_nonce)
+    gsec_df = load_gsec(cache_nonce)
+    asof = storage.df("SELECT MAX(trade_date) AS d FROM prices")["d"].iloc[0]
+    pre = _precomputed(asof, cache_nonce)
+    if (pre and gsec_override is None and float(lookback_years) == float(pre["lookback_years"])
+            and window_mode == pre["window_mode"]):
+        summaries, rs_all = pre["summaries"], pre["rs"]  # nightly precomputed defaults: instant
+    else:
+        summaries, rs_all = _score(lookback_years, window_mode, gsec_override, cache_nonce)
+    rs_universe = reclassify(rs_all.get(benchmark, {"items": []}), summaries, rs_metric, benchmark)
+    latest_gsec = (
+        gsec_override if gsec_override is not None
+        else (round(float(gsec_df["yield_pct"].iloc[-1]), 2) if not gsec_df.empty else None)
+    )
+    return catalog, summaries, rs_universe, latest_gsec
+
+
+def find_matches(q: str, catalog: list[dict[str, Any]], limit: int = 15) -> list[str]:
+    """Probable scrips for a typed query: symbol prefix, then symbol/name contains, then fuzzy."""
+    import difflib
+
+    qs = q.strip().upper()
+    if not qs:
+        return []
+    syms = [m["index_name"] for m in catalog]
+    names = {m["index_name"]: (m.get("name") or "").upper() for m in catalog}
+    ranked: list[str] = []
+    for s in syms:
+        if s.startswith(qs):
+            ranked.append(s)
+    for s in syms:
+        if s not in ranked and (qs in s or qs in names[s]):
+            ranked.append(s)
+    for s in difflib.get_close_matches(qs, syms, n=8, cutoff=0.6):
+        if s not in ranked:
+            ranked.append(s)
+    by_name = {v: k for k, v in names.items()}
+    for n in difflib.get_close_matches(qs, list(names.values()), n=5, cutoff=0.5):
+        if by_name[n] not in ranked:
+            ranked.append(by_name[n])
+    return ranked[:limit]
+
+
+if "cache_nonce" not in st.session_state:
+    st.session_state.cache_nonce = 0
+if "selected_index" not in st.session_state:
+    st.session_state.selected_index = "RELIANCE"
+if "stock_q" not in st.session_state:
+    st.session_state.stock_q = st.session_state.selected_index
+if "pending_q" in st.session_state:  # set by buttons elsewhere; applied before the search box is drawn
+    st.session_state.stock_q = st.session_state.pop("pending_q")
+
+catalog = load_catalog(st.session_state.cache_nonce)
+if not catalog:
+    st.error("No data yet. Run `python update_data.py` once to build the history.")
+    st.stop()
+catalog_map = {m["index_name"]: m for m in catalog}
+all_categories = sorted({m["category"] for m in catalog})
+
+# ---------------- Sidebar ----------------
+with st.sidebar:
+    st.title("📈 NIFTY 500 Stocks")
+    st.caption("by **Dr Shantanu Samanta** · Source: NSE bhavcopy, Screener.in, niftyindices.com, FRED")
+
+    q = st.text_input("Stock — symbol or company name", key="stock_q", placeholder="e.g. TCS, HDFC Bank, tata")
+    qs = q.strip().upper()
+    if qs in catalog_map:
+        selected_index = qs
+    else:
+        matches = find_matches(q, catalog)
+        if matches:
+            selected_index = st.selectbox(
+                "Probable scrips", matches, key=f"probable_{qs}",
+                format_func=lambda s: f"{s} — {catalog_map[s]['name']}",
+            )
+        else:
+            if qs:
+                st.warning(f"No NIFTY 500 stock matches “{q}”.")
+            selected_index = st.session_state.selected_index if st.session_state.selected_index in catalog_map else catalog[0]["index_name"]
+    st.session_state.selected_index = selected_index
+    with st.expander("Browse by industry"):
+        ind = st.selectbox("Industry", all_categories, key="browse_ind")
+        pick = st.selectbox("Stock", [m["index_name"] for m in catalog if m["category"] == ind],
+                            format_func=lambda s: f"{s} — {catalog_map[s]['name']}", key="browse_pick")
+        if st.button("Open", width="stretch"):
+            st.session_state.pending_q = pick
+            st.rerun()
+
+    st.divider()
+    st.subheader("Z-Score & Benchmark Settings")
+
+    lookback_mode = st.radio("Lookback Window", ["Preset", "Custom"], horizontal=True, label_visibility="collapsed")
+    if lookback_mode == "Preset":
+        lookback_years = float(st.select_slider("Z-Score Lookback (Years)", options=[1.0, 2.0, 3.0, 5.0, 7.0], value=3.0))
+    else:
+        lookback_years = float(st.number_input("Custom Lookback (Years)", min_value=0.5, max_value=10.0, value=3.0, step=0.5))
+
+    window_mode_label = st.selectbox("Rolling Window Mode", ["Calendar Window", "Trading Days (×252)"], index=0)
+    window_mode = "calendar" if window_mode_label == "Calendar Window" else "trading_days"
+
+    is_fin = catalog_map[selected_index]["category"] == "Financial Services"
+    selected_metric_label = st.selectbox(
+        "Z-Score Metric", [m["z_label"] for m in METRIC_SPECS],
+        index=2 if is_fin else 1,  # P/B for financials, P/E otherwise
+        key="metric_fin" if is_fin else "metric_other",  # choice remembered separately for each group
+        help="Default is P/B for financial-services stocks (book value drives their valuation), P/E otherwise.",
+    )
+    active_metric = METRIC_BY_LABEL[selected_metric_label]
+    selected_metric_key = active_metric["key"]
+
+    benchmark = st.radio("Relative Strength Benchmark", ["NIFTY 500", "NIFTY 50"], index=0, horizontal=True)
+
+    use_gsec_override = st.checkbox("Override 10Y G-Sec %", value=False)
+    gsec_override: float | None = None
+    if use_gsec_override:
+        gsec_override = float(st.number_input("Custom 10Y G-Sec (%)", min_value=0.0, max_value=20.0, value=7.0, step=0.05))
+
+    st.divider()
+    last_px = storage.df("SELECT MAX(trade_date) AS d FROM prices")["d"].iloc[0]
+    st.caption(f"Prices up to **{last_px}** · updated every weekday evening by the repo's GitHub Action.")
+    if st.button("Reload latest data", width="stretch"):
+        storage.sync_from_history()
+        st.cache_data.clear()
+        st.session_state.cache_nonce += 1
+        st.rerun()
+
+
+# ---------------- Load Selected Stock & Universe ----------------
+catalog, summaries, rs_universe, latest_gsec = cached_universe_analytics(
+    lookback_years=lookback_years,
+    window_mode=window_mode,
+    benchmark=benchmark,
+    rs_metric="composite",
+    gsec_override=gsec_override,
+    cache_nonce=st.session_state.cache_nonce,
+)
+meta = catalog_map.get(selected_index)
+synced_count = len(summaries)
+gsec_df = load_gsec(st.session_state.cache_nonce)
+idx_df = load_stock(selected_index, st.session_state.cache_nonce)
+bmk_df = storage.index_df(benchmark)
+
+computed = compute_series_and_summary(
+    idx_df[["trade_date", "open", "high", "low", "close", "pe", "pb", "div_yield"]],
+    lookback_years=lookback_years,
+    window_mode=window_mode,
+    gsec_df=gsec_df,
+    gsec_override=gsec_override,
+)
+series_list = computed["series"]
+summary = computed["summary"]
+
+rs_data = compute_relative_strength_series(
+    idx_df, bmk_df, benchmark_name=benchmark, val_series=series_list, metric=selected_metric_key,
+)
+rs_summary = rs_data["summary"]
+rs_backtest = rs_data["backtest"]
+rs_by_date = {pt["date"]: pt for pt in rs_data["series"]}
+for pt in series_list:
+    r = rs_by_date.get(pt["date"])
+    pt["rs_norm"] = r["rs_norm"] if r else None
+    pt["rs_sma50"] = r["rs_sma50"] if r else None
+    pt["rs_sma200"] = r["rs_sma200"] if r else None
+    pt["mansfield_rs"] = r["mansfield_rs"] if r else None
+
+
+# ---------------- Header & KPI Row ----------------
+st.markdown(
+    f"### {selected_index} &nbsp; "
+    f"<span style='font-size:0.95rem;color:#cbd5e1;font-weight:600;'>{meta['name'] if meta else ''}</span> &nbsp; "
+    f"<span style='font-size:0.85rem;color:#94a3b8;font-weight:500;'>"
+    f"{meta['category'] if meta else ''} · {synced_count}/{len(catalog)} stocks scored · "
+    f"10Y G-Sec: {latest_gsec if latest_gsec is not None else '—'}%</span>",
+    unsafe_allow_html=True,
+)
+
+k1, k2, k3, k4, k5 = st.columns(5)
+with k1:
+    close_val = summary.get("latest_close")
+    d1 = summary.get("change_1d_pct")
+    st.metric(
+        "Close",
+        f"{close_val:,.2f}" if close_val is not None else "—",
+        f"{d1:+.2f}% (1D)" if d1 is not None else None,
+    )
+with k2:
+    val_raw = summary.get(f"latest_{selected_metric_key}")
+    val_z = summary.get(f"{selected_metric_key}_z")
+    unit_suffix = "%" if active_metric["unit"] == "%" else (" pp" if active_metric["unit"] == "pp" else "")
+    st.metric(
+        active_metric["short"],
+        f"{val_raw:.2f}{unit_suffix}" if val_raw is not None else "—",
+        f"{val_z:+.2f}σ Z" if val_z is not None else None,
+        delta_color="inverse" if active_metric["lower_is_cheaper"] else "normal",
+    )
+with k3:
+    pe_val = summary.get("latest_pe")
+    pe_z = summary.get("pe_z")
+    st.metric(
+        "P/E & Z-Score",
+        f"{pe_val:.2f}" if pe_val is not None else "—",
+        f"{pe_z:+.2f}σ Z" if pe_z is not None else None,
+        delta_color="inverse",
+    )
+with k4:
+    pb_val = summary.get("latest_pb")
+    pb_z = summary.get("pb_z")
+    st.metric(
+        "P/B & Z-Score",
+        f"{pb_val:.2f}" if pb_val is not None else "—",
+        f"{pb_z:+.2f}σ Z" if pb_z is not None else None,
+        delta_color="inverse",
+    )
+with k5:
+    a3 = rs_summary.get("alpha_3m") if rs_summary else None
+    quad = rs_summary.get("quadrant") if rs_summary else "—"
+    st.metric(
+        f"RS vs {benchmark}",
+        quad or "—",
+        f"{a3:+.1f}% 3M alpha" if a3 is not None else None,
+    )
+
+# Quick 7-Metric Strip
+strip_cols = st.columns(7)
+for col, spec in zip(strip_cols, METRIC_SPECS):
+    k = spec["key"]
+    rv = summary.get(f"latest_{k}")
+    zv = summary.get(f"{k}_z")
+    col.markdown(
+        f"<div style='background:#0f172a;border:1px solid {'#6366f1' if k == selected_metric_key else '#1e293b'};"
+        f"border-radius:10px;padding:8px 10px;'>"
+        f"<div style='font-size:11px;color:#94a3b8;'>{spec['short']}</div>"
+        f"<div style='font-size:14px;font-weight:700;color:#f8fafc;'>"
+        f"{f'{rv:.2f}' if rv is not None else '—'} "
+        f"<span style='font-size:12px;color:{spec['color']};'>"
+        f"{f'({zv:+.2f}σ)' if zv is not None else ''}</span></div></div>",
+        unsafe_allow_html=True,
+    )
+
+st.write("")
+
+# ---------------- Main Tabs ----------------
+tab_charts, tab_peg, tab_rs, tab_screener, tab_matrix = st.tabs(
+    [
+        "📊 Price / Candlestick & Z-Score Charts",
+        "📈 PEG (3Y/5Y CAGR) & Forward Returns",
+        "🧭 Relative Strength & Trading Insights",
+        "📋 NIFTY 500 Screener (7 Metrics)",
+        "🎯 Valuation Matrix",
+    ]
+)
+
+# ==================== TAB 1: CHARTS ====================
+with tab_charts:
+    if not series_list:
+        st.info("No historical series available for this index.")
+    else:
+        c1, c2, c3, c4, c5 = st.columns([1.3, 1.3, 1.1, 1.1, 1.2])
+        with c1:
+            price_style = st.radio("Price Type", ["Candlestick", "Line / Area"], horizontal=True)
+        with c2:
+            span = st.radio("Chart Span", ["1Y", "3Y", "5Y", "MAX"], index=1, horizontal=True)
+        with c3:
+            overlay_pe = st.checkbox("+ Overlay P/E Z", value=False, disabled=(selected_metric_key == "pe"))
+        with c4:
+            overlay_pb = st.checkbox("+ Overlay P/B Z", value=False, disabled=(selected_metric_key == "pb"))
+        with c5:
+            show_raw = st.checkbox("Show Raw vs Mean", value=True)
+            show_rs_panel = st.checkbox(f"Show RS vs {benchmark}", value=True)
+
+        df_plot = pd.DataFrame(series_list)
+        df_plot["dt"] = pd.to_datetime(df_plot["date"])
+        if span != "MAX":
+            days_map = {"1Y": 365, "3Y": 365 * 3, "5Y": 365 * 5}
+            cutoff = df_plot["dt"].max() - pd.Timedelta(days=days_map[span])
+            df_plot = df_plot[df_plot["dt"] >= cutoff].copy()
+
+        # Rebase RS lines to 100 at start of visible span
+        valid_rs = df_plot["rs_norm"].dropna()
+        if not valid_rs.empty and valid_rs.iloc[0] > 0:
+            scale = 100.0 / float(valid_rs.iloc[0])
+            for rc in ("rs_norm", "rs_sma50", "rs_sma200"):
+                df_plot[rc] = df_plot[rc] * scale
+
+        panel_titles = [
+            f"{selected_index} — {'OHLC Candlestick' if price_style == 'Candlestick' else 'Close Price'}",
+            f"{active_metric['z_label']} ({lookback_years}Y Lookback)",
+        ]
+        row_heights = [0.36, 0.28]
+        if show_raw:
+            panel_titles.append(f"{active_metric['raw']} vs {lookback_years}Y Rolling Mean")
+            row_heights.append(0.18)
+        if show_rs_panel:
+            panel_titles.append(f"Relative Strength vs {benchmark} (Rebased = 100)")
+            row_heights.append(0.18)
+
+        n_rows = len(panel_titles)
+        fig = make_subplots(
+            rows=n_rows,
+            cols=1,
+            shared_xaxes=True,
+            vertical_spacing=0.045,
+            row_heights=row_heights,
+            subplot_titles=panel_titles,
+        )
+
+        # Row 1: Price / Candlestick
+        if price_style == "Candlestick":
+            fig.add_trace(
+                go.Candlestick(
+                    x=df_plot["date"],
+                    open=df_plot["open"],
+                    high=df_plot["high"],
+                    low=df_plot["low"],
+                    close=df_plot["close"],
+                    name="OHLC",
+                    increasing_line_color="#10b981",
+                    decreasing_line_color="#f43f5e",
+                    increasing_fillcolor="#10b981",
+                    decreasing_fillcolor="#f43f5e",
+                ),
+                row=1,
+                col=1,
+            )
+        else:
+            fig.add_trace(
+                go.Scatter(
+                    x=df_plot["date"],
+                    y=df_plot["close"],
+                    mode="lines",
+                    name="Close",
+                    line=dict(color="#38bdf8", width=2),
+                    fill="tozeroy",
+                    fillcolor="rgba(56, 189, 248, 0.12)",
+                ),
+                row=1,
+                col=1,
+            )
+
+        # Row 2: Active Z-Score
+        z_col = f"{selected_metric_key}_z"
+        fig.add_trace(
+            go.Scatter(
+                x=df_plot["date"],
+                y=df_plot[z_col],
+                mode="lines",
+                name=active_metric["z_label"],
+                line=dict(color=active_metric["color"], width=0.6),
+                hovertemplate="%{y:+.2f}σ",
+            ),
+            row=2,
+            col=1,
+        )
+        for seg in zone_coloured_z(df_plot["date"], df_plot[z_col], active_metric["lower_is_cheaper"]):
+            fig.add_trace(seg, row=2, col=1)
+        if overlay_pe and selected_metric_key != "pe":
+            fig.add_trace(
+                go.Scatter(
+                    x=df_plot["date"],
+                    y=df_plot["pe_z"],
+                    mode="lines",
+                    name="P/E Z",
+                    line=dict(color="#a78bfa", width=1.4, dash="dot"),
+                ),
+                row=2,
+                col=1,
+            )
+        if overlay_pb and selected_metric_key != "pb":
+            fig.add_trace(
+                go.Scatter(
+                    x=df_plot["date"],
+                    y=df_plot["pb_z"],
+                    mode="lines",
+                    name="P/B Z",
+                    line=dict(color="#f59e0b", width=1.4, dash="dot"),
+                ),
+                row=2,
+                col=1,
+            )
+
+        # Valuation bands on Row 2
+        cheap_y0, cheap_y1 = (-3.5, -1.0) if active_metric["lower_is_cheaper"] else (1.0, 3.5)
+        exp_y0, exp_y1 = (1.0, 3.5) if active_metric["lower_is_cheaper"] else (-3.5, -1.0)
+        fig.add_hrect(y0=cheap_y0, y1=cheap_y1, fillcolor="#10b981", opacity=0.08, line_width=0, row=2, col=1)
+        fig.add_hrect(y0=exp_y0, y1=exp_y1, fillcolor="#f43f5e", opacity=0.08, line_width=0, row=2, col=1)
+        for lvl, dash_style in [(2, "dash"), (1, "dot"), (0, "solid"), (-1, "dot"), (-2, "dash")]:
+            fig.add_hline(y=lvl, line_dash=dash_style, line_color="#64748b", opacity=0.5, row=2, col=1)
+
+        next_row = 3
+        if show_raw:
+            fig.add_trace(
+                go.Scatter(
+                    x=df_plot["date"],
+                    y=df_plot[selected_metric_key],
+                    mode="lines",
+                    name=active_metric["raw"],
+                    line=dict(color=active_metric["color"], width=1.8),
+                ),
+                row=next_row,
+                col=1,
+            )
+            fig.add_trace(
+                go.Scatter(
+                    x=df_plot["date"],
+                    y=df_plot[f"{selected_metric_key}_mean"],
+                    mode="lines",
+                    name=f"{lookback_years}Y Mean",
+                    line=dict(color="#94a3b8", width=1.3, dash="dash"),
+                ),
+                row=next_row,
+                col=1,
+            )
+            next_row += 1
+
+        if show_rs_panel:
+            fig.add_trace(
+                go.Scatter(
+                    x=df_plot["date"],
+                    y=df_plot["rs_norm"],
+                    mode="lines",
+                    name=f"RS vs {benchmark}",
+                    line=dict(color="#22d3ee", width=2),
+                ),
+                row=next_row,
+                col=1,
+            )
+            fig.add_trace(
+                go.Scatter(
+                    x=df_plot["date"],
+                    y=df_plot["rs_sma50"],
+                    mode="lines",
+                    name="RS 50-DMA",
+                    line=dict(color="#10b981", width=1.2, dash="dash"),
+                ),
+                row=next_row,
+                col=1,
+            )
+            fig.add_trace(
+                go.Scatter(
+                    x=df_plot["date"],
+                    y=df_plot["rs_sma200"],
+                    mode="lines",
+                    name="RS 200-DMA",
+                    line=dict(color="#f59e0b", width=1.2, dash="dot"),
+                ),
+                row=next_row,
+                col=1,
+            )
+            fig.add_hline(y=100, line_dash="dot", line_color="#475569", row=next_row, col=1)
+
+        fig.update_layout(
+            template="plotly_dark",
+            paper_bgcolor="#060911",
+            plot_bgcolor="#0b1120",
+            height=290 * n_rows,
+            margin=dict(l=12, r=12, t=38, b=16),
+            hovermode="x unified",
+            xaxis_rangeslider_visible=False,
+            legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1),
+        )
+        fig.update_xaxes(showgrid=True, gridcolor="#1e293b", rangeslider_visible=False)
+        fig.update_yaxes(showgrid=True, gridcolor="#1e293b")
+        fig = link_crosshair(fig, n_rows)
+        st.plotly_chart(fig, width="stretch")
+        st.markdown(f"<div style='margin-top:-6px'>{active_metric['short']} colours: "
+                    f"{zone_legend_html(active_metric['lower_is_cheaper'])}</div>", unsafe_allow_html=True)
+
+        if rs_backtest:
+            st.markdown(f"**Historical Regime Validation for {selected_index} (Forward Excess Return vs {benchmark})**")
+            bt_df = pd.DataFrame(rs_backtest)
+            bt_df.columns = ["Regime", "Weekly Samples", "3M Avg Alpha %", "3M Win Rate %", "6M Avg Alpha %", "6M Win Rate %"]
+            st.dataframe(bt_df, width="stretch", hide_index=True)
+
+# ==================== TAB: PEG (3Y/5Y EPS CAGR) & FORWARD RETURNS ====================
+@st.cache_data(ttl=1800, show_spinner=False)
+def cached_peg(index_name: str, cache_nonce: int, **cfg: Any) -> pd.DataFrame:
+    return build_peg(load_stock(index_name, cache_nonce), **cfg)
+
+
+with tab_peg:
+    st.caption(
+        "PEG = P/E ÷ rolling N-year EPS CAGR (in % points), where index EPS = Close ÷ P/E. "
+        "Undefined when growth is below the minimum. Back-test returns are price returns "
+        "(dividends not included), annualised."
+    )
+    p1, p2, p3, p4, p5, p6 = st.columns(6)
+    with p1:
+        peg_years = st.radio("EPS CAGR window", [3, 5], horizontal=True, format_func=lambda v: f"{v}-year")
+    with p2:
+        peg_freq = st.radio("Frequency", ["Daily", "Weekly", "Monthly"], index=1, horizontal=True)
+    with p3:
+        peg_zmode = st.radio("Z baseline", ["Rolling", "Full history"], horizontal=True)
+    with p4:
+        peg_zwin = st.slider("Rolling window (yrs)", 3, 20, 10, disabled=peg_zmode != "Rolling")
+    with p5:
+        peg_thr = st.number_input("Buy when PEG Z below", -3.0, 1.0, -1.0, 0.25)
+    with p6:
+        peg_cool = st.slider("Gap between signals (months)", 1, 24, 6)
+    with st.expander("PEG fine-tuning"):
+        q1, q2, q3, q4 = st.columns(4)
+        peg_min_g = q1.number_input("Minimum growth for valid PEG (%)", 0.0, 20.0, 2.0, 0.5)
+        peg_cap = q2.number_input("Cap PEG at (0 = no cap)", 0.0, 50.0, 5.0, 0.5)
+        peg_smooth = q3.slider("EPS smoothing (rolling median, days)", 1, 90, 21)
+        peg_fill = q4.checkbox("Bridge short PEG gaps (≤5 bars)", True)
+
+    pd_ = cached_peg(
+        selected_index, st.session_state.cache_nonce,
+        years=int(peg_years), min_growth=float(peg_min_g), cap=float(peg_cap) or None,
+        smooth_days=int(peg_smooth), freq=peg_freq,
+        zmode="rolling" if peg_zmode == "Rolling" else "expanding", zwin=int(peg_zwin), bridge_gaps=bool(peg_fill),
+    )
+    if pd_.empty or pd_["peg_z"].dropna().empty:
+        st.info("Not enough P/E history for this index to compute a PEG Z-score.")
+    else:
+        last_v = pd_.dropna(subset=["peg_z"]).iloc[-1]
+        zl, _ = zone_of(last_v["peg_z"])
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric(f"{peg_years}Y EPS CAGR", f"{last_v['cagr']:.1f}%" if pd.notna(last_v["cagr"]) else "n/a")
+        m2.metric("PEG", f"{last_v['peg']:.2f}" if pd.notna(last_v["peg"]) else "n/a")
+        m3.metric("PEG Z", f"{last_v['peg_z']:+.2f}σ", zl, delta_color="off")
+        m4.metric("PEG history from", f"{pd_['peg'].first_valid_index():%b %Y}")
+
+        sig, bt = entry_backtest(pd_, float(peg_thr), int(peg_cool))
+
+        # Chart A: index (log) coloured by PEG zone + entries, PEG and PEG Z with zone bands
+        fa = make_subplots(rows=3, cols=1, shared_xaxes=True, row_heights=[0.44, 0.22, 0.34],
+                           vertical_spacing=0.045,
+                           subplot_titles=(f"{selected_index} (log) — coloured by PEG zone, ▲ = entry signal",
+                                           f"PEG ({peg_years}Y EPS CAGR)", "PEG Z-score"))
+        zz = pd_["peg_z"]
+        fa.add_trace(go.Scatter(x=pd_.index, y=pd_["close"], mode="lines+markers", name="Close",
+                                line=dict(color="#475569", width=1),
+                                marker=dict(color=[zone_of(v)[1] for v in zz], size=3),
+                                hovertemplate="%{y:,.0f}"), 1, 1)
+        if not sig.empty:
+            fa.add_trace(go.Scatter(x=sig.index, y=sig["close"], mode="markers", name="Entry",
+                                    marker=dict(symbol="triangle-up", size=12, color="#22c55e",
+                                                line=dict(color="white", width=1)),
+                                    customdata=sig[["fwd1y", "fwd3y", "fwd5y"]].round(1).values,
+                                    hovertemplate="%{y:,.0f} · 1Y %{customdata[0]}% · 3Y %{customdata[1]}% · "
+                                                  "5Y %{customdata[2]}% CAGR"), 1, 1)
+        fa.add_trace(go.Scatter(x=pd_.index, y=pd_["peg"], name="PEG", line=dict(color="#ec4899", width=1.4),
+                                hovertemplate="%{y:.2f}"), 2, 1)
+        fa.add_trace(go.Scatter(x=pd_.index, y=pd_["peg_mu"], name="PEG mean",
+                                line=dict(color="#94a3b8", width=1, dash="dash"), hovertemplate="%{y:.2f}"), 2, 1)
+        fa.add_trace(go.Scatter(x=pd_.index, y=zz.clip(-4.5, 4.5), name="PEG Z",
+                                line=dict(color="#a78bfa", width=0.6), hovertemplate="%{y:+.2f}σ"), 3, 1)
+        for seg in zone_coloured_z(pd_.index, zz.clip(-4.5, 4.5), True, width=2.0):
+            fa.add_trace(seg, 3, 1)
+        fa.add_trace(go.Scatter(x=pd_.index, y=pd_["pe_z"].clip(-4.5, 4.5), name="P/E Z (compare)",
+                                line=dict(color="#f59e0b", width=1, dash="dot"), visible="legendonly",
+                                hovertemplate="%{y:+.2f}σ"), 3, 1)
+        for lo, hi, _lab, col in ZONES:
+            fa.add_hrect(y0=max(lo, -4.5), y1=min(hi, 4.5), fillcolor=col, opacity=0.09, line_width=0, row=3, col=1)
+        fa.add_hline(y=float(peg_thr), line_color="#22c55e", line_dash="dash", row=3, col=1)
+        fa.update_yaxes(type="log", row=1, col=1)
+        fa.update_yaxes(range=[-4.5, 4.5], row=3, col=1)
+        fa.update_layout(template="plotly_dark", paper_bgcolor="#060911", plot_bgcolor="#0b1120", height=820,
+                         margin=dict(l=12, r=12, t=38, b=16),
+                         legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1))
+        fa.update_xaxes(showgrid=True, gridcolor="#1e293b")
+        fa.update_yaxes(showgrid=True, gridcolor="#1e293b")
+        st.plotly_chart(link_crosshair(fa, 3), width="stretch")
+        st.markdown(" ".join(
+            f"<span style='background:{col};color:#0b1120;padding:2px 8px;border-radius:6px;margin-right:6px;"
+            f"font-size:12px;font-weight:600'>{lab}: "
+            f"{'≤ ' + str(hi) if lo == -np.inf else (str(lo) + '+' if hi == np.inf else f'{lo} to {hi}')}</span>"
+            for lo, hi, lab, col in ZONES), unsafe_allow_html=True)
+
+        st.markdown(f"#### {selected_index} returns 1, 3 and 5 years after PEG Z < {peg_thr:g}")
+        if sig.empty:
+            st.info("No entries at this threshold — try a higher one (e.g. −0.5).")
+        else:
+            fb = go.Figure()
+            pal = {"Fresh signals": "#22c55e", f"Every bar Z < {peg_thr:g}": "#86efac", "All bars (baseline)": "#64748b"}
+            for lab, col in pal.items():
+                sub = bt[bt["Entries"] == lab]
+                fb.add_trace(go.Bar(x=sub["Horizon"], y=sub["Avg CAGR %"], name=lab, marker_color=col,
+                                    text=[f"{v:.1f}%<br>{p:.0f}% +ve" if pd.notna(v) else "" for v, p in
+                                          zip(sub["Avg CAGR %"], sub["% positive"])],
+                                    textposition="outside"))
+            fb.update_layout(template="plotly_dark", paper_bgcolor="#060911", plot_bgcolor="#0b1120",
+                             barmode="group", height=420, yaxis_title="Average CAGR % (price)",
+                             title="Average annualised return after entry vs all days")
+            st.plotly_chart(fb, width="stretch")
+
+            fc = go.Figure()
+            for h, col in ((1, "#bbf7d0"), (3, "#4ade80"), (5, "#15803d")):
+                fc.add_trace(go.Bar(x=sig.index.strftime("%b %Y"), y=sig[f"fwd{h}y"], name=f"{h}Y CAGR %",
+                                    marker_color=col))
+            fc.add_hline(y=0, line_color="#94a3b8")
+            fc.update_layout(template="plotly_dark", paper_bgcolor="#060911", plot_bgcolor="#0b1120",
+                             barmode="group", height=420, yaxis_title="CAGR %", hovermode="x unified",
+                             title="Outcome of each fresh signal (blank = horizon not reached yet)")
+            st.plotly_chart(fc, width="stretch")
+
+            st.markdown("**Return statistics**")
+            st.dataframe(bt, width="stretch", hide_index=True)
+            st.markdown("**Signal list**")
+            sl = sig.rename(columns={"close": "Index", "peg": "PEG", "peg_z": "PEG Z", "fwd1y": "1Y return %",
+                                     "fwd3y": "3Y CAGR %", "fwd5y": "5Y CAGR %"}).round(2)
+            sl.index = sl.index.strftime("%d %b %Y")
+            st.dataframe(sl, width="stretch")
+            st.caption("‘Every bar’ rows count every bar below the threshold (heavily overlapping windows); "
+                       "‘Fresh signals’ are closer to what an investor would act on. Past behaviour is no "
+                       "guarantee of future returns.")
+
+# ==================== TAB 2: RELATIVE STRENGTH & INSIGHTS ====================
+with tab_rs:
+    rs_col1, rs_col2 = st.columns([1.4, 1.4])
+    with rs_col1:
+        rs_cat = st.selectbox(
+            "Rotation Universe",
+            ["All"] + all_categories,
+            index=0,
+        )
+    with rs_col2:
+        rs_signal_choice = st.selectbox(
+            "Signal Valuation Basis",
+            ["Composite (P/E & P/B Z)"] + [m["z_label"] for m in METRIC_SPECS],
+            index=0,
+        )
+    rs_metric_key = "composite" if rs_signal_choice.startswith("Composite") else METRIC_BY_LABEL[rs_signal_choice]["key"]
+    if rs_metric_key != "composite":
+        _, _, rs_universe, _ = cached_universe_analytics(
+            lookback_years=lookback_years,
+            window_mode=window_mode,
+            benchmark=benchmark,
+            rs_metric=rs_metric_key,
+            gsec_override=gsec_override,
+            cache_nonce=st.session_state.cache_nonce,
+        )
+
+    sec_sum = rs_universe.get("sectoral_summary") or {}
+    if sec_sum:
+        st.markdown(f"#### Today's NIFTY 500 Breadth (vs {benchmark})")
+        st.info(sec_sum.get("headline", ""))
+        b = sec_sum.get("breadth") or {}
+        if b:
+            b1, b2, b3, b4, b5, b6 = st.columns(6)
+            b1.metric("1M Outperformers", f"{b.get('outperforming_1m')}/{b.get('total_sectors')}", f"{b.get('pct_outperforming_1m')}%", delta_color="off")
+            b2.metric("Above RS 50-DMA", f"{b.get('above_50dma')}/{b.get('total_sectors')}", f"{b.get('pct_above_50dma')}%", delta_color="off")
+            b3.metric("Leading", b.get("leading_count", 0))
+            b4.metric("Improving", b.get("improving_count", 0))
+            b5.metric("Weakening", b.get("weakening_count", 0))
+            b6.metric("Lagging", b.get("lagging_count", 0))
+
+        for line in (sec_sum.get("paragraphs") or [])[1:]:
+            st.markdown(f"- {line}")
+
+    # Industry rotation: how each industry's members are doing vs the benchmark
+    all_items = rs_universe.get("items") or []
+    if all_items:
+        idf = pd.DataFrame(all_items)
+        agg = (
+            idf.groupby("category")
+            .agg(
+                Stocks=("index_name", "count"),
+                med_1m=("alpha_1m", "median"),
+                med_3m=("alpha_3m", "median"),
+                pct_50=("rs_above_50dma", lambda s: 100.0 * s.mean()),
+                pct_lead=("quadrant", lambda s: 100.0 * (s == "Leading").mean()),
+                val_z=("val_z", "median"),
+            )
+            .reset_index()
+            .sort_values("med_3m", ascending=False)
+        )
+        st.markdown(f"#### Industry rotation (median of member stocks vs {benchmark})")
+        ifig = go.Figure(go.Bar(
+            x=agg["med_3m"], y=agg["category"], orientation="h",
+            marker=dict(color=agg["pct_50"], colorscale="RdYlGn", cmin=0, cmax=100,
+                        colorbar=dict(title="% above<br>RS 50-DMA")),
+            customdata=agg[["Stocks", "med_1m", "pct_50", "pct_lead", "val_z"]].round(1).values,
+            hovertemplate="<b>%{y}</b> (%{customdata[0]} stocks)<br>Median 3M alpha %{x:+.1f}%<br>"
+                          "Median 1M alpha %{customdata[1]:+.1f}%<br>Above RS 50-DMA %{customdata[2]:.0f}%<br>"
+                          "Leading %{customdata[3]:.0f}% · Median val Z %{customdata[4]:+.1f}σ<extra></extra>",
+        ))
+        ifig.update_layout(template="plotly_dark", paper_bgcolor="#060911", plot_bgcolor="#0b1120",
+                           height=max(360, 24 * len(agg)), margin=dict(l=12, r=12, t=20, b=16),
+                           xaxis_title="Median 3-month alpha %", yaxis=dict(autorange="reversed"))
+        st.plotly_chart(ifig, width="stretch")
+
+    rs_items = [
+        it
+        for it in (rs_universe.get("items") or [])
+        if rs_cat == "All" or it["category"] == rs_cat
+    ]
+
+    # 4 Actionable Signal Buckets
+    st.markdown("#### Actionable Trading Signal Buckets")
+    s1, s2, s3, s4 = st.columns(4)
+    bucket_defs = [
+        (s1, "Value Inflection", "Cheap + RS Turning Up", "#10b981", ["Value Inflection"]),
+        (s2, "Momentum Leaders", "Fair Val + Strong RS", "#38bdf8", ["Momentum Leader", "Momentum Emerging"]),
+        (s3, "Extended / Exhaustion", "Expensive Valuation", "#f43f5e", ["Exhaustion / Trim", "Extended Leader"]),
+        (s4, "Value Traps", "Cheap + Lagging RS", "#f59e0b", ["Value Trap"]),
+    ]
+    for col, title, sub, clr, sig_names in bucket_defs:
+        matches = [it for it in rs_items if it["signal"] in sig_names]
+        with col:
+            st.markdown(
+                f"<div class='signal-card' style='border-color:{clr}55;'>"
+                f"<div style='font-weight:700;color:{clr};'>{title} ({len(matches)})</div>"
+                f"<div style='font-size:11px;color:#94a3b8;margin-bottom:6px;'>{sub}</div>"
+                f"</div>",
+                unsafe_allow_html=True,
+            )
+            if not matches:
+                st.caption("None in current filter.")
+            else:
+                for it in matches[:8]:
+                    a1 = it.get("alpha_1m")
+                    vz = it.get("val_z")
+                    lbl = f"{it['index_name']} ({f'{a1:+.1f}% 1M' if a1 is not None else '—'}, {f'{vz:+.1f}σ' if vz is not None else '—'})"
+                    if st.button(lbl, key=f"sig_{title}_{it['index_name']}", width="stretch"):
+                        st.session_state.pending_q = it["index_name"]
+                        st.rerun()
+
+    # RRG Quadrant Chart
+    rrg_df = pd.DataFrame([it for it in rs_items if it.get("rs_ratio") is not None and it.get("rs_momentum") is not None])
+    if not rrg_df.empty:
+        q_colors = {"Leading": "#10b981", "Improving": "#38bdf8", "Weakening": "#f59e0b", "Lagging": "#f43f5e"}
+        rrg_fig = go.Figure()
+        rrg_fig.add_shape(type="rect", x0=100, x1=135, y0=100, y1=135, fillcolor="#10b981", opacity=0.07, line_width=0)
+        rrg_fig.add_shape(type="rect", x0=65, x1=100, y0=100, y1=135, fillcolor="#38bdf8", opacity=0.06, line_width=0)
+        rrg_fig.add_shape(type="rect", x0=100, x1=135, y0=65, y1=100, fillcolor="#f59e0b", opacity=0.06, line_width=0)
+        rrg_fig.add_shape(type="rect", x0=65, x1=100, y0=65, y1=100, fillcolor="#f43f5e", opacity=0.07, line_width=0)
+        rrg_fig.add_vline(x=100, line_color="#64748b", line_width=1.2)
+        rrg_fig.add_hline(y=100, line_color="#64748b", line_width=1.2)
+
+        for q_name, clr in q_colors.items():
+            sub = rrg_df[rrg_df["quadrant"] == q_name]
+            if sub.empty:
+                continue
+            rrg_fig.add_trace(
+                go.Scatter(
+                    x=sub["rs_ratio"],
+                    y=sub["rs_momentum"],
+                    mode="markers+text",
+                    name=q_name,
+                    text=sub["index_name"].str.replace("NIFTY ", "", regex=False),
+                    textposition="top center",
+                    textfont=dict(size=9),
+                    marker=dict(size=10, color=clr, line=dict(width=1, color="#0f172a")),
+                    customdata=sub[["index_name", "alpha_1m", "alpha_3m", "val_z", "signal"]],
+                    hovertemplate=(
+                        "<b>%{customdata[0]}</b><br>"
+                        "RS-Ratio: %{x:.1f} | RS-Mom: %{y:.1f}<br>"
+                        "1M Alpha: %{customdata[1]:+.1f}% | 3M Alpha: %{customdata[2]:+.1f}%<br>"
+                        "Val Z: %{customdata[3]:+.2f}σ | Signal: %{customdata[4]}<extra></extra>"
+                    ),
+                )
+            )
+
+        rrg_fig.update_layout(
+            title=f"Relative Rotation Graph (RRG) vs {benchmark} — {rs_cat}",
+            template="plotly_dark",
+            paper_bgcolor="#060911",
+            plot_bgcolor="#0b1120",
+            height=520,
+            xaxis=dict(title=f"RS-Ratio vs {benchmark} (100 = Neutral)", range=[70, 130], gridcolor="#1e293b"),
+            yaxis=dict(title="RS-Momentum (100 = Neutral)", range=[70, 130], gridcolor="#1e293b"),
+        )
+        st.plotly_chart(rrg_fig, width="stretch")
+
+    # RS Leaderboard Table
+    if rs_items:
+        lb_df = pd.DataFrame(rs_items)[
+            [
+                "index_name",
+                "category",
+                "alpha_1w",
+                "alpha_1m",
+                "alpha_3m",
+                "alpha_6m",
+                "alpha_1y",
+                "mansfield_rs",
+                "quadrant",
+                "val_z",
+                "beta_1y",
+                "is_52w_rs_high",
+                "signal",
+                "signal_reason",
+            ]
+        ].sort_values(by="alpha_3m", ascending=False, na_position="last")
+        lb_df.columns = [
+            "Stock",
+            "Industry",
+            "1W Alpha %",
+            "1M Alpha %",
+            "3M Alpha %",
+            "6M Alpha %",
+            "1Y Alpha %",
+            "Mansfield RS %",
+            "RRG Quadrant",
+            "Val Z",
+            "1Y Beta",
+            "52W RS High",
+            "Signal",
+            "Reason",
+        ]
+        st.dataframe(lb_df, width="stretch", hide_index=True)
+        st.download_button(
+            "Download RS Leaderboard CSV",
+            lb_df.to_csv(index=False).encode("utf-8"),
+            file_name=f"nifty_rs_{benchmark.replace(' ', '_').lower()}.csv",
+            mime="text/csv",
+        )
+
+# ==================== TAB 3: SCREENER ====================
+with tab_screener:
+    sc_cat = st.selectbox("Industry", ["All"] + all_categories, index=0, key="sc_cat")
+    sc_q = st.text_input("Filter Screener", placeholder="Search index name...", key="sc_q")
+
+    scr_rows = []
+    for m in catalog:
+        name = m["index_name"]
+        if sc_cat != "All" and m["category"] != sc_cat:
+            continue
+        if sc_q.strip() and sc_q.strip().lower() not in name.lower():
+            continue
+        s = summaries.get(name) or {}
+        scr_rows.append(
+            {
+                "Stock": name,
+                "Company": m.get("name"),
+                "Industry": m["category"],
+                "Close": s.get("latest_close"),
+                "1Y Ret %": s.get("return_1y_pct"),
+                "PEG": s.get("latest_peg"),
+                "PEG Z": s.get("peg_z"),
+                "P/E": s.get("latest_pe"),
+                "P/E Z": s.get("pe_z"),
+                "P/B": s.get("latest_pb"),
+                "P/B Z": s.get("pb_z"),
+                "P/B-G": s.get("latest_pbg"),
+                "P/B-G Z": s.get("pbg_z"),
+                "Div Yld %": s.get("latest_div_yield"),
+                "Div Yld Z": s.get("div_yield_z"),
+                "EY %": s.get("latest_ey"),
+                "EY Z": s.get("ey_z"),
+                "Bond-Eq Gap": s.get("latest_bond_equity_gap"),
+                "Bond-Eq Gap Z": s.get("bond_equity_gap_z"),
+                "Regime": s.get("regime"),
+            }
+        )
+
+    scr_df = pd.DataFrame(scr_rows)
+    st.dataframe(scr_df, width="stretch", hide_index=True, height=560)
+    if not scr_df.empty:
+        st.download_button(
+            "Download Full Valuation Screener CSV",
+            scr_df.to_csv(index=False).encode("utf-8"),
+            file_name="nifty_valuation_screener.csv",
+            mime="text/csv",
+        )
+
+# ==================== TAB 4: VALUATION MATRIX ====================
+with tab_matrix:
+    mx1, mx2 = st.columns(2)
+    with mx1:
+        x_lbl = st.selectbox("X-Axis Metric", [m["z_label"] for m in METRIC_SPECS], index=1)
+    with mx2:
+        y_lbl = st.selectbox("Y-Axis Metric", [m["z_label"] for m in METRIC_SPECS], index=2)
+
+    x_spec = METRIC_BY_LABEL[x_lbl]
+    y_spec = METRIC_BY_LABEL[y_lbl]
+
+    mx_rows = []
+    for m in catalog:
+        s = summaries.get(m["index_name"])
+        if not s:
+            continue
+        xz = s.get(f"{x_spec['key']}_z")
+        yz = s.get(f"{y_spec['key']}_z")
+        if xz is None or yz is None:
+            continue
+        mx_rows.append(
+            {
+                "index_name": m["index_name"],
+                "category": m["category"],
+                "x_z": xz,
+                "y_z": yz,
+                "x_raw": s.get(f"latest_{x_spec['key']}"),
+                "y_raw": s.get(f"latest_{y_spec['key']}"),
+                "regime": s.get("regime", "Fair Value"),
+            }
+        )
+
+    mx_df = pd.DataFrame(mx_rows)
+    if not mx_df.empty:
+        # Colour by "expensiveness": flip yield-type metrics (higher = cheaper) so red always = expensive
+        x_sign = 1.0 if x_spec["lower_is_cheaper"] else -1.0
+        y_sign = 1.0 if y_spec["lower_is_cheaper"] else -1.0
+        mx_df["rich_z"] = x_sign * mx_df["x_z"] + y_sign * mx_df["y_z"]
+    if mx_df.empty:
+        st.info("No stocks have both selected metrics available.")
+    else:
+        mx_fig = go.Figure()
+        mx_fig.add_vline(x=0, line_color="#475569")
+        mx_fig.add_hline(y=0, line_color="#475569")
+        mx_fig.add_trace(
+            go.Scatter(
+                x=mx_df["x_z"],
+                y=mx_df["y_z"],
+                mode="markers+text",
+                text=mx_df["index_name"].str.replace("NIFTY ", "", regex=False),
+                textposition="top center",
+                textfont=dict(size=8),
+                marker=dict(
+                    size=9,
+                    color=mx_df["rich_z"],
+                    colorscale="RdYlGn_r",
+                    showscale=True,
+                    colorbar=dict(title="Rich ↑ / Cheap ↓"),
+                ),
+                customdata=mx_df[["index_name", "category", "x_raw", "y_raw", "regime"]],
+                hovertemplate=(
+                    "<b>%{customdata[0]}</b> (%{customdata[1]})<br>"
+                    f"{x_spec['short']}: %{{x:+.2f}}σ (Raw: %{{customdata[2]:.2f}})<br>"
+                    f"{y_spec['short']}: %{{y:+.2f}}σ (Raw: %{{customdata[3]:.2f}})<br>"
+                    "Regime: %{customdata[4]}<extra></extra>"
+                ),
+            )
+        )
+        mx_fig.update_layout(
+            title=f"Valuation Matrix — {x_spec['short']} vs {y_spec['short']} ({lookback_years}Y)",
+            template="plotly_dark",
+            paper_bgcolor="#060911",
+            plot_bgcolor="#0b1120",
+            height=560,
+            xaxis=dict(title=x_spec["z_label"], gridcolor="#1e293b"),
+            yaxis=dict(title=y_spec["z_label"], gridcolor="#1e293b"),
+        )
+        st.plotly_chart(mx_fig, width="stretch")
+
+# ---------------- Footer ----------------
+st.markdown("---")
+st.caption(
+    "Data: NSE daily bhavcopy (prices, split/bonus-adjusted), Screener.in (EPS, book value, dividends; restated to "
+    "today's share count), NSE Indices (NIFTY 500 / NIFTY 50) and FRED India 10Y G-Sec. "
+    + AUTHOR_LINE
+)

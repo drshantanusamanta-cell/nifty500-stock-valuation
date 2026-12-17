@@ -1,0 +1,46 @@
+# Daily update of the NIFTY 500 stock history (data/history).
+# Fetches only the new trading day(s), refreshes ~100 companies' fundamentals in rotation,
+# and commits the files that changed.  (c) Dr Shantanu Samanta
+name: Update stock data
+
+on:
+  schedule:
+    # 13:52 UTC = 19:22 IST, Monday-Friday (after NSE publishes the day's bhavcopy)
+    - cron: "52 13 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-stock-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch new data
+        run: python update_data.py --rotate 100 --workers 3
+
+      - name: Commit changed history files
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history
+          if git diff --cached --quiet; then
+            echo "No new data."
+          else
+            git commit -m "Data: NSE/Screener update $(date -u +%Y-%m-%d)"
+            git push
+          fi
