@@ -23,6 +23,7 @@ from core.analytics import compute_series_and_summary
 from core.rs_analytics import compute_relative_strength_series
 from core.features import stock_frame
 from core.universe import read_precomputed, reclassify, score_universe
+from core.owner import owner_gate
 from core.storage import Storage
 from core.peg_cagr import ZONES, build_peg, entry_backtest, zone_of
 
@@ -436,11 +437,14 @@ with st.sidebar:
     st.divider()
     last_px = storage.df("SELECT MAX(trade_date) AS d FROM prices")["d"].iloc[0]
     st.caption(f"Prices up to **{last_px}** · updated every weekday evening by the repo's GitHub Action.")
-    if st.button("Reload latest data", width="stretch"):
-        storage.sync_from_history()
-        st.cache_data.clear()
-        st.session_state.cache_nonce += 1
-        st.rerun()
+    with st.expander("🔒 Owner tools — data reload", expanded=bool(st.session_state.get("owner_ok"))):
+        if owner_gate():
+            st.caption("Load the newest nightly data files now instead of waiting for the app to pick them up.")
+            if st.button("Reload latest data", width="stretch"):
+                storage.sync_from_history()
+                st.cache_data.clear()
+                st.session_state.cache_nonce += 1
+                st.rerun()
 
 
 # ---------------- Load Selected Stock & Universe ----------------
