@@ -1,5 +1,5 @@
 """
-NIFTY 500 Stocks — Valuation, Z-Score & Relative Strength Terminal (Streamlit App)
+NSE Stocks Sector-wise Valuation and Relative Strength Dashboard (Streamlit App)
 --------------------
 Every current NIFTY 500 stock: PEG, P/E, P/B, P/B-to-growth, dividend yield,
 earnings yield and bond-equity gap Z-scores against its own history (from 2010),
@@ -28,33 +28,140 @@ from core.storage import Storage
 from core.peg_cagr import ZONES, build_peg, entry_backtest, zone_of
 
 st.set_page_config(
-    page_title="NIFTY 500 Stocks — Valuation & RS Terminal",
+    page_title="NSE Stocks Valuation & RS Dashboard",
     page_icon="📈",
     layout="wide",
     initial_sidebar_state="expanded",
-    menu_items={"About": "NIFTY 500 Stocks Valuation & RS Terminal · © Dr Shantanu Samanta · "
+    menu_items={"About": "NSE Stocks Sector-wise Valuation and Relative Strength Dashboard · © Dr Shantanu Samanta · "
                          "Educational tool, not investment advice."},
 )
 
 AUTHOR_LINE = "© Dr Shantanu Samanta · Educational tool, not investment advice."
 
-# Subtle dark-terminal polish
+# Pastel blue / pink / violet theme with card-style sections
 st.markdown(
     """
     <style>
-      .block-container { padding-top: 1.25rem; padding-bottom: 2rem; }
-      div[data-testid="stMetric"] {
-        background: rgba(15, 23, 42, 0.65);
-        border: 1px solid rgba(51, 65, 85, 0.65);
-        border-radius: 12px;
-        padding: 12px 14px;
+      /* ---------- page background ---------- */
+      .stApp {
+        background:
+          radial-gradient(1200px 700px at 0% 0%, rgba(147, 197, 253, 0.55), transparent 60%),
+          radial-gradient(1000px 700px at 100% 10%, rgba(249, 168, 212, 0.50), transparent 60%),
+          radial-gradient(1100px 800px at 50% 100%, rgba(196, 181, 253, 0.55), transparent 60%),
+          linear-gradient(135deg, #e0f2fe 0%, #fce7f3 50%, #ede9fe 100%);
+        background-attachment: fixed;
       }
-      .signal-card {
-        border-radius: 12px;
+      [data-testid="stHeader"] { background: transparent; }
+      .block-container { padding-top: 1.4rem; padding-bottom: 2.5rem; max-width: 1500px; }
+      h1, h2, h3, h4 { color: #1e1b4b; letter-spacing: -0.01em; }
+
+      /* ---------- sidebar ---------- */
+      [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, rgba(255,255,255,0.80), rgba(245,240,255,0.88));
+        border-right: 1px solid rgba(167, 139, 250, 0.35);
+        backdrop-filter: blur(8px);
+      }
+      [data-testid="stSidebar"] h1 { font-size: 1.25rem; line-height: 1.35; color: #4c1d95; }
+      [data-testid="stSidebar"] h3 {
+        font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6d28d9;
+        border-bottom: 2px solid rgba(167, 139, 250, 0.45); padding-bottom: 4px; margin-top: 0.4rem;
+      }
+
+      /* ---------- title banner ---------- */
+      .app-banner {
+        background: linear-gradient(120deg, #6366f1 0%, #8b5cf6 45%, #ec4899 100%);
+        color: #ffffff; border-radius: 18px; padding: 16px 22px; margin-bottom: 14px;
+        box-shadow: 0 10px 28px rgba(124, 58, 237, 0.25);
+      }
+      .app-banner .t { font-size: 1.45rem; font-weight: 800; line-height: 1.25; }
+      .app-banner .s { font-size: 0.86rem; opacity: 0.92; margin-top: 4px; }
+
+      /* ---------- metric cards ---------- */
+      div[data-testid="stMetric"] {
+        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid rgba(167, 139, 250, 0.35);
+        border-top: 4px solid #8b5cf6;
+        border-radius: 14px;
         padding: 12px 14px;
-        border: 1px solid rgba(51, 65, 85, 0.7);
-        background: rgba(15, 23, 42, 0.55);
+        box-shadow: 0 4px 14px rgba(99, 102, 241, 0.10);
+      }
+      div[data-testid="stMetric"] label { color: #6b7280 !important; font-weight: 600; }
+
+      /* ---------- tabs ---------- */
+      [data-testid="stTabs"] [role="tablist"], .stTabs [data-baseweb="tab-list"] {
+        gap: 6px; background: rgba(255,255,255,0.65); padding: 6px; border-radius: 14px;
+        border: 1px solid rgba(167, 139, 250, 0.30);
+      }
+      [data-testid="stTab"], .stTabs [data-baseweb="tab"] {
+        border-radius: 10px; padding: 8px 14px; font-weight: 600; color: #4338ca;
+        background: transparent;
+      }
+      [data-testid="stTab"][aria-selected="true"], .stTabs [aria-selected="true"] {
+        background: linear-gradient(120deg, #6366f1, #a855f7) !important; color: #ffffff !important;
+        box-shadow: 0 4px 12px rgba(124, 58, 237, 0.30);
+      }
+      .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display: none; }
+      [data-testid="stTabPanel"], .stTabs [data-baseweb="tab-panel"] {
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(167, 139, 250, 0.28);
+        border-radius: 18px; padding: 18px 20px 22px; margin-top: 10px;
+        box-shadow: 0 8px 26px rgba(99, 102, 241, 0.10);
+      }
+
+      /* ---------- section headings inside tabs ---------- */
+      [data-testid="stTabPanel"] h3, [data-testid="stTabPanel"] h4 {
+        background: linear-gradient(90deg, rgba(99,102,241,0.12), rgba(236,72,153,0.08) 70%, transparent);
+        border-left: 5px solid #8b5cf6; border-radius: 8px;
+        padding: 8px 12px; margin: 18px 0 10px;
+      }
+
+      /* ---------- expanders, tables, charts ---------- */
+      [data-testid="stExpander"] {
+        background: rgba(255,255,255,0.80); border: 1px solid rgba(167,139,250,0.35);
+        border-radius: 12px;
+      }
+      [data-testid="stDataFrame"], [data-testid="stDataEditor"] {
+        border-radius: 12px; overflow: hidden; border: 1px solid rgba(167,139,250,0.30);
+        box-shadow: 0 2px 10px rgba(99,102,241,0.07);
+      }
+      [data-testid="stPlotlyChart"] {
+        background: rgba(255,255,255,0.90); border: 1px solid rgba(167,139,250,0.28);
+        border-radius: 14px; padding: 6px; box-shadow: 0 4px 16px rgba(99,102,241,0.08);
+      }
+      [data-testid="stAlert"] { border-radius: 12px; }
+      [data-testid="stTab"] p { font-weight: 600; }
+      [data-testid="stTab"][aria-selected="true"] p { color: #ffffff !important; }
+      [role="tablist"] { flex-wrap: wrap; }
+
+      /* ---------- attribution ---------- */
+      .app-banner .by {
+        display: inline-block; margin-top: 8px; background: rgba(255,255,255,0.22);
+        border: 1px solid rgba(255,255,255,0.55); border-radius: 999px; padding: 4px 14px;
+        font-size: 0.95rem; font-weight: 700;
+      }
+      .app-footer {
+        margin-top: 28px; border-radius: 16px; padding: 16px 22px; color: #ffffff; text-align: center;
+        background: linear-gradient(120deg, #6366f1 0%, #8b5cf6 45%, #ec4899 100%);
+        box-shadow: 0 10px 28px rgba(124, 58, 237, 0.22);
+      }
+      .app-footer .n { font-size: 1.15rem; font-weight: 800; }
+      .app-footer .d { font-size: 0.82rem; opacity: 0.92; margin-top: 4px; }
+      .side-by {
+        background: linear-gradient(120deg, #6366f1, #ec4899); color: #fff; border-radius: 10px;
+        padding: 6px 10px; font-weight: 700; font-size: 0.9rem; text-align: center; margin: 2px 0 8px;
+      }
+      .stButton > button, .stDownloadButton > button {
+        border-radius: 10px; border: 1px solid rgba(124,58,237,0.35); font-weight: 600;
+      }
+
+      /* ---------- signal bucket cards ---------- */
+      .signal-card {
+        border-radius: 14px;
+        padding: 12px 14px;
+        border: 1px solid rgba(167, 139, 250, 0.45);
+        background: rgba(255, 255, 255, 0.92);
         margin-bottom: 8px;
+        box-shadow: 0 3px 10px rgba(99,102,241,0.08);
       }
     </style>
     """,
@@ -80,7 +187,7 @@ METRIC_SPECS: list[dict[str, Any]] = [
         "unit": "x",
         "color": "#a78bfa",
         "lower_is_cheaper": True,
-        "desc": "Price-to-Earnings multiple published by NSE Indices",
+        "desc": "Price-to-Earnings multiple",
     },
     {
         "key": "pb",
@@ -90,7 +197,7 @@ METRIC_SPECS: list[dict[str, Any]] = [
         "unit": "x",
         "color": "#f59e0b",
         "lower_is_cheaper": True,
-        "desc": "Price-to-Book multiple published by NSE Indices",
+        "desc": "Price-to-Book multiple",
     },
     {
         "key": "pbg",
@@ -135,6 +242,29 @@ METRIC_SPECS: list[dict[str, Any]] = [
 ]
 METRIC_BY_KEY = {m["key"]: m for m in METRIC_SPECS}
 METRIC_BY_LABEL = {m["z_label"]: m for m in METRIC_SPECS}
+
+WINDOWS = ["1M", "3M", "6M", "1Y", "3Y", "5Y", "ALL"]
+WINDOW_DAYS = {"1M": 31, "3M": 92, "6M": 183, "1Y": 366, "3Y": 3 * 366, "5Y": 5 * 366}
+
+
+def window_picker(key: str, default: str = "1Y", label: str = "Time window") -> str:
+    """1M / 3M / 6M / 1Y / 3Y / 5Y / ALL selector (display only: never changes any calculation)."""
+    v = st.segmented_control(label, WINDOWS, default=default, key=key, selection_mode="single")
+    return v or default
+
+
+def window_start(last_date, win: str):
+    return None if win == "ALL" else pd.Timestamp(last_date) - pd.Timedelta(days=WINDOW_DAYS[win])
+
+
+def hide_non_trading_days(fig: go.Figure, dates) -> None:
+    """Close weekend/holiday gaps so candles sit side by side."""
+    d = pd.to_datetime(pd.Series(dates)).dt.normalize()
+    if len(d) < 2:
+        return
+    full = pd.date_range(d.min(), d.max(), freq="D")
+    missing = full.difference(pd.DatetimeIndex(d.unique()))
+    fig.update_xaxes(rangebreaks=[dict(values=[x.strftime("%Y-%m-%d") for x in missing])])
 
 
 ZONE_COLOURS = {  # signed zone (negative = cheap) -> colour
@@ -223,7 +353,7 @@ def link_crosshair(fig: go.Figure, n_rows: int) -> go.Figure:
         spikesnap="cursor",
         spikedash="dot",
         spikethickness=1,
-        spikecolor="#cbd5e1",
+        spikecolor="#7c3aed",
     )
     for i in range(1, n_rows + 1):
         ya = lay.setdefault("yaxis" if i == 1 else f"yaxis{i}", {})
@@ -231,7 +361,7 @@ def link_crosshair(fig: go.Figure, n_rows: int) -> go.Figure:
     lay["hovermode"] = "x unified"
     lay["hoversubplots"] = "axis"
     lay["spikedistance"] = -1
-    lay["hoverlabel"] = dict(bgcolor="rgba(15,23,42,0.92)", bordercolor="#334155", font=dict(size=12),
+    lay["hoverlabel"] = dict(bgcolor="rgba(255,255,255,0.96)", bordercolor="#a78bfa", font=dict(size=12, color="#1e1b4b"),
                              namelength=-1)
     lay.setdefault("xaxis", {})["hoverformat"] = "%d %b %Y"
     return go.Figure(d)
@@ -378,8 +508,8 @@ all_categories = sorted({m["category"] for m in catalog})
 
 # ---------------- Sidebar ----------------
 with st.sidebar:
-    st.title("📈 NIFTY 500 Stocks")
-    st.caption("by **Dr Shantanu Samanta** · Source: NSE bhavcopy, Screener.in, niftyindices.com, FRED")
+    st.title("📈 NSE Stocks Sector-wise Valuation and Relative Strength Dashboard")
+    st.markdown("<div class='side-by'>by Dr Shantanu Samanta</div>", unsafe_allow_html=True)
 
     q = st.text_input("Stock — symbol or company name", key="stock_q", placeholder="e.g. TCS, HDFC Bank, tata")
     qs = q.strip().upper()
@@ -487,10 +617,11 @@ for pt in series_list:
 
 
 # ---------------- Header & KPI Row ----------------
+st.markdown("<div class='app-banner'><div class='t'>NSE Stocks Sector-wise Valuation and Relative Strength Dashboard</div><div class='s'>Valuation Z-scores · Relative strength · Signal buckets · Backtest Lab</div><div class='by'>Created by Dr Shantanu Samanta</div></div>", unsafe_allow_html=True)
 st.markdown(
     f"### {selected_index} &nbsp; "
-    f"<span style='font-size:0.95rem;color:#cbd5e1;font-weight:600;'>{meta['name'] if meta else ''}</span> &nbsp; "
-    f"<span style='font-size:0.85rem;color:#94a3b8;font-weight:500;'>"
+    f"<span style='font-size:0.95rem;color:#4c1d95;font-weight:600;'>{meta['name'] if meta else ''}</span> &nbsp; "
+    f"<span style='font-size:0.85rem;color:#6b7280;font-weight:500;'>"
     f"{meta['category'] if meta else ''} · {synced_count}/{len(catalog)} stocks scored · "
     f"10Y G-Sec: {latest_gsec if latest_gsec is not None else '—'}%</span>",
     unsafe_allow_html=True,
@@ -549,10 +680,10 @@ for col, spec in zip(strip_cols, METRIC_SPECS):
     rv = summary.get(f"latest_{k}")
     zv = summary.get(f"{k}_z")
     col.markdown(
-        f"<div style='background:#0f172a;border:1px solid {'#6366f1' if k == selected_metric_key else '#1e293b'};"
+        f"<div style='background:rgba(255,255,255,0.88);border:1px solid {'#7c3aed' if k == selected_metric_key else 'rgba(167,139,250,0.35)'};box-shadow:0 2px 8px rgba(99,102,241,0.08);"
         f"border-radius:10px;padding:8px 10px;'>"
-        f"<div style='font-size:11px;color:#94a3b8;'>{spec['short']}</div>"
-        f"<div style='font-size:14px;font-weight:700;color:#f8fafc;'>"
+        f"<div style='font-size:11px;color:#6b7280;font-weight:600;'>{spec['short']}</div>"
+        f"<div style='font-size:14px;font-weight:700;color:#1e1b4b;'>"
         f"{f'{rv:.2f}' if rv is not None else '—'} "
         f"<span style='font-size:12px;color:{spec['color']};'>"
         f"{f'({zv:+.2f}σ)' if zv is not None else ''}</span></div></div>",
@@ -577,24 +708,30 @@ with tab_charts:
     if not series_list:
         st.info("No historical series available for this index.")
     else:
-        c1, c2, c3, c4, c5 = st.columns([1.3, 1.3, 1.1, 1.1, 1.2])
+        span = window_picker("main_window", default="1Y")
+        c1, c3, c4, c5 = st.columns([1.3, 1.1, 1.1, 1.6])
         with c1:
             price_style = st.radio("Price Type", ["Candlestick", "Line / Area"], horizontal=True)
-        with c2:
-            span = st.radio("Chart Span", ["1Y", "3Y", "5Y", "MAX"], index=1, horizontal=True)
         with c3:
             overlay_pe = st.checkbox("+ Overlay P/E Z", value=False, disabled=(selected_metric_key == "pe"))
         with c4:
             overlay_pb = st.checkbox("+ Overlay P/B Z", value=False, disabled=(selected_metric_key == "pb"))
         with c5:
+            show_dma = st.checkbox("Moving averages (20/50/200)", value=True)
             show_raw = st.checkbox("Show Raw vs Mean", value=True)
             show_rs_panel = st.checkbox(f"Show RS vs {benchmark}", value=True)
 
         df_plot = pd.DataFrame(series_list)
         df_plot["dt"] = pd.to_datetime(df_plot["date"])
-        if span != "MAX":
-            days_map = {"1Y": 365, "3Y": 365 * 3, "5Y": 365 * 5}
-            cutoff = df_plot["dt"].max() - pd.Timedelta(days=days_map[span])
+        # Display-only price overlays (computed on full history before the window is applied)
+        _c = pd.to_numeric(df_plot["close"], errors="coerce")
+        for _n in (20, 50, 200):
+            df_plot[f"dma{_n}"] = _c.rolling(_n, min_periods=_n).mean()
+        if "volume" in idx_df.columns:
+            df_plot = df_plot.merge(idx_df[["trade_date", "volume"]].rename(columns={"trade_date": "date"}),
+                                    on="date", how="left")
+        cutoff = window_start(df_plot["dt"].max(), span)
+        if cutoff is not None:
             df_plot = df_plot[df_plot["dt"] >= cutoff].copy()
 
         # Rebase RS lines to 100 at start of visible span
@@ -636,10 +773,9 @@ with tab_charts:
                     low=df_plot["low"],
                     close=df_plot["close"],
                     name="OHLC",
-                    increasing_line_color="#10b981",
-                    decreasing_line_color="#f43f5e",
-                    increasing_fillcolor="#10b981",
-                    decreasing_fillcolor="#f43f5e",
+                    increasing=dict(line=dict(color="#059669", width=1), fillcolor="#10b981"),
+                    decreasing=dict(line=dict(color="#dc2626", width=1), fillcolor="#f43f5e"),
+                    whiskerwidth=0.4,
                 ),
                 row=1,
                 col=1,
@@ -658,6 +794,24 @@ with tab_charts:
                 row=1,
                 col=1,
             )
+
+        if show_dma:
+            for _n, _clr in ((20, "#f59e0b"), (50, "#3b82f6"), (200, "#7c3aed")):
+                if df_plot[f"dma{_n}"].notna().any():
+                    fig.add_trace(go.Scatter(x=df_plot["date"], y=df_plot[f"dma{_n}"], mode="lines",
+                                             name=f"{_n}-DMA", line=dict(color=_clr, width=1.3),
+                                             hovertemplate="%{y:,.2f}"), row=1, col=1)
+        if "volume" in df_plot.columns and df_plot["volume"].notna().any() and price_style == "Candlestick":
+            _vmax = float(df_plot["volume"].max() or 0)
+            if _vmax > 0:
+                _lo, _hi = float(df_plot["low"].min()), float(df_plot["high"].max())
+                _band = (_hi - _lo) * 0.18  # volume drawn in the bottom 18% of the price panel
+                _up = df_plot["close"] >= df_plot["open"]
+                fig.add_trace(go.Bar(x=df_plot["date"], y=df_plot["volume"] / _vmax * _band,
+                                     base=_lo - _band * 1.05, name="Volume",
+                                     marker_color=np.where(_up, "rgba(16,185,129,0.35)", "rgba(244,63,94,0.35)"),
+                                     customdata=df_plot["volume"], hovertemplate="%{customdata:,.0f}",
+                                     showlegend=False), row=1, col=1)
 
         # Row 2: Active Z-Score
         z_col = f"{selected_metric_key}_z"
@@ -741,7 +895,7 @@ with tab_charts:
                     y=df_plot["rs_norm"],
                     mode="lines",
                     name=f"RS vs {benchmark}",
-                    line=dict(color="#22d3ee", width=2),
+                    line=dict(color="#0891b2", width=2),
                 ),
                 row=next_row,
                 col=1,
@@ -771,17 +925,20 @@ with tab_charts:
             fig.add_hline(y=100, line_dash="dot", line_color="#475569", row=next_row, col=1)
 
         fig.update_layout(
-            template="plotly_dark",
-            paper_bgcolor="#060911",
-            plot_bgcolor="#0b1120",
+            template="plotly_white",
+            paper_bgcolor="rgba(255,255,255,0)",
+            plot_bgcolor="rgba(250,248,255,0.85)",
             height=290 * n_rows,
-            margin=dict(l=12, r=12, t=38, b=16),
+            margin=dict(l=12, r=12, t=38, b=70),
             hovermode="x unified",
             xaxis_rangeslider_visible=False,
-            legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1),
+            legend=dict(orientation="h", yanchor="top", y=-0.03, xanchor="center", x=0.5),
         )
-        fig.update_xaxes(showgrid=True, gridcolor="#1e293b", rangeslider_visible=False)
-        fig.update_yaxes(showgrid=True, gridcolor="#1e293b")
+        fig.update_xaxes(showgrid=True, gridcolor="#e7e3f5", rangeslider_visible=False)
+        fig.update_yaxes(showgrid=True, gridcolor="#e7e3f5")
+        fig.update_yaxes(side="right", row=1, col=1)
+        if span in ("1M", "3M", "6M", "1Y"):
+            hide_non_trading_days(fig, df_plot["date"])
         fig = link_crosshair(fig, n_rows)
         st.plotly_chart(fig, width="stretch")
         st.markdown(f"<div style='margin-top:-6px'>{active_metric['short']} colours: "
@@ -896,17 +1053,22 @@ with tab_peg:
         # Chart: price with entries + a panel per metric used (max 3), linked crosshair
         used = list(dict.fromkeys(k for k, _, _ in rules))[:3]
         n_rows = 1 + len(used)
+        bt_win = window_picker("bt_window", default="ALL", label="Chart window (statistics always use full history)")
+        _bs = window_start(bdf.index.max(), bt_win)
+        pv = bdf if _bs is None else bdf[bdf.index >= _bs]
+        pmask = mask.loc[pv.index]
+        pentries = [d for d in entries if d in pv.index]
         fa = make_subplots(rows=n_rows, cols=1, shared_xaxes=True, vertical_spacing=0.05,
                            row_heights=[0.5] + [0.5 / max(1, len(used))] * len(used),
                            subplot_titles=[f"{selected_index} (log) — ▲ fresh entry, shaded = rule true"]
                            + [BT_METRICS[k][0] for k in used])
-        fa.add_trace(go.Scatter(x=bdf.index, y=bdf["close"], name="Close", line=dict(color="#94a3b8", width=1.2),
+        fa.add_trace(go.Scatter(x=pv.index, y=pv["close"], name="Close", line=dict(color="#475569", width=1.2),
                                 hovertemplate="%{y:,.2f}"), 1, 1)
-        on = bdf["close"].where(mask)
-        fa.add_trace(go.Scatter(x=bdf.index, y=on, name="Rule true", mode="lines",
+        on = pv["close"].where(pmask)
+        fa.add_trace(go.Scatter(x=pv.index, y=on, name="Rule true", mode="lines",
                                 line=dict(color="#22c55e", width=2.4), hoverinfo="skip"), 1, 1)
-        if entries:
-            e = bdf.loc[entries]
+        if pentries:
+            e = pv.loc[pentries]
             cd = e[[f"fwd_{h}" for h, _ in BT_HORIZONS[:4]]].round(1).values
             fa.add_trace(go.Scatter(x=e.index, y=e["close"], mode="markers", name="Entry",
                                     marker=dict(symbol="triangle-up", size=12, color="#22c55e",
@@ -916,17 +1078,17 @@ with tab_peg:
                                                   "6M %{customdata[2]}% · 1Y %{customdata[3]}%"), 1, 1)
         palette = ["#a78bfa", "#38bdf8", "#f59e0b"]
         for i, k in enumerate(used):
-            fa.add_trace(go.Scatter(x=bdf.index, y=bdf[k], name=BT_METRICS[k][0],
+            fa.add_trace(go.Scatter(x=pv.index, y=pv[k], name=BT_METRICS[k][0],
                                     line=dict(color=palette[i], width=1.4), hovertemplate="%{y:,.2f}"), i + 2, 1)
             for kk, op, v in rules:
                 if kk == k:
                     fa.add_hline(y=v, line_dash="dash", line_color="#22c55e", row=i + 2, col=1)
         fa.update_yaxes(type="log", row=1, col=1)
-        fa.update_layout(template="plotly_dark", paper_bgcolor="#060911", plot_bgcolor="#0b1120",
-                         height=380 + 200 * len(used), margin=dict(l=12, r=12, t=38, b=16),
-                         legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1))
-        fa.update_xaxes(showgrid=True, gridcolor="#1e293b")
-        fa.update_yaxes(showgrid=True, gridcolor="#1e293b")
+        fa.update_layout(template="plotly_white", paper_bgcolor="rgba(255,255,255,0)", plot_bgcolor="rgba(250,248,255,0.85)",
+                         height=380 + 200 * len(used), margin=dict(l=12, r=12, t=38, b=60),
+                         legend=dict(orientation="h", yanchor="top", y=-0.04, xanchor="center", x=0.5))
+        fa.update_xaxes(showgrid=True, gridcolor="#e7e3f5")
+        fa.update_yaxes(showgrid=True, gridcolor="#e7e3f5")
         st.plotly_chart(link_crosshair(fa, n_rows), width="stretch")
 
         if not entries:
@@ -947,7 +1109,7 @@ with tab_peg:
                                                       "%{customdata[1]:.0f}% · beat bmk %{customdata[2]:.0f}%<extra>"
                                                       + lab + "</extra>"))
                 fb.add_hline(y=0, line_color="#94a3b8")
-                fb.update_layout(template="plotly_dark", paper_bgcolor="#060911", plot_bgcolor="#0b1120",
+                fb.update_layout(template="plotly_white", paper_bgcolor="rgba(255,255,255,0)", plot_bgcolor="rgba(250,248,255,0.85)",
                                  barmode="group", height=400, title=title, yaxis_title="%",
                                  legend=dict(orientation="h", y=-0.15))
                 col.plotly_chart(fb, width="stretch")
@@ -1091,7 +1253,7 @@ with tab_rs:
                           "Median 1M alpha %{customdata[1]:+.1f}%<br>Above RS 50-DMA %{customdata[2]:.0f}%<br>"
                           "Leading %{customdata[3]:.0f}% · Median val Z %{customdata[4]:+.1f}σ<extra></extra>",
         ))
-        ifig.update_layout(template="plotly_dark", paper_bgcolor="#060911", plot_bgcolor="#0b1120",
+        ifig.update_layout(template="plotly_white", paper_bgcolor="rgba(255,255,255,0)", plot_bgcolor="rgba(250,248,255,0.85)",
                            height=max(360, 24 * len(agg)), margin=dict(l=12, r=12, t=20, b=16),
                            xaxis_title="Median 3-month alpha %", yaxis=dict(autorange="reversed"))
         st.plotly_chart(ifig, width="stretch")
@@ -1134,8 +1296,8 @@ with tab_rs:
             st.markdown(
                 f"<div class='signal-card' style='border-color:{clr}55;'>"
                 f"<div style='font-weight:700;color:{clr};'>{title} ({len(matches)})</div>"
-                f"<div style='font-size:11px;color:#94a3b8;margin-bottom:6px;'>{sub} · top 8 · "
-                f"<span style='color:#cbd5e1'>1M alpha · val Z · industry</span></div>"
+                f"<div style='font-size:11px;color:#6b7280;margin-bottom:6px;'>{sub} · top 8 · "
+                f"<span style='color:#4c1d95'>1M alpha · val Z · industry</span></div>"
                 f"</div>",
                 unsafe_allow_html=True,
             )
@@ -1213,7 +1375,7 @@ with tab_rs:
                     text=sub["index_name"].str.replace("NIFTY ", "", regex=False),
                     textposition="top center",
                     textfont=dict(size=9),
-                    marker=dict(size=10, color=clr, line=dict(width=1, color="#0f172a")),
+                    marker=dict(size=10, color=clr, line=dict(width=1, color="#ffffff")),
                     customdata=sub[["index_name", "alpha_1m", "alpha_3m", "val_z", "signal"]],
                     hovertemplate=(
                         "<b>%{customdata[0]}</b><br>"
@@ -1226,12 +1388,12 @@ with tab_rs:
 
         rrg_fig.update_layout(
             title=f"Relative Rotation Graph (RRG) vs {benchmark} — {rs_cat}",
-            template="plotly_dark",
-            paper_bgcolor="#060911",
-            plot_bgcolor="#0b1120",
+            template="plotly_white",
+            paper_bgcolor="rgba(255,255,255,0)",
+            plot_bgcolor="rgba(250,248,255,0.85)",
             height=520,
-            xaxis=dict(title=f"RS-Ratio vs {benchmark} (100 = Neutral)", range=[70, 130], gridcolor="#1e293b"),
-            yaxis=dict(title="RS-Momentum (100 = Neutral)", range=[70, 130], gridcolor="#1e293b"),
+            xaxis=dict(title=f"RS-Ratio vs {benchmark} (100 = Neutral)", range=[70, 130], gridcolor="#e7e3f5"),
+            yaxis=dict(title="RS-Momentum (100 = Neutral)", range=[70, 130], gridcolor="#e7e3f5"),
         )
         st.plotly_chart(rrg_fig, width="stretch")
 
@@ -1397,19 +1559,19 @@ with tab_matrix:
         )
         mx_fig.update_layout(
             title=f"Valuation Matrix — {x_spec['short']} vs {y_spec['short']} ({lookback_years}Y)",
-            template="plotly_dark",
-            paper_bgcolor="#060911",
-            plot_bgcolor="#0b1120",
+            template="plotly_white",
+            paper_bgcolor="rgba(255,255,255,0)",
+            plot_bgcolor="rgba(250,248,255,0.85)",
             height=560,
-            xaxis=dict(title=x_spec["z_label"], gridcolor="#1e293b"),
-            yaxis=dict(title=y_spec["z_label"], gridcolor="#1e293b"),
+            xaxis=dict(title=x_spec["z_label"], gridcolor="#e7e3f5"),
+            yaxis=dict(title=y_spec["z_label"], gridcolor="#e7e3f5"),
         )
         st.plotly_chart(mx_fig, width="stretch")
 
 # ---------------- Footer ----------------
-st.markdown("---")
-st.caption(
-    "Data: NSE daily bhavcopy (prices, split/bonus-adjusted), Screener.in (EPS, book value, dividends; restated to "
-    "today's share count), NSE Indices (NIFTY 500 / NIFTY 50) and FRED India 10Y G-Sec. "
-    + AUTHOR_LINE
+st.markdown(
+    "<div class='app-footer'><div class='n'>NSE Stocks Sector-wise Valuation and Relative Strength Dashboard</div>"
+    "<div class='n' style='font-size:1rem;margin-top:2px;'>© Dr Shantanu Samanta</div>"
+    "<div class='d'>Prices are adjusted for bonuses, splits and demergers; per-share figures are restated to today's share count. Educational tool, not investment advice.</div></div>",
+    unsafe_allow_html=True,
 )

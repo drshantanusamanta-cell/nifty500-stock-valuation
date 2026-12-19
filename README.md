@@ -1,4 +1,4 @@
-# NIFTY 500 Stocks — Valuation, Z-Score & Relative Strength Terminal (Streamlit)
+# NSE Stocks Sector-wise Valuation and Relative Strength Dashboard (Streamlit)
 
 **by Dr Shantanu Samanta**
 
