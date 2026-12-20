@@ -63,6 +63,12 @@ QUADRANTS = ["Leading", "Improving", "Weakening", "Lagging"]
 HORIZONS = [("1M", 21), ("3M", 63), ("6M", 126), ("1Y", 252), ("3Y", 756), ("5Y", 1260)]
 
 PRESETS: dict[str, dict[str, Any]] = {
+    # Dr Shantanu Samanta's pick from a Dec 2026 back-test of ~3,000 PE-Z / PB-Z / RS / trend combinations on
+    # NIFTY 500 stocks (Dec 2021 - Nov 2026): earnings rising faster than price + strong 3M outperformance.
+    "AUTHOR'S CHOICE Condition": {
+        "rules": [("P/E Z", "<", 0.0), ("P/B Z", ">", 1.0), ("3M alpha vs benchmark %", ">", 10.0),
+                  ("Price vs 50-DMA %", ">", 0.0)],
+        "join": "AND", "quads": []},
     "PEG (CAGR) Z < −1  (original back-test)": {
         "rules": [("PEG (CAGR) Z", "<", -1.0)], "join": "AND", "quads": []},
     "Value Inflection: cheap + RS turning up": {
