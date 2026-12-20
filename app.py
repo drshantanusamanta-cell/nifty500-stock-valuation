@@ -963,6 +963,11 @@ def load_scan_snapshot(cache_nonce: int):
 
 
 # ==================== TAB: BACKTEST LAB (custom entry rules, forward returns) ====================
+# Re-read core/backtest.py on every run so preset edits pushed to GitHub show up without rebooting the app
+# (Streamlit Cloud pulls new files but keeps already-imported helper modules in memory).
+import importlib
+import core.backtest as _bt_module
+importlib.reload(_bt_module)
 from core.backtest import (HORIZONS as BT_HORIZONS, LABEL_TO_KEY as BT_KEY, METRICS as BT_METRICS, OPS as BT_OPS,
                            PRESETS as BT_PRESETS, QUADRANTS as BT_QUADS, build_frame as bt_build_frame,
                            evaluate as bt_evaluate, fresh_entries as bt_fresh, stats as bt_stats)
