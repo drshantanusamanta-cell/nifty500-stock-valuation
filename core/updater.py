@@ -206,7 +206,7 @@ def update_fundamentals(sc: ScreenerClient, st: Storage, rotate: int = 100, only
         if rows:
             st.delete_fundamentals(s)
             st.upsert("fundamentals", [{"symbol": s, **{k: r.get(k) for k in
-                                         ("kind", "period_end", "eps", "net_profit", "payout_pct", "equity")}}
+                                         ("kind", "period_end", "eps", "net_profit", "payout_pct", "equity", "share_cap")}}
                                        for r in rows])
             ok += 1
         st.upsert("fund_status", [{"symbol": s, "basis": basis or "none", "fetched_on": date.today().isoformat(),

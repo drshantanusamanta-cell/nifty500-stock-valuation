@@ -1,8 +1,8 @@
 """Screener.in company-page parser for per-share fundamentals.
 
 Screener restates past EPS to today's share count (bonus/split adjusted), so these figures pair
-with split/bonus-adjusted prices. Book value per share uses the same basis:
-    shares (crore) = Net Profit (Rs cr) / EPS (Rs)   ->   BVPS = (Equity Capital + Reserves) / shares
+with split/bonus-adjusted prices. Book value per share = (Equity Capital + Reserves) / shares, where shares
+come from today's count (market cap / price) carried back with Equity Capital (see features._shares).
 Dividend per share = EPS x Dividend Payout %.
 
 (c) Dr Shantanu Samanta. For education only - not investment advice.
@@ -126,7 +126,8 @@ def parse_company(page: str) -> list[dict[str, Any]]:
         e = _num(eqc[i]) if eqc and i < len(eqc) else None
         r = _num(res[i]) if res and i < len(res) else None
         out.append({"kind": "B", "period_end": pe.isoformat(),
-                    "equity": (e or 0.0) + (r or 0.0) if (e is not None or r is not None) else None})
+                    "equity": (e or 0.0) + (r or 0.0) if (e is not None or r is not None) else None,
+                    "share_cap": e})
     return out
 
 
@@ -182,6 +183,8 @@ class ScreenerClient:
         """
         con = self._page_rows(f"{BASE}/{symbol}/consolidated/")
         if _n_eps(con) >= 4 and not is_outdated(con):
+            if not any(x["kind"] == "S" for x in con):  # some consolidated pages leave the price box blank
+                con += [x for x in self._page_rows(f"{BASE}/{symbol}/") if x["kind"] == "S"]
             return con, "consolidated"
         std = self._page_rows(f"{BASE}/{symbol}/")
         if not _n_eps(std):
