@@ -15,6 +15,8 @@ plus raw_close, volume, eps_ttm, bvps, dps.
 
 from __future__ import annotations
 
+import re
+
 import numpy as np
 import pandas as pd
 
@@ -71,7 +73,67 @@ def adjustment_factors(px: pd.DataFrame, ca: pd.DataFrame | None) -> pd.Series:
     return cum
 
 
-def _events(fund: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+def _bonus_factor(ev: pd.Series) -> float:
+    """Old shares / new shares for the bonus part of an event (a split does not change share capital)."""
+    if "bonus" not in str(ev["kind"]):
+        return 1.0
+    m = re.search(r"bonus[^0-9]*(\d+)\s*:\s*(\d+)", str(ev.get("subject") or ""), re.I)
+    if m and int(m.group(1)) > 0 and int(m.group(2)) > 0:
+        return int(m.group(2)) / (int(m.group(1)) + int(m.group(2)))
+    return float(ev["factor"]) if ev["kind"] == "bonus" and pd.notna(ev["factor"]) else 1.0
+
+
+def _shares_from_profit(f: pd.DataFrame, a: pd.DataFrame) -> pd.Series:
+    """Shares (crore, today's basis) = annual net profit / EPS. Used when share capital is not available."""
+    sh = a.copy()
+    sh["shares"] = np.where((sh["eps"].abs() > 0.01) & (sh["net_profit"] * sh["eps"] > 0),
+                            sh["net_profit"] / sh["eps"], np.nan)
+    sh = sh.set_index("period_end")["shares"]
+    if sh.notna().any():
+        sh = sh.interpolate(limit_direction="both")
+        # Calibrate to today's actual share count (market cap / price): net profit can include minority
+        # interests, which would otherwise overstate shares and understate book value per share.
+        s_now = f.loc[f["kind"] == "S", "equity"].dropna()
+        if len(s_now) and sh.iloc[-1] > 0:
+            k = float(s_now.iloc[-1]) / float(sh.iloc[-1])
+            if 0.5 < k < 2.0:
+                sh = sh * k
+    return sh
+
+
+def _shares(f: pd.DataFrame, a: pd.DataFrame, b: pd.DataFrame, ca: pd.DataFrame | None) -> pd.Series:
+    """Shares outstanding (crore, today's basis) at each balance-sheet date.
+
+    The actual count today (market cap / price) is carried back with the published share capital, adjusted for
+    later bonuses. Net profit / EPS is not reliable for this: net profit includes minority interests (GRASIM,
+    BAJAJFINSV came out at about twice their real count) and EPS uses the year's average shares (RBLBANK after
+    its share issue). It is only a cross-check: where the capital figure is out of line with it and the estimate
+    is stable from year to year, the estimate is used (e.g. bonuses missing from NSE's records).
+    """
+    est = _shares_from_profit(f, a)
+    cap = b.set_index("period_end")["share_cap"].dropna() if "share_cap" in b.columns else pd.Series(dtype=float)
+    cap = cap[cap > 0]
+    now = f.loc[f["kind"] == "S", "equity"].dropna()
+    if cap.empty or (now.empty and est.dropna().empty):
+        return est
+    last = cap.index[-1]
+    sh = cap / cap.iloc[-1] * (float(now.iloc[-1]) if len(now) else float(est.dropna().iloc[-1]))
+    if ca is not None and not ca.empty:
+        for _, ev in ca.iterrows():
+            ex = pd.Timestamp(ev["ex_date"])
+            if ex <= last:  # a bonus after the last balance sheet is already in today's count
+                sh[sh.index < ex] /= _bonus_factor(ev)
+    raw = a.set_index("period_end")
+    raw = (raw["net_profit"] / raw["eps"]).where((raw["eps"].abs() > 0.01) & (raw["net_profit"] * raw["eps"] > 0)).dropna()
+    typical = raw.rolling(5, center=True, min_periods=1).median()
+    for d in sh.index[:-1]:
+        if d not in raw.index or 0.25 <= sh[d] / raw[d] <= 1.6:
+            continue
+        sh[d] = raw[d] if len(raw) >= 3 and abs(raw[d] / typical[d] - 1) <= 0.25 else sh[d]
+    return sh
+
+
+def _events(fund: pd.DataFrame, ca: pd.DataFrame | None = None) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """(eps_ttm events, bvps events, dps events) as frames with eff_date + value."""
     if fund.empty:
         e = pd.DataFrame(columns=["eff_date", "value"])
@@ -99,20 +161,7 @@ def _events(fund: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFram
         del qe
     eps_ev = pd.concat(ev).dropna().sort_values("eff_date").drop_duplicates("eff_date", keep="last")
 
-    # Shares (crore, today's basis) from annual net profit / EPS
-    sh = a.copy()
-    sh["shares"] = np.where((sh["eps"].abs() > 0.01) & (sh["net_profit"] * sh["eps"] > 0),
-                            sh["net_profit"] / sh["eps"], np.nan)
-    sh = sh.set_index("period_end")["shares"]
-    if sh.notna().any():
-        sh = sh.interpolate(limit_direction="both")
-        # Calibrate to today's actual share count (market cap / price): net profit can include minority
-        # interests, which would otherwise overstate shares and understate book value per share.
-        s_now = f.loc[f["kind"] == "S", "equity"].dropna()
-        if len(s_now) and sh.iloc[-1] > 0:
-            k = float(s_now.iloc[-1]) / float(sh.iloc[-1])
-            if 0.5 < k < 2.0:
-                sh = sh * k
+    sh = _shares(f, a, b, ca)
     bv_rows = []
     for _, r in b.iterrows():
         if pd.isna(r["equity"]) or sh.dropna().empty:
@@ -147,7 +196,7 @@ def stock_frame(px: pd.DataFrame, fund: pd.DataFrame, ca: pd.DataFrame | None = 
     out = pd.DataFrame({"trade_date": px["trade_date"], "raw_close": px["close"], "volume": px.get("volume")})
     for k in ("open", "high", "low", "close"):
         out[k] = px[k] * cum if k in px.columns else np.nan
-    eps_ev, bv_ev, dps_ev = _events(fund)
+    eps_ev, bv_ev, dps_ev = _events(fund, ca)
     out["eps_ttm"] = _asof(out["trade_date"], eps_ev)
     out["bvps"] = _asof(out["trade_date"], bv_ev)
     out["dps"] = _asof(out["trade_date"], dps_ev)

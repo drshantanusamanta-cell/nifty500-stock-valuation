@@ -8,12 +8,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from core.screener_client import ScreenerClient, is_outdated  # noqa: E402
 
 
-def rows(age: int, n: int = 5, q_age: int | None = None):
+def rows(age: int, n: int = 5, q_age: int | None = None, price_box: bool = True):
     d = lambda k: (date.today() - timedelta(days=k)).isoformat()  # noqa: E731
     out = [{"kind": "A", "period_end": d(age + 365 * i), "eps": 1.0} for i in range(n)]
     out += [{"kind": "B", "period_end": d(age + 365 * i), "equity": 10.0} for i in range(n)]
     if q_age is not None:
         out += [{"kind": "Q", "period_end": d(q_age), "eps": 1.0}]
+    if price_box:
+        out += [{"kind": "S", "period_end": d(0), "equity": 5.0}]
     return out
 
 
@@ -33,6 +35,10 @@ class Basis(unittest.TestCase):
     def test_current_consolidated_is_kept_with_one_request(self):
         c = Client(rows(270, q_age=88), rows(270, q_age=88))
         self.assertEqual((c.fetch("X")[1], c.calls), ("consolidated", 1))
+
+    def test_share_count_comes_from_the_other_page_if_blank(self):
+        r, basis = Client(rows(270, q_age=88, price_box=False), rows(270, q_age=88)).fetch("X")
+        self.assertEqual((basis, sum(x["kind"] == "S" for x in r)), ("consolidated", 1))
 
     def test_abandoned_consolidated(self):
         self.assertEqual(self.pick(rows(4000), rows(270, q_age=88)), "standalone")

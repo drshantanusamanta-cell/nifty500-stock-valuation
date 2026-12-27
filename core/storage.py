@@ -35,7 +35,7 @@ PRICES_DIR = HIST / "prices"
 # table -> (csv file, columns, primary key, gzip?)
 FLAT = {
     "universe": ("universe.csv", ["symbol", "name", "industry", "isin", "in_nifty500", "first_seen", "last_seen"], ["symbol"]),
-    "fundamentals": ("fundamentals.csv", ["symbol", "kind", "period_end", "eps", "net_profit", "payout_pct", "equity"],
+    "fundamentals": ("fundamentals.csv", ["symbol", "kind", "period_end", "eps", "net_profit", "payout_pct", "equity", "share_cap"],
                      ["symbol", "kind", "period_end"]),
     "fund_status": ("fund_status.csv", ["symbol", "basis", "fetched_on", "n_rows"], ["symbol"]),
     "index_daily": ("indices.csv", ["index_name", "trade_date", "close", "pe", "pb", "div_yield"], ["index_name", "trade_date"]),
@@ -45,7 +45,7 @@ FLAT = {
     "ca_status": ("ca_status.csv", ["symbol", "fetched_on"], ["symbol"]),
 }
 PRICE_COLS = ["symbol", "trade_date", "series", "open", "high", "low", "close", "prev_close", "volume"]
-NUMERIC = {"eps", "net_profit", "payout_pct", "equity", "close", "pe", "pb", "div_yield", "yield_pct",
+NUMERIC = {"eps", "net_profit", "payout_pct", "equity", "share_cap", "close", "pe", "pb", "div_yield", "yield_pct",
            "open", "high", "low", "prev_close", "volume", "in_nifty500", "n_rows", "factor"}
 
 
@@ -114,7 +114,7 @@ class Storage:
                     PRIMARY KEY (symbol, trade_date));
                 CREATE INDEX IF NOT EXISTS idx_prices_date ON prices (trade_date);
                 CREATE TABLE IF NOT EXISTS fundamentals (symbol TEXT NOT NULL, kind TEXT NOT NULL, period_end TEXT NOT NULL,
-                    eps REAL, net_profit REAL, payout_pct REAL, equity REAL, PRIMARY KEY (symbol, kind, period_end));
+                    eps REAL, net_profit REAL, payout_pct REAL, equity REAL, share_cap REAL, PRIMARY KEY (symbol, kind, period_end));
                 CREATE TABLE IF NOT EXISTS fund_status (symbol TEXT PRIMARY KEY, basis TEXT, fetched_on TEXT, n_rows REAL);
                 CREATE TABLE IF NOT EXISTS index_daily (index_name TEXT NOT NULL, trade_date TEXT NOT NULL,
                     close REAL, pe REAL, pb REAL, div_yield REAL, PRIMARY KEY (index_name, trade_date));
@@ -126,6 +126,8 @@ class Storage:
                 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
                 """
             )
+            if "share_cap" not in {r["name"] for r in c.execute("PRAGMA table_info(fundamentals)")}:  # older stocks.db
+                c.execute("ALTER TABLE fundamentals ADD COLUMN share_cap REAL")
 
     # ------------------------------------------------------------ generic upsert
     @staticmethod
