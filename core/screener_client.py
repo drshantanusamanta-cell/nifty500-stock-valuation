@@ -130,6 +130,33 @@ def parse_company(page: str) -> list[dict[str, Any]]:
     return out
 
 
+# Oldest acceptable latest figure, in days: a quarter plus its filing time; a year plus the next year's filing time.
+MAX_AGE_DAYS = {"Q": 230, "A": 500, "B": 500}
+
+
+def _n_eps(rows: list[dict[str, Any]]) -> int:
+    return sum(1 for x in rows if x["kind"] in ("Q", "A") and x.get("eps") is not None)
+
+
+def latest_periods(rows: list[dict[str, Any]]) -> dict[str, str]:
+    """Latest period end that has a figure, for quarterly EPS (Q), annual EPS (A) and book equity (B); "" if none."""
+    out = {"Q": "", "A": "", "B": ""}
+    for x in rows:
+        k = x["kind"]
+        if k in out and x.get("equity" if k == "B" else "eps") is not None:
+            out[k] = max(out[k], x["period_end"])
+    return out
+
+
+def is_outdated(rows: list[dict[str, Any]], today: date | None = None) -> bool:
+    """True if the annual EPS or book equity is missing or old, or the quarterly EPS (when present) is old."""
+    today = today or date.today()
+    last = latest_periods(rows)
+    if not last["A"] or not last["B"]:
+        return True
+    return any(v and (today - date.fromisoformat(v)).days > MAX_AGE_DAYS[k] for k, v in last.items())
+
+
 class ScreenerClient:
     def __init__(self, timeout: int = 30, pause: float = 1.0) -> None:
         self.s = requests.Session()
@@ -137,23 +164,31 @@ class ScreenerClient:
         self.timeout = timeout
         self.pause = pause
 
-    def fetch(self, symbol: str) -> tuple[list[dict[str, Any]], str]:
-        """Fundamentals for `symbol`: consolidated if it has quarterly EPS, else standalone."""
-        best: tuple[list[dict[str, Any]], str] = ([], "")
-        for basis, path in (("consolidated", f"{BASE}/{symbol}/consolidated/"), ("standalone", f"{BASE}/{symbol}/")):
-            for attempt in range(3):
-                r = self.s.get(path, timeout=self.timeout)
-                if r.status_code == 429:
-                    time.sleep(10 * (attempt + 1))
-                    continue
-                break
-            time.sleep(self.pause)
-            if r.status_code != 200:
+    def _page_rows(self, path: str) -> list[dict[str, Any]]:
+        for attempt in range(3):
+            r = self.s.get(path, timeout=self.timeout)
+            if r.status_code == 429:
+                time.sleep(10 * (attempt + 1))
                 continue
-            rows = parse_company(r.text)
-            n_eps = sum(1 for x in rows if x["kind"] in ("Q", "A") and x.get("eps") is not None)
-            if n_eps >= 4:
-                return rows, basis
-            if n_eps > sum(1 for x in best[0] if x.get("eps") is not None):
-                best = (rows, basis)
-        return best
+            break
+        time.sleep(self.pause)
+        return parse_company(r.text) if r.status_code == 200 else []
+
+    def fetch(self, symbol: str) -> tuple[list[dict[str, Any]], str]:
+        """Fundamentals for `symbol`: consolidated while it is up to date, else standalone.
+
+        Some companies stopped publishing consolidated accounts (e.g. COLPAL in 2010, TATAELXSI in 2015) but
+        Screener keeps the old page, so a page is only trusted if its latest figures are recent.
+        """
+        con = self._page_rows(f"{BASE}/{symbol}/consolidated/")
+        if _n_eps(con) >= 4 and not is_outdated(con):
+            return con, "consolidated"
+        std = self._page_rows(f"{BASE}/{symbol}/")
+        if not _n_eps(std):
+            return (con, "consolidated") if _n_eps(con) else ([], "")
+        if not _n_eps(con):
+            return std, "standalone"
+        # Up-to-date page first, then the one with enough history, then the newer one; consolidated wins ties.
+        def rank(rows: list[dict[str, Any]]) -> tuple:
+            return not is_outdated(rows), _n_eps(rows) >= 4, sorted(latest_periods(rows).values())
+        return (std, "standalone") if rank(std) > rank(con) else (con, "consolidated")

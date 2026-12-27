@@ -12,7 +12,7 @@ from typing import Any, Callable
 
 from .nifty_indices_client import NiftyIndicesClient
 from .nse_client import NSEClient
-from .screener_client import ScreenerClient
+from .screener_client import ScreenerClient, is_outdated, latest_periods
 from .storage import Storage
 
 START = date(2010, 1, 1)
@@ -201,6 +201,8 @@ def update_fundamentals(sc: ScreenerClient, st: Storage, rotate: int = 100, only
         except Exception as exc:
             log(f"  ! {s}: {exc}")
             continue
+        if rows and is_outdated(rows):
+            log(f"  ! {s}: latest accounts look old on both pages ({basis}: {latest_periods(rows)})")
         if rows:
             st.delete_fundamentals(s)
             st.upsert("fundamentals", [{"symbol": s, **{k: r.get(k) for k in
