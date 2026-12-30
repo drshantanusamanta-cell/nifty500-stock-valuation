@@ -693,13 +693,14 @@ for col, spec in zip(strip_cols, METRIC_SPECS):
 st.write("")
 
 # ---------------- Main Tabs ----------------
-tab_charts, tab_peg, tab_rs, tab_screener, tab_matrix = st.tabs(
+tab_charts, tab_peg, tab_rs, tab_screener, tab_matrix, tab_volar = st.tabs(
     [
         "📊 Price / Candlestick & Z-Score Charts",
         "🧪 Backtest Lab (Entry Rules & Forward Returns)",
         "🧭 Relative Strength & Trading Insights",
         "📋 NIFTY 500 Screener (7 Metrics)",
         "🎯 Valuation Matrix",
+        "🧗 Volar Rank (Strength × Steadiness)",
     ]
 )
 
@@ -1587,6 +1588,14 @@ with tab_matrix:
             yaxis=dict(title=y_spec["z_label"], gridcolor="#e7e3f5"),
         )
         st.plotly_chart(mx_fig, width="stretch")
+
+# ==================== TAB: VOLAR RANK (strength x steadiness) ====================
+with tab_volar:
+    try:  # self-contained: a problem here never affects the other tabs
+        from core.volar_tab import render as render_volar
+        render_volar(storage, catalog_map, selected_index, st.session_state.cache_nonce)
+    except Exception as exc:
+        st.error(f"The Volar Rank tab could not load: {exc}")
 
 # ---------------- Footer ----------------
 st.markdown(

@@ -12,6 +12,8 @@ The stock-level twin of the *Nifty Indices Valuation & RS Terminal*: every curre
 - **Relative strength:** NIFTY 500 breadth summary, industry rotation chart, 4 signal buckets (*Value Inflection*, *Momentum Leaders*, *Extended / Exhaustion*, *Value Traps*), RRG, and a leaderboard.
 - **NIFTY 500 screener** and **valuation matrix**, with CSV export.
 
+- **🧗 Volar Rank:** ranks stocks by gain over NIFTY 500 per unit of downside volatility (6, 9 and 12 months). Shows a Strength × Steadiness decision matrix, buy (rank 1–30) / hold (to 60) / exit actions, a holdings check, a market filter and the back-test of 23,360 formula combinations. Code in `core/volar.py` and `core/volar_tab.py`; stored results in `data/volar/` (fixed, not part of the nightly update). An independent score, not the original Volar formula.
+
 ## How the numbers are built
 | Item | Source | How |
 |---|---|---|
