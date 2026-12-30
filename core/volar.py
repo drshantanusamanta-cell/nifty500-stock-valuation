@@ -29,11 +29,13 @@ MIN_VALUE = 1e7            # median 60-day traded value, rupees (1 crore)
 BUY_RANK, EXIT_RANK = 30, 60
 
 # name -> horizons (trading days), return type, days of downside deviation, power applied to it
+# "risk": "std" uses the standard deviation of all days instead of the downside deviation
 FORMULAS: dict[str, dict[str, Any]] = {
     "Most consistent (recommended)": {"h": (126, 189, 252), "ret": "excess", "dwin": 252, "pow": 1.0},
     "Highest back-test score": {"h": (252,), "ret": "simple", "dwin": 63, "pow": 0.5},
     "Smoother ride": {"h": (126, 189, 252), "ret": "simple", "dwin": 252, "pow": 2.0},
     "Plain 12-month return (comparison)": {"h": (252,), "ret": "simple", "dwin": 252, "pow": 0.0},
+    "Sharpe-style (up and down days)": {"h": (126, 189, 252), "ret": "excess", "dwin": 252, "pow": 1.0, "risk": "std"},
 }
 STRENGTH = ["Strong", "Middle", "Weak"]
 STEADINESS = ["Steady", "Average", "Jumpy"]
@@ -84,12 +86,16 @@ def score_day(panel: dict[str, Any], formula: str, back: int = 0) -> pd.DataFram
     def downside(w: int) -> pd.Series:
         return np.sqrt((r.iloc[-w:].clip(upper=0) ** 2).mean()).clip(lower=1e-4)
 
+    def total(w: int) -> pd.Series:
+        return r.iloc[-w:].std(ddof=0).clip(lower=1e-4)
+
+    risk = total if f.get("risk") == "std" else downside
     b = np.log(panel["bench"].reindex(c.index).ffill().bfill())
     score = strength = 0.0
     for h in f["h"]:
         g = log.iloc[-1] - log.iloc[-1 - h]
         ret = g - (b.iloc[-1] - b.iloc[-1 - h]) if f["ret"] == "excess" else np.expm1(g)
-        score = score + _z(ret / downside(f["dwin"]) ** f["pow"])
+        score = score + _z(ret / risk(f["dwin"]) ** f["pow"])
     for h in (126, 189, 252):  # matrix axes are the same for every formula
         strength = strength + _z(log.iloc[-1] - log.iloc[-1 - h])
     dd252 = downside(252)
