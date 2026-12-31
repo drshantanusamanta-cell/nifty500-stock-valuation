@@ -1,501 +1,502 @@
 symbol,name,industry,isin,in_nifty500,first_seen,last_seen
-360ONE,360 ONE WAM Ltd.,Financial Services,INE466L01038,1,2026-12-17,2026-12-30
-AADHARHFC,Aadhar Housing Finance Ltd.,Financial Services,INE883F01010,1,2026-12-17,2026-12-30
-AARTIIND,Aarti Industries Ltd.,Chemicals,INE769A01020,1,2026-12-17,2026-12-30
-AAVAS,Aavas Financiers Ltd.,Financial Services,INE216P01012,1,2026-12-17,2026-12-30
-ABB,ABB India Ltd.,Capital Goods,INE117A01022,1,2026-12-17,2026-12-30
-ABBOTINDIA,Abbott India Ltd.,Healthcare,INE358A01014,1,2026-12-17,2026-12-30
-ABCAPITAL,Aditya Birla Capital Ltd.,Financial Services,INE674K01013,1,2026-12-17,2026-12-30
-ABDL,Allied Blenders and Distillers Ltd.,Fast Moving Consumer Goods,INE552Z01027,1,2026-12-17,2026-12-30
-ABREL,Aditya Birla Real Estate Ltd.,Realty,INE055A01016,1,2026-12-17,2026-12-30
-ABSLAMC,Aditya Birla Sun Life AMC Ltd.,Financial Services,INE404A01024,1,2026-12-17,2026-12-30
-ACC,ACC Ltd.,Construction Materials,INE012A01025,1,2026-12-17,2026-12-30
-ACE,Action Construction Equipment Ltd.,Capital Goods,INE731H01025,1,2026-12-17,2026-12-30
-ACMESOLAR,ACME Solar Holdings Ltd.,Power,INE622W01025,1,2026-12-17,2026-12-30
-ACUTAAS,Acutaas Chemicals Ltd.,Healthcare,INE00FF01025,1,2026-12-17,2026-12-30
-ADANIENSOL,Adani Energy Solutions Ltd.,Power,INE931S01010,1,2026-12-17,2026-12-30
-ADANIENT,Adani Enterprises Ltd.,Metals & Mining,INE423A01024,1,2026-12-17,2026-12-30
-ADANIGREEN,Adani Green Energy Ltd.,Power,INE364U01010,1,2026-12-17,2026-12-30
-ADANIPORTS,Adani Ports and Special Economic Zone Ltd.,Services,INE742F01042,1,2026-12-17,2026-12-30
-ADANIPOWER,Adani Power Ltd.,Power,INE814H01029,1,2026-12-17,2026-12-30
-AEGISLOG,Aegis Logistics Ltd.,Oil Gas & Consumable Fuels,INE208C01025,1,2026-12-17,2026-12-30
-AEGISVOPAK,Aegis Vopak Terminals Ltd.,Oil Gas & Consumable Fuels,INE0INX01018,1,2026-12-17,2026-12-30
-AETHER,Aether Industries Ltd.,Chemicals,INE0BWX01014,1,2026-12-17,2026-12-30
-AFCONS,Afcons Infrastructure Ltd.,Construction,INE101I01011,1,2026-12-17,2026-12-30
-AFFLE,Affle 3i Ltd.,Information Technology,INE00WC01027,1,2026-12-17,2026-12-30
-AIAENG,AIA Engineering Ltd.,Capital Goods,INE212H01026,1,2026-12-17,2026-12-30
-AIIL,Authum Investment & Infrastructure Ltd.,Financial Services,INE206F01022,1,2026-12-17,2026-12-30
-AJANTPHARM,Ajanta Pharmaceuticals Ltd.,Healthcare,INE031B01049,1,2026-12-17,2026-12-30
-ALKEM,Alkem Laboratories Ltd.,Healthcare,INE540L01014,1,2026-12-17,2026-12-30
-AMBER,Amber Enterprises India Ltd.,Consumer Durables,INE371P01015,1,2026-12-17,2026-12-30
-AMBUJACEM,Ambuja Cements Ltd.,Construction Materials,INE079A01024,1,2026-12-17,2026-12-30
-ANANDRATHI,Anand Rathi Wealth Ltd.,Financial Services,INE463V01026,1,2026-12-17,2026-12-30
-ANANTRAJ,Anant Raj Ltd.,Realty,INE242C01024,1,2026-12-17,2026-12-30
-ANGELONE,Angel One Ltd.,Financial Services,INE732I01021,1,2026-12-17,2026-12-30
-ANTHEM,Anthem Biosciences Ltd.,Healthcare,INE0CZ201020,1,2026-12-17,2026-12-30
-ANURAS,Anupam Rasayan India Ltd.,Chemicals,INE930P01018,1,2026-12-17,2026-12-30
-APARINDS,Apar Industries Ltd.,Capital Goods,INE372A01015,1,2026-12-17,2026-12-30
-APLAPOLLO,APL Apollo Tubes Ltd.,Capital Goods,INE702C01027,1,2026-12-17,2026-12-30
-APOLLOHOSP,Apollo Hospitals Enterprise Ltd.,Healthcare,INE437A01024,1,2026-12-17,2026-12-30
-APOLLOTYRE,Apollo Tyres Ltd.,Automobile and Auto Components,INE438A01022,1,2026-12-17,2026-12-30
-APTUS,Aptus Value Housing Finance India Ltd.,Financial Services,INE852O01025,1,2026-12-17,2026-12-30
-ARE&M,Amara Raja Energy & Mobility Ltd.,Automobile and Auto Components,INE885A01032,1,2026-12-17,2026-12-30
-ASAHIINDIA,Asahi India Glass Ltd.,Automobile and Auto Components,INE439A01020,1,2026-12-17,2026-12-30
-ASHOKLEY,Ashok Leyland Ltd.,Capital Goods,INE208A01029,1,2026-12-17,2026-12-30
-ASIANPAINT,Asian Paints Ltd.,Consumer Durables,INE021A01026,1,2026-12-17,2026-12-30
-ASTERDM,Aster DM Quality Care Ltd.,Healthcare,INE914M01019,1,2026-12-17,2026-12-30
-ASTRAL,Astral Ltd.,Capital Goods,INE006I01046,1,2026-12-17,2026-12-30
-ATGL,Adani Total Gas Ltd.,Oil Gas & Consumable Fuels,INE399L01023,1,2026-12-17,2026-12-30
-ATHERENERG,Ather Energy Ltd.,Automobile and Auto Components,INE0LEZ01016,1,2026-12-17,2026-12-30
-ATUL,Atul Ltd.,Chemicals,INE100A01010,1,2026-12-17,2026-12-30
-AUBANK,AU Small Finance Bank Ltd.,Financial Services,INE949L01017,1,2026-12-17,2026-12-30
-AUROPHARMA,Aurobindo Pharma Ltd.,Healthcare,INE406A01037,1,2026-12-17,2026-12-30
-AVANTIFEED,Avanti Feeds Ltd.,Fast Moving Consumer Goods,INE871C01038,1,2026-12-17,2026-12-30
-AWL,AWL Agri Business Ltd.,Fast Moving Consumer Goods,INE699H01024,1,2026-12-17,2026-12-30
-AXISBANK,Axis Bank Ltd.,Financial Services,INE238A01034,1,2026-12-17,2026-12-30
-AZAD,Azad Engineering Ltd.,Capital Goods,INE02IJ01035,1,2026-12-17,2026-12-30
-BAGMANE,Bagmane Prime Office REIT,Realty,INE2OVN25015,1,2026-12-17,2026-12-30
-BAJAJ-AUTO,Bajaj Auto Ltd.,Automobile and Auto Components,INE917I01010,1,2026-12-17,2026-12-30
-BAJAJFINSV,Bajaj Finserv Ltd.,Financial Services,INE918I01026,1,2026-12-17,2026-12-30
-BAJAJHFL,Bajaj Housing Finance Ltd.,Financial Services,INE377Y01014,1,2026-12-17,2026-12-30
-BAJAJHLDNG,Bajaj Holdings & Investment Ltd.,Financial Services,INE118A01012,1,2026-12-17,2026-12-30
-BAJFINANCE,Bajaj Finance Ltd.,Financial Services,INE296A01032,1,2026-12-17,2026-12-30
-BALKRISIND,Balkrishna Industries Ltd.,Automobile and Auto Components,INE787D01026,1,2026-12-17,2026-12-30
-BALRAMCHIN,Balrampur Chini Mills Ltd.,Fast Moving Consumer Goods,INE119A01028,1,2026-12-17,2026-12-30
-BANDHANBNK,Bandhan Bank Ltd.,Financial Services,INE545U01014,1,2026-12-17,2026-12-30
-BANKBARODA,Bank of Baroda,Financial Services,INE028A01039,1,2026-12-17,2026-12-30
-BANKINDIA,Bank of India,Financial Services,INE084A01016,1,2026-12-17,2026-12-30
-BATAINDIA,Bata India Ltd.,Consumer Durables,INE176A01028,1,2026-12-17,2026-12-30
-BBOX,Black Box Ltd.,Information Technology,INE676A01027,1,2026-12-17,2026-12-30
-BDL,Bharat Dynamics Ltd.,Capital Goods,INE171Z01026,1,2026-12-17,2026-12-30
-BEL,Bharat Electronics Ltd.,Capital Goods,INE263A01024,1,2026-12-17,2026-12-30
-BELRISE,Belrise Industries Ltd.,Automobile and Auto Components,INE894V01022,1,2026-12-17,2026-12-30
-BEML,BEML Ltd.,Capital Goods,INE258A01024,1,2026-12-17,2026-12-30
-BERGEPAINT,Berger Paints India Ltd.,Consumer Durables,INE463A01038,1,2026-12-17,2026-12-30
-BHARATCOAL,Bharat Coking Coal Ltd.,Oil Gas & Consumable Fuels,INE05XR01022,1,2026-12-17,2026-12-30
-BHARATFORG,Bharat Forge Ltd.,Automobile and Auto Components,INE465A01025,1,2026-12-17,2026-12-30
-BHARTIARTL,Bharti Airtel Ltd.,Telecommunication,INE397D01024,1,2026-12-17,2026-12-30
-BHARTIHEXA,Bharti Hexacom Ltd.,Telecommunication,INE343G01021,1,2026-12-17,2026-12-30
-BHEL,Bharat Heavy Electricals Ltd.,Capital Goods,INE257A01026,1,2026-12-17,2026-12-30
-BIOCON,Biocon Ltd.,Healthcare,INE376G01013,1,2026-12-17,2026-12-30
-BIRET,Brookfield India Real Estate Trust,Realty,INE0FDU25010,1,2026-12-17,2026-12-30
-BLS,BLS International Services Ltd.,Consumer Services,INE153T01027,1,2026-12-17,2026-12-30
-BLUESTARCO,Blue Star Ltd.,Consumer Durables,INE472A01039,1,2026-12-17,2026-12-30
-BOSCHLTD,Bosch Ltd.,Automobile and Auto Components,INE323A01034,1,2026-12-17,2026-12-30
-BPCL,Bharat Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,INE029A01011,1,2026-12-17,2026-12-30
-BRIGADE,Brigade Enterprises Ltd.,Realty,INE791I01019,1,2026-12-17,2026-12-30
-BRITANNIA,Britannia Industries Ltd.,Fast Moving Consumer Goods,INE216A01030,1,2026-12-17,2026-12-30
-BSE,BSE Ltd.,Financial Services,INE118H01025,1,2026-12-17,2026-12-30
-BSOFT,Birlasoft Ltd.,Information Technology,INE836A01035,1,2026-12-17,2026-12-30
-CAMS,Computer Age Management Services Ltd.,Financial Services,INE596I01020,1,2026-12-17,2026-12-30
-CANBK,Canara Bank,Financial Services,INE476A01022,1,2026-12-17,2026-12-30
-CANFINHOME,Can Fin Homes Ltd.,Financial Services,INE477A01020,1,2026-12-17,2026-12-30
-CANHLIFE,Canara HSBC Life Insurance Company Ltd.,Financial Services,INE01TY01017,1,2026-12-17,2026-12-30
-CAPLIPOINT,Caplin Point Laboratories Ltd.,Healthcare,INE475E01026,1,2026-12-17,2026-12-30
-CARBORUNIV,Carborundum Universal Ltd.,Capital Goods,INE120A01034,1,2026-12-17,2026-12-30
-CARTRADE,Cartrade Tech Ltd.,Consumer Services,INE290S01011,1,2026-12-17,2026-12-30
-CASTROLIND,Castrol India Ltd.,Oil Gas & Consumable Fuels,INE172A01027,1,2026-12-17,2026-12-30
-CCL,CCL Products (I) Ltd.,Fast Moving Consumer Goods,INE421D01022,1,2026-12-17,2026-12-30
-CDSL,Central Depository Services (India) Ltd.,Financial Services,INE736A01011,1,2026-12-17,2026-12-30
-CEATLTD,Ceat Ltd.,Automobile and Auto Components,INE482A01020,1,2026-12-17,2026-12-30
-CEMPRO,Cemindia Projects Ltd.,Construction,INE686A01026,1,2026-12-17,2026-12-30
-CENTRALBK,Central Bank of India,Financial Services,INE483A01010,1,2026-12-17,2026-12-30
-CESC,CESC Ltd.,Power,INE486A01021,1,2026-12-17,2026-12-30
-CGCL,Capri Global Capital Ltd.,Financial Services,INE180C01042,1,2026-12-17,2026-12-30
-CGPOWER,CG Power and Industrial Solutions Ltd.,Capital Goods,INE067A01029,1,2026-12-17,2026-12-30
-CHAMBLFERT,Chambal Fertilizers & Chemicals Ltd.,Chemicals,INE085A01013,1,2026-12-17,2026-12-30
-CHENNPETRO,Chennai Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,INE178A01016,1,2026-12-17,2026-12-30
-CHOICEIN,Choice International Ltd.,Financial Services,INE102B01014,1,2026-12-17,2026-12-30
-CHOLAFIN,Cholamandalam Investment and Finance Company Ltd.,Financial Services,INE121A01024,1,2026-12-17,2026-12-30
-CHOLAHLDNG,Cholamandalam Financial Holdings Ltd.,Financial Services,INE149A01033,1,2026-12-17,2026-12-30
-CIEINDIA,CIE Automotive India Ltd.,Automobile and Auto Components,INE536H01010,1,2026-12-17,2026-12-30
-CIPLA,Cipla Ltd.,Healthcare,INE059A01026,1,2026-12-17,2026-12-30
-CLEAN,Clean Science and Technology Ltd.,Chemicals,INE227W01023,1,2026-12-17,2026-12-30
-CLEANMAX,Clean Max Enviro Energy Solutions Ltd.,Power,INE647U01026,1,2026-12-17,2026-12-30
-CMPDI,Central Mine Planning & Design Institute Ltd.,Services,INE05HV01027,1,2026-12-17,2026-12-30
-COALINDIA,Coal India Ltd.,Oil Gas & Consumable Fuels,INE522F01014,1,2026-12-17,2026-12-30
-COCHINSHIP,Cochin Shipyard Ltd.,Capital Goods,INE704P01025,1,2026-12-17,2026-12-30
-COFORGE,Coforge Ltd.,Information Technology,INE591G01025,1,2026-12-17,2026-12-30
-COHANCE,Cohance Lifesciences Ltd.,Healthcare,INE03QK01018,1,2026-12-17,2026-12-30
-COLPAL,Colgate Palmolive (India) Ltd.,Fast Moving Consumer Goods,INE259A01022,1,2026-12-17,2026-12-30
-CONCOR,Container Corporation of India Ltd.,Services,INE111A01025,1,2026-12-17,2026-12-30
-CONCORDBIO,Concord Biotech Ltd.,Healthcare,INE338H01029,1,2026-12-17,2026-12-30
-COROMANDEL,Coromandel International Ltd.,Chemicals,INE169A01031,1,2026-12-17,2026-12-30
-CPPLUS,Aditya Infotech Ltd.,Capital Goods,INE819V01029,1,2026-12-17,2026-12-30
-CRAFTSMAN,Craftsman Automation Ltd.,Automobile and Auto Components,INE00LO01017,1,2026-12-17,2026-12-30
-CREDITACC,CreditAccess Grameen Ltd.,Financial Services,INE741K01010,1,2026-12-17,2026-12-30
-CRISIL,CRISIL Ltd.,Financial Services,INE007A01025,1,2026-12-17,2026-12-30
-CROMPTON,Crompton Greaves Consumer Electricals Ltd.,Consumer Durables,INE299U01018,1,2026-12-17,2026-12-30
-CUB,City Union Bank Ltd.,Financial Services,INE491A01021,1,2026-12-17,2026-12-30
-CUMMINSIND,Cummins India Ltd.,Capital Goods,INE298A01020,1,2026-12-17,2026-12-30
-CUPID,Cupid Ltd.,Fast Moving Consumer Goods,INE509F01029,1,2026-12-17,2026-12-30
-CYIENT,Cyient Ltd.,Information Technology,INE136B01020,1,2026-12-17,2026-12-30
-DABUR,Dabur India Ltd.,Fast Moving Consumer Goods,INE016A01026,1,2026-12-17,2026-12-30
-DALBHARAT,Dalmia Bharat Ltd.,Construction Materials,INE00R701025,1,2026-12-17,2026-12-30
-DATAPATTNS,Data Patterns (India) Ltd.,Capital Goods,INE0IX101010,1,2026-12-17,2026-12-30
-DEEPAKFERT,Deepak Fertilisers & Petrochemicals Corp. Ltd.,Chemicals,INE501A01019,1,2026-12-17,2026-12-30
-DEEPAKNTR,Deepak Nitrite Ltd.,Chemicals,INE288B01029,1,2026-12-17,2026-12-30
-DELHIVERY,Delhivery Ltd.,Services,INE148O01028,1,2026-12-17,2026-12-30
-DEVYANI,Devyani International Ltd.,Consumer Services,INE872J01023,1,2026-12-17,2026-12-30
-DIVISLAB,Divi's Laboratories Ltd.,Healthcare,INE361B01024,1,2026-12-17,2026-12-30
-DIXON,Dixon Technologies (India) Ltd.,Consumer Durables,INE935N01020,1,2026-12-17,2026-12-30
-DLF,DLF Ltd.,Realty,INE271C01023,1,2026-12-17,2026-12-30
-DMART,Avenue Supermarts Ltd.,Consumer Services,INE192R01011,1,2026-12-17,2026-12-30
-DOMS,DOMS Industries Ltd.,Fast Moving Consumer Goods,INE321T01012,1,2026-12-17,2026-12-30
-DRREDDY,Dr. Reddy's Laboratories Ltd.,Healthcare,INE089A01031,1,2026-12-17,2026-12-30
-ECLERX,eClerx Services Ltd.,Services,INE738I01010,1,2026-12-17,2026-12-30
-EICHERMOT,Eicher Motors Ltd.,Automobile and Auto Components,INE066A01021,1,2026-12-17,2026-12-30
-EIDPARRY,E.I.D. Parry (India) Ltd.,Fast Moving Consumer Goods,INE126A01031,1,2026-12-17,2026-12-30
-EIHOTEL,EIH Ltd.,Consumer Services,INE230A01023,1,2026-12-17,2026-12-30
-ELECON,Elecon Engineering Co. Ltd.,Capital Goods,INE205B01031,1,2026-12-17,2026-12-30
-ELGIEQUIP,Elgi Equipments Ltd.,Capital Goods,INE285A01027,1,2026-12-17,2026-12-30
-EMAMILTD,Emami Ltd.,Fast Moving Consumer Goods,INE548C01032,1,2026-12-17,2026-12-30
-EMBASSY,EMBASSY OFFICE PARKS REIT,Realty,INE041025011,1,2026-12-17,2026-12-30
-EMCURE,Emcure Pharmaceuticals Ltd.,Healthcare,INE168P01015,1,2026-12-17,2026-12-30
-EMMVEE,Emmvee Photovoltaic Power Ltd.,Capital Goods,INE1C6T01020,1,2026-12-17,2026-12-30
-ENDURANCE,Endurance Technologies Ltd.,Automobile and Auto Components,INE913H01037,1,2026-12-17,2026-12-30
-ENGINERSIN,Engineers India Ltd.,Construction,INE510A01028,1,2026-12-17,2026-12-30
-ENRIN,Siemens Energy India Ltd.,Capital Goods,INE1NPP01017,1,2026-12-17,2026-12-30
-ESCORTS,Escorts Kubota Ltd.,Capital Goods,INE042A01014,1,2026-12-17,2026-12-30
-ETERNAL,Eternal Ltd.,Consumer Services,INE758T01015,1,2026-12-17,2026-12-30
-EXIDEIND,Exide Industries Ltd.,Automobile and Auto Components,INE302A01020,1,2026-12-17,2026-12-30
-FACT,Fertilisers and Chemicals Travancore Ltd.,Chemicals,INE188A01015,1,2026-12-17,2026-12-30
-FEDERALBNK,Federal Bank Ltd.,Financial Services,INE171A01029,1,2026-12-17,2026-12-30
-FINCABLES,Finolex Cables Ltd.,Capital Goods,INE235A01022,1,2026-12-17,2026-12-30
-FIRSTCRY,Brainbees Solutions Ltd.,Consumer Services,INE02RE01045,1,2026-12-17,2026-12-30
-FIVESTAR,Five-Star Business Finance Ltd.,Financial Services,INE128S01021,1,2026-12-17,2026-12-30
-FLUOROCHEM,Gujarat Fluorochemicals Ltd.,Chemicals,INE09N301011,1,2026-12-17,2026-12-30
-FORCEMOT,Force Motors Ltd.,Automobile and Auto Components,INE451A01017,1,2026-12-17,2026-12-30
-FORTIS,Fortis Healthcare Ltd.,Healthcare,INE061F01013,1,2026-12-17,2026-12-30
-FRACTAL,Fractal Analytics Ltd.,Information Technology,INE212S01015,1,2026-12-17,2026-12-30
-FSL,Firstsource Solutions Ltd.,Services,INE684F01012,1,2026-12-17,2026-12-30
-GABRIEL,Gabriel India Ltd.,Automobile and Auto Components,INE524A01029,1,2026-12-17,2026-12-30
-GAIL,GAIL (India) Ltd.,Oil Gas & Consumable Fuels,INE129A01019,1,2026-12-17,2026-12-30
-GALLANTT,Gallantt Ispat Ltd.,Capital Goods,INE297H01019,1,2026-12-17,2026-12-30
-GESHIP,Great Eastern Shipping Co. Ltd.,Services,INE017A01032,1,2026-12-17,2026-12-30
-GICRE,General Insurance Corporation of India,Financial Services,INE481Y01014,1,2026-12-17,2026-12-30
-GILLETTE,Gillette India Ltd.,Fast Moving Consumer Goods,INE322A01010,1,2026-12-17,2026-12-30
-GLAND,Gland Pharma Ltd.,Healthcare,INE068V01023,1,2026-12-17,2026-12-30
-GLAXO,Glaxosmithkline Pharmaceuticals Ltd.,Healthcare,INE159A01016,1,2026-12-17,2026-12-30
-GLENMARK,Glenmark Pharmaceuticals Ltd.,Healthcare,INE935A01035,1,2026-12-17,2026-12-30
-GMDCLTD,Gujarat Mineral Development Corporation Ltd.,Metals & Mining,INE131A01031,1,2026-12-17,2026-12-30
-GMRAIRPORT,GMR Airports Ltd.,Services,INE776C01039,1,2026-12-17,2026-12-30
-GODFRYPHLP,Godfrey Phillips India Ltd.,Fast Moving Consumer Goods,INE260B01028,1,2026-12-17,2026-12-30
-GODREJCP,Godrej Consumer Products Ltd.,Fast Moving Consumer Goods,INE102D01028,1,2026-12-17,2026-12-30
-GODREJIND,Godrej Industries Ltd.,Diversified,INE233A01035,1,2026-12-17,2026-12-30
-GODREJPROP,Godrej Properties Ltd.,Realty,INE484J01027,1,2026-12-17,2026-12-30
-GPIL,Godawari Power & Ispat Ltd.,Capital Goods,INE177H01039,1,2026-12-17,2026-12-30
-GRANULES,Granules India Ltd.,Healthcare,INE101D01020,1,2026-12-17,2026-12-30
-GRAPHITE,Graphite India Ltd.,Capital Goods,INE371A01025,1,2026-12-17,2026-12-30
-GRASIM,Grasim Industries Ltd.,Construction Materials,INE047A01021,1,2026-12-17,2026-12-30
-GRAVITA,Gravita India Ltd.,Metals & Mining,INE024L01027,1,2026-12-17,2026-12-30
-GROWW,Billionbrains Garage Ventures Ltd.,Financial Services,INE0HOQ01053,1,2026-12-17,2026-12-30
-GRSE,Garden Reach Shipbuilders & Engineers Ltd.,Capital Goods,INE382Z01011,1,2026-12-17,2026-12-30
-GVT&D,GE Vernova T&D India Ltd.,Capital Goods,INE200A01026,1,2026-12-17,2026-12-30
-HAL,Hindustan Aeronautics Ltd.,Capital Goods,INE066F01020,1,2026-12-17,2026-12-30
-HAVELLS,Havells India Ltd.,Consumer Durables,INE176B01034,1,2026-12-17,2026-12-30
-HBLENGINE,HBL Engineering Ltd.,Capital Goods,INE292B01021,1,2026-12-17,2026-12-30
-HCLTECH,HCL Technologies Ltd.,Information Technology,INE860A01027,1,2026-12-17,2026-12-30
-HDBFS,HDB Financial Services Ltd.,Financial Services,INE756I01012,1,2026-12-17,2026-12-30
-HDFCAMC,HDFC Asset Management Company Ltd.,Financial Services,INE127D01025,1,2026-12-17,2026-12-30
-HDFCBANK,HDFC Bank Ltd.,Financial Services,INE040A01034,1,2026-12-17,2026-12-30
-HDFCLIFE,HDFC Life Insurance Company Ltd.,Financial Services,INE795G01014,1,2026-12-17,2026-12-30
-HEGAM,HEG Advanced Materials Ltd.,Capital Goods,INE545A01024,1,2026-12-17,2026-12-30
-HEROMOTOCO,Hero MotoCorp Ltd.,Automobile and Auto Components,INE158A01026,1,2026-12-17,2026-12-30
-HEXT,Hexaware Technologies Ltd.,Information Technology,INE093A01041,1,2026-12-17,2026-12-30
-HFCL,HFCL Ltd.,Telecommunication,INE548A01028,1,2026-12-17,2026-12-30
-HINDALCO,Hindalco Industries Ltd.,Metals & Mining,INE038A01020,1,2026-12-17,2026-12-30
-HINDCOPPER,Hindustan Copper Ltd.,Metals & Mining,INE531E01026,1,2026-12-17,2026-12-30
-HINDPETRO,Hindustan Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,INE094A01015,1,2026-12-17,2026-12-30
-HINDUNILVR,Hindustan Unilever Ltd.,Fast Moving Consumer Goods,INE030A01027,1,2026-12-17,2026-12-30
-HINDZINC,Hindustan Zinc Ltd.,Metals & Mining,INE267A01025,1,2026-12-17,2026-12-30
-HOMEFIRST,Home First Finance Company India Ltd.,Financial Services,INE481N01025,1,2026-12-17,2026-12-30
-HONASA,Honasa Consumer Ltd.,Fast Moving Consumer Goods,INE0J5401028,1,2026-12-17,2026-12-30
-HONAUT,Honeywell Automation India Ltd.,Capital Goods,INE671A01010,1,2026-12-17,2026-12-30
-HSCL,Himadri Speciality Chemical Ltd.,Chemicals,INE019C01026,1,2026-12-17,2026-12-30
-HUDCO,Housing & Urban Development Corporation Ltd.,Financial Services,INE031A01017,1,2026-12-17,2026-12-30
-HYUNDAI,Hyundai Motor India Ltd.,Automobile and Auto Components,INE0V6F01027,1,2026-12-17,2026-12-30
-ICICIAMC,ICICI Prudential Asset Management Company Ltd.,Financial Services,INE346A01027,1,2026-12-17,2026-12-30
-ICICIBANK,ICICI Bank Ltd.,Financial Services,INE090A01021,1,2026-12-17,2026-12-30
-ICICIGI,ICICI Lombard General Insurance Company Ltd.,Financial Services,INE765G01017,1,2026-12-17,2026-12-30
-ICICILIFE,ICICI Life Insurance Ltd.,Financial Services,INE726G01019,1,2026-12-17,2026-12-30
-IDBI,IDBI Bank Ltd.,Financial Services,INE008A01015,1,2026-12-17,2026-12-30
-IDEA,Vodafone Idea Ltd.,Telecommunication,INE669E01016,1,2026-12-17,2026-12-30
-IDFCFIRSTB,IDFC First Bank Ltd.,Financial Services,INE092T01019,1,2026-12-17,2026-12-30
-IEX,Indian Energy Exchange Ltd.,Financial Services,INE022Q01020,1,2026-12-17,2026-12-30
-IFCI,IFCI Ltd.,Financial Services,INE039A01010,1,2026-12-17,2026-12-30
-IGIL,International Gemological Institute Ltd.,Services,INE0Q9301021,1,2026-12-17,2026-12-30
-IGL,Indraprastha Gas Ltd.,Oil Gas & Consumable Fuels,INE203G01027,1,2026-12-17,2026-12-30
-IIFL,IIFL Finance Ltd.,Financial Services,INE530B01024,1,2026-12-17,2026-12-30
-IKS,Inventurus Knowledge Solutions Ltd.,Information Technology,INE115Q01022,1,2026-12-17,2026-12-30
-INDHOTEL,Indian Hotels Co. Ltd.,Consumer Services,INE053A01029,1,2026-12-17,2026-12-30
-INDIACEM,India Cements Ltd.,Construction Materials,INE383A01012,1,2026-12-17,2026-12-30
-INDIAMART,Indiamart Intermesh Ltd.,Consumer Services,INE933S01016,1,2026-12-17,2026-12-30
-INDIANB,Indian Bank,Financial Services,INE562A01011,1,2026-12-17,2026-12-30
-INDIGO,InterGlobe Aviation Ltd.,Services,INE646L01027,1,2026-12-17,2026-12-30
-INDUSINDBK,IndusInd Bank Ltd.,Financial Services,INE095A01012,1,2026-12-17,2026-12-30
-INDUSTOWER,Indus Towers Ltd.,Telecommunication,INE121J01017,1,2026-12-17,2026-12-30
-INFY,Infosys Ltd.,Information Technology,INE009A01021,1,2026-12-17,2026-12-30
-INOXINDIA,INOX India Ltd.,Capital Goods,INE616N01034,1,2026-12-17,2026-12-30
-INOXWIND,Inox Wind Ltd.,Capital Goods,INE066P01011,1,2026-12-17,2026-12-30
-INTELLECT,Intellect Design Arena Ltd.,Information Technology,INE306R01017,1,2026-12-17,2026-12-30
-IOB,Indian Overseas Bank,Financial Services,INE565A01014,1,2026-12-17,2026-12-30
-IOC,Indian Oil Corporation Ltd.,Oil Gas & Consumable Fuels,INE242A01010,1,2026-12-17,2026-12-30
-IPCALAB,Ipca Laboratories Ltd.,Healthcare,INE571A01038,1,2026-12-17,2026-12-30
-IRB,IRB Infrastructure Developers Ltd.,Construction,INE821I01022,1,2026-12-17,2026-12-30
-IRCON,IRCON International Ltd.,Construction,INE962Y01021,1,2026-12-17,2026-12-30
-IRCTC,Indian Railway Catering And Tourism Corporation Ltd.,Consumer Services,INE335Y01020,1,2026-12-17,2026-12-30
-IREDA,Indian Renewable Energy Development Agency Ltd.,Financial Services,INE202E01016,1,2026-12-17,2026-12-30
-IRFC,Indian Railway Finance Corporation Ltd.,Financial Services,INE053F01010,1,2026-12-17,2026-12-30
-ITC,ITC Ltd.,Fast Moving Consumer Goods,INE154A01025,1,2026-12-17,2026-12-30
-ITCHOTELS,ITC Hotels Ltd.,Consumer Services,INE379A01028,1,2026-12-17,2026-12-30
-ITI,ITI Ltd.,Telecommunication,INE248A01017,1,2026-12-17,2026-12-30
-J&KBANK,Jammu & Kashmir Bank Ltd.,Financial Services,INE168A01041,1,2026-12-17,2026-12-30
-JAINREC,Jain Resource Recycling Ltd.,Metals & Mining,INE0YD401026,1,2026-12-17,2026-12-30
-JBMA,JBM Auto Ltd.,Automobile and Auto Components,INE927D01051,1,2026-12-17,2026-12-30
-JINDALSAW,Jindal Saw Ltd.,Capital Goods,INE324A01032,1,2026-12-17,2026-12-30
-JINDALSTEL,Jindal Steel Ltd.,Metals & Mining,INE749A01030,1,2026-12-17,2026-12-30
-JIOFIN,Jio Financial Services Ltd.,Financial Services,INE758E01017,1,2026-12-17,2026-12-30
-JKCEMENT,J.K. Cement Ltd.,Construction Materials,INE823G01014,1,2026-12-17,2026-12-30
-JKTYRE,JK Tyre & Industries Ltd.,Automobile and Auto Components,INE573A01042,1,2026-12-17,2026-12-30
-JMFINANCIL,JM Financial Ltd.,Financial Services,INE780C01023,1,2026-12-17,2026-12-30
-JPPOWER,Jaiprakash Power Ventures Ltd.,Power,INE351F01018,1,2026-12-17,2026-12-30
-JSL,Jindal Stainless Ltd.,Metals & Mining,INE220G01021,1,2026-12-17,2026-12-30
-JSWCEMENT,JSW Cement Ltd.,Construction Materials,INE718I01012,1,2026-12-17,2026-12-30
-JSWENERGY,JSW Energy Ltd.,Power,INE121E01018,1,2026-12-17,2026-12-30
-JSWINFRA,JSW Infrastructure Ltd.,Services,INE880J01026,1,2026-12-17,2026-12-30
-JSWSTEEL,JSW Steel Ltd.,Metals & Mining,INE019A01038,1,2026-12-17,2026-12-30
-JUBLFOOD,Jubilant Foodworks Ltd.,Consumer Services,INE797F01020,1,2026-12-17,2026-12-30
-JUBLINGREA,Jubilant Ingrevia Ltd.,Chemicals,INE0BY001018,1,2026-12-17,2026-12-30
-JWL,Jupiter Wagons Ltd.,Capital Goods,INE209L01016,1,2026-12-17,2026-12-30
-JYOTICNC,Jyoti CNC Automation Ltd.,Capital Goods,INE980O01024,1,2026-12-17,2026-12-30
-KAJARIACER,Kajaria Ceramics Ltd.,Consumer Durables,INE217B01036,1,2026-12-17,2026-12-30
-KALYANKJIL,Kalyan Jewellers India Ltd.,Consumer Durables,INE303R01014,1,2026-12-17,2026-12-30
-KARURVYSYA,Karur Vysya Bank Ltd.,Financial Services,INE036D01028,1,2026-12-17,2026-12-30
-KAYNES,Kaynes Technology India Ltd.,Capital Goods,INE918Z01012,1,2026-12-17,2026-12-30
-KEC,Kec International Ltd.,Construction,INE389H01022,1,2026-12-17,2026-12-30
-KEI,KEI Industries Ltd.,Capital Goods,INE878B01027,1,2026-12-17,2026-12-30
-KFINTECH,Kfin Technologies Ltd.,Financial Services,INE138Y01010,1,2026-12-17,2026-12-30
-KIMS,Krishna Institute of Medical Sciences Ltd.,Healthcare,INE967H01025,1,2026-12-17,2026-12-30
-KIRLOSBROS,Kirloskar Brothers Ltd.,Capital Goods,INE732A01036,1,2026-12-17,2026-12-30
-KIRLOSENG,Kirloskar Oil Eng Ltd.,Capital Goods,INE146L01010,1,2026-12-17,2026-12-30
-KOTAKBANK,Kotak Mahindra Bank Ltd.,Financial Services,INE237A01036,1,2026-12-17,2026-12-30
-KPIL,Kalpataru Projects International Ltd.,Construction,INE220B01022,1,2026-12-17,2026-12-30
-KPITTECH,KPIT Technologies Ltd.,Information Technology,INE04I401011,1,2026-12-17,2026-12-30
-KPRMILL,K.P.R. Mill Ltd.,Textiles,INE930H01031,1,2026-12-17,2026-12-30
-KSB,KSB Ltd.,Capital Goods,INE999A01023,1,2026-12-17,2026-12-30
-LALPATHLAB,Dr. Lal Path Labs Ltd.,Healthcare,INE600L01024,1,2026-12-17,2026-12-30
-LAURUSLABS,Laurus Labs Ltd.,Healthcare,INE947Q01028,1,2026-12-17,2026-12-30
-LEMONTREE,Lemon Tree Hotels Ltd.,Consumer Services,INE970X01018,1,2026-12-17,2026-12-30
-LENSKART,Lenskart Solutions Ltd.,Consumer Services,INE956O01016,1,2026-12-17,2026-12-30
-LGEINDIA,LG Electronics India Ltd.,Consumer Durables,INE324D01010,1,2026-12-17,2026-12-30
-LICHSGFIN,LIC Housing Finance Ltd.,Financial Services,INE115A01026,1,2026-12-17,2026-12-30
-LICI,Life Insurance Corporation of India,Financial Services,INE0J1Y01017,1,2026-12-17,2026-12-30
-LINDEINDIA,Linde India Ltd.,Chemicals,INE473A01011,1,2026-12-17,2026-12-30
-LLOYDSME,Lloyds Metals And Energy Ltd.,Metals & Mining,INE281B01032,1,2026-12-17,2026-12-30
-LODHA,Lodha Developers Ltd.,Realty,INE670K01029,1,2026-12-17,2026-12-30
-LT,Larsen & Toubro Ltd.,Construction,INE018A01030,1,2026-12-17,2026-12-30
-LTF,L&T Finance Ltd.,Financial Services,INE498L01015,1,2026-12-17,2026-12-30
-LTFOODS,LT Foods Ltd.,Fast Moving Consumer Goods,INE818H01020,1,2026-12-17,2026-12-30
-LTM,LTM Ltd.,Information Technology,INE214T01019,1,2026-12-17,2026-12-30
-LTTS,L&T Technology Services Ltd.,Information Technology,INE010V01017,1,2026-12-17,2026-12-30
-LUPIN,Lupin Ltd.,Healthcare,INE326A01037,1,2026-12-17,2026-12-30
-M&M,Mahindra & Mahindra Ltd.,Automobile and Auto Components,INE101A01026,1,2026-12-17,2026-12-30
-M&MFIN,Mahindra & Mahindra Financial Services Ltd.,Financial Services,INE774D01024,1,2026-12-17,2026-12-30
-MAHABANK,Bank of Maharashtra,Financial Services,INE457A01014,1,2026-12-17,2026-12-30
-MANAPPURAM,Manappuram Finance Ltd.,Financial Services,INE522D01027,1,2026-12-17,2026-12-30
-MANKIND,Mankind Pharma Ltd.,Healthcare,INE634S01028,1,2026-12-17,2026-12-30
-MARICO,Marico Ltd.,Fast Moving Consumer Goods,INE196A01026,1,2026-12-17,2026-12-30
-MARUTI,Maruti Suzuki India Ltd.,Automobile and Auto Components,INE585B01010,1,2026-12-17,2026-12-30
-MAXHEALTH,Max Healthcare Institute Ltd.,Healthcare,INE027H01010,1,2026-12-17,2026-12-30
-MAZDOCK,Mazagoan Dock Shipbuilders Ltd.,Capital Goods,INE249Z01020,1,2026-12-17,2026-12-30
-MCX,Multi Commodity Exchange of India Ltd.,Financial Services,INE745G01043,1,2026-12-17,2026-12-30
-MEDANTA,Global Health Ltd.,Healthcare,INE474Q01031,1,2026-12-17,2026-12-30
-MEESHO,Meesho Ltd.,Consumer Services,INE0VDM01015,1,2026-12-17,2026-12-30
-MFSL,Max Financial Services Ltd.,Financial Services,INE180A01020,1,2026-12-17,2026-12-30
-MGL,Mahanagar Gas Ltd.,Oil Gas & Consumable Fuels,INE002S01010,1,2026-12-17,2026-12-30
-MINDACORP,Minda Corporation Ltd.,Automobile and Auto Components,INE842C01021,1,2026-12-17,2026-12-30
-MMTC,MMTC Ltd.,Services,INE123F01029,1,2026-12-17,2026-12-30
-MOTHERSON,Samvardhana Motherson International Ltd.,Automobile and Auto Components,INE775A01035,1,2026-12-17,2026-12-30
-MOTILALOFS,Motilal Oswal Financial Services Ltd.,Financial Services,INE338I01027,1,2026-12-17,2026-12-30
-MPHASIS,MphasiS Ltd.,Information Technology,INE356A01018,1,2026-12-17,2026-12-30
-MRF,MRF Ltd.,Automobile and Auto Components,INE883A01011,1,2026-12-17,2026-12-30
-MRPL,Mangalore Refinery & Petrochemicals Ltd.,Oil Gas & Consumable Fuels,INE103A01014,1,2026-12-17,2026-12-30
-MSUMI,Motherson Sumi Wiring India Ltd.,Automobile and Auto Components,INE0FS801015,1,2026-12-17,2026-12-30
-MTARTECH,MTAR Technologies Ltd.,Capital Goods,INE864I01014,1,2026-12-17,2026-12-30
-MUTHOOTFIN,Muthoot Finance Ltd.,Financial Services,INE414G01012,1,2026-12-17,2026-12-30
-NAM-INDIA,Nippon Life India Asset Management Ltd.,Financial Services,INE298J01013,1,2026-12-17,2026-12-30
-NATCOPHARM,NATCO Pharma Ltd.,Healthcare,INE987B01026,1,2026-12-17,2026-12-30
-NATIONALUM,National Aluminium Co. Ltd.,Metals & Mining,INE139A01034,1,2026-12-17,2026-12-30
-NAUKRI,Info Edge (India) Ltd.,Consumer Services,INE663F01032,1,2026-12-17,2026-12-30
-NAVA,Nava Ltd.,Power,INE725A01030,1,2026-12-17,2026-12-30
-NAVINFLUOR,Navin Fluorine International Ltd.,Chemicals,INE048G01026,1,2026-12-17,2026-12-30
-NBCC,NBCC (India) Ltd.,Construction,INE095N01031,1,2026-12-17,2026-12-30
-NCC,NCC Ltd.,Construction,INE868B01028,1,2026-12-17,2026-12-30
-NESTLEIND,Nestle India Ltd.,Fast Moving Consumer Goods,INE239A01024,1,2026-12-17,2026-12-30
-NETWEB,Netweb Technologies India Ltd.,Information Technology,INE0NT901020,1,2026-12-17,2026-12-30
-NEULANDLAB,Neuland Laboratories Ltd.,Healthcare,INE794A01010,1,2026-12-17,2026-12-30
-NH,Narayana Hrudayalaya Ltd.,Healthcare,INE410P01011,1,2026-12-17,2026-12-30
-NHPC,NHPC Ltd.,Power,INE848E01016,1,2026-12-17,2026-12-30
-NIACL,The New India Assurance Company Ltd.,Financial Services,INE470Y01017,1,2026-12-17,2026-12-30
-NLCINDIA,NLC India Ltd.,Power,INE589A01014,1,2026-12-17,2026-12-30
-NMDC,NMDC Ltd.,Metals & Mining,INE584A01023,1,2026-12-17,2026-12-30
-NSLNISP,NMDC Steel Ltd.,Metals & Mining,INE0NNS01018,1,2026-12-17,2026-12-30
-NTPC,NTPC Ltd.,Power,INE733E01010,1,2026-12-17,2026-12-30
-NTPCGREEN,NTPC Green Energy Ltd.,Power,INE0ONG01011,1,2026-12-17,2026-12-30
-NUVAMA,Nuvama Wealth Management Ltd.,Financial Services,INE531F01023,1,2026-12-17,2026-12-30
-NUVOCO,Nuvoco Vistas Corporation Ltd.,Construction Materials,INE118D01016,1,2026-12-17,2026-12-30
-NYKAA,FSN E-Commerce Ventures Ltd.,Consumer Services,INE388Y01029,1,2026-12-17,2026-12-30
-OBEROIRLTY,Oberoi Realty Ltd.,Realty,INE093I01010,1,2026-12-17,2026-12-30
-OFSS,Oracle Financial Services Software Ltd.,Information Technology,INE881D01027,1,2026-12-17,2026-12-30
-OIL,Oil India Ltd.,Oil Gas & Consumable Fuels,INE274J01014,1,2026-12-17,2026-12-30
-OLAELEC,Ola Electric Mobility Ltd.,Automobile and Auto Components,INE0LXG01040,1,2026-12-17,2026-12-30
-OLECTRA,Olectra Greentech Ltd.,Automobile and Auto Components,INE260D01016,1,2026-12-17,2026-12-30
-ONESOURCE,Onesource Specialty Pharma Ltd.,Healthcare,INE013P01021,1,2026-12-17,2026-12-30
-ONGC,Oil & Natural Gas Corporation Ltd.,Oil Gas & Consumable Fuels,INE213A01029,1,2026-12-17,2026-12-30
-PAGEIND,Page Industries Ltd.,Textiles,INE761H01022,1,2026-12-17,2026-12-30
-PARADEEP,Paradeep Phosphates Ltd.,Chemicals,INE088F01024,1,2026-12-17,2026-12-30
-PATANJALI,Patanjali Foods Ltd.,Fast Moving Consumer Goods,INE619A01035,1,2026-12-17,2026-12-30
-PAYTM,One 97 Communications Ltd.,Financial Services,INE982J01020,1,2026-12-17,2026-12-30
-PCBL,PCBL Chemical Ltd.,Chemicals,INE602A01031,1,2026-12-17,2026-12-30
-PERSISTENT,Persistent Systems Ltd.,Information Technology,INE262H01021,1,2026-12-17,2026-12-30
-PETRONET,Petronet LNG Ltd.,Oil Gas & Consumable Fuels,INE347G01014,1,2026-12-17,2026-12-30
-PFC,Power Finance Corporation Ltd.,Financial Services,INE134E01011,1,2026-12-17,2026-12-30
-PFOCUS,Prime Focus Ltd.,Media Entertainment & Publication,INE367G01038,1,2026-12-17,2026-12-30
-PGEL,PG Electroplast Ltd.,Consumer Durables,INE457L01029,1,2026-12-17,2026-12-30
-PHOENIXLTD,Phoenix Mills Ltd.,Realty,INE211B01039,1,2026-12-17,2026-12-30
-PIDILITIND,Pidilite Industries Ltd.,Chemicals,INE318A01026,1,2026-12-17,2026-12-30
-PIIND,PI Industries Ltd.,Chemicals,INE603J01030,1,2026-12-17,2026-12-30
-PINELABS,Pine Labs Ltd.,Financial Services,INE15B701018,1,2026-12-17,2026-12-30
-PIRAMALFIN,Piramal Finance Ltd.,Financial Services,INE202B01038,1,2026-12-17,2026-12-30
-PNB,Punjab National Bank,Financial Services,INE160A01022,1,2026-12-17,2026-12-30
-PNBHOUSING,PNB Housing Finance Ltd.,Financial Services,INE572E01012,1,2026-12-17,2026-12-30
-POLICYBZR,PB Fintech Ltd.,Financial Services,INE417T01026,1,2026-12-17,2026-12-30
-POLYCAB,Polycab India Ltd.,Capital Goods,INE455K01017,1,2026-12-17,2026-12-30
-POLYMED,Poly Medicure Ltd.,Healthcare,INE205C01021,1,2026-12-17,2026-12-30
-POONAWALLA,Poonawalla Fincorp Ltd.,Financial Services,INE511C01022,1,2026-12-17,2026-12-30
-POWERGRID,Power Grid Corporation of India Ltd.,Power,INE752E01010,1,2026-12-17,2026-12-30
-POWERINDIA,Hitachi Energy India Ltd.,Capital Goods,INE07Y701011,1,2026-12-17,2026-12-30
-PPLPHARMA,Piramal Pharma Ltd.,Healthcare,INE0DK501011,1,2026-12-17,2026-12-30
-PREMIERENE,Premier Energies Ltd.,Capital Goods,INE0BS701011,1,2026-12-17,2026-12-30
-PRESTIGE,Prestige Estates Projects Ltd.,Realty,INE811K01011,1,2026-12-17,2026-12-30
-PRIVISCL,Privi Speciality Chemicals Ltd.,Chemicals,INE959A01019,1,2026-12-17,2026-12-30
-PTCIL,PTC Industries Ltd.,Capital Goods,INE596F01018,1,2026-12-17,2026-12-30
-PVRINOX,PVR INOX Ltd.,Media Entertainment & Publication,INE191H01014,1,2026-12-17,2026-12-30
-PWL,Physicswallah Ltd.,Consumer Services,INE0LP301011,1,2026-12-17,2026-12-30
-RADICO,Radico Khaitan Ltd,Fast Moving Consumer Goods,INE944F01028,1,2026-12-17,2026-12-30
-RAILTEL,Railtel Corporation Of India Ltd.,Telecommunication,INE0DD101019,1,2026-12-17,2026-12-30
-RAINBOW,Rainbow Childrens Medicare Ltd.,Healthcare,INE961O01016,1,2026-12-17,2026-12-30
-RAMCOCEM,The Ramco Cements Ltd.,Construction Materials,INE331A01037,1,2026-12-17,2026-12-30
-RBLBANK,RBL Bank Ltd.,Financial Services,INE976G01028,1,2026-12-17,2026-12-30
-RECLTD,REC Ltd.,Financial Services,INE020B01018,1,2026-12-17,2026-12-30
-REDINGTON,Redington Ltd.,Services,INE891D01026,1,2026-12-17,2026-12-30
-RELIANCE,Reliance Industries Ltd.,Oil Gas & Consumable Fuels,INE002A01018,1,2026-12-17,2026-12-30
-RHIM,RHI MAGNESITA INDIA LTD.,Capital Goods,INE743M01012,1,2026-12-17,2026-12-30
-RITES,RITES Ltd.,Construction,INE320J01015,1,2026-12-17,2026-12-30
-RKFORGE,Ramkrishna Forgings Ltd.,Automobile and Auto Components,INE399G01023,1,2026-12-17,2026-12-30
-RPOWER,Reliance Power Ltd.,Power,INE614G01033,1,2026-12-17,2026-12-30
-RRKABEL,R R Kabel Ltd.,Capital Goods,INE777K01022,1,2026-12-17,2026-12-30
-RUBICON,Rubicon Research Ltd.,Healthcare,INE506V01022,1,2026-12-17,2026-12-30
-RVNL,Rail Vikas Nigam Ltd.,Construction,INE415G01027,1,2026-12-17,2026-12-30
-SAGILITY,Sagility Ltd.,Information Technology,INE0W2G01015,1,2026-12-17,2026-12-30
-SAIL,Steel Authority of India Ltd.,Metals & Mining,INE114A01011,1,2026-12-17,2026-12-30
-SAILIFE,Sai Life Sciences Ltd.,Healthcare,INE570L01029,1,2026-12-17,2026-12-30
-SAMMAANCAP,Sammaan Capital Ltd.,Financial Services,INE148I01020,1,2026-12-17,2026-12-30
-SANSERA,Sansera Engineering Ltd.,Automobile and Auto Components,INE953O01021,1,2026-12-17,2026-12-30
-SARDAEN,Sarda Energy and Minerals Ltd.,Metals & Mining,INE385C01021,1,2026-12-17,2026-12-30
-SBICARD,SBI Cards and Payment Services Ltd.,Financial Services,INE018E01016,1,2026-12-17,2026-12-30
-SBILIFE,SBI Life Insurance Company Ltd.,Financial Services,INE123W01016,1,2026-12-17,2026-12-30
-SBIN,State Bank of India,Financial Services,INE062A01020,1,2026-12-17,2026-12-30
-SCHAEFFLER,Schaeffler India Ltd.,Automobile and Auto Components,INE513A01022,1,2026-12-17,2026-12-30
-SCHNEIDER,Schneider Electric Infrastructure Ltd.,Capital Goods,INE839M01018,1,2026-12-17,2026-12-30
-SCI,Shipping Corporation of India Ltd.,Services,INE109A01011,1,2026-12-17,2026-12-30
-SHREECEM,Shree Cement Ltd.,Construction Materials,INE070A01015,1,2026-12-17,2026-12-30
-SHRIPISTON,SPR Auto Technologies Ltd.,Automobile and Auto Components,INE526E01018,1,2026-12-17,2026-12-30
-SHRIRAMFIN,Shriram Finance Ltd.,Financial Services,INE721A01047,1,2026-12-17,2026-12-30
-SHYAMMETL,Shyam Metalics and Energy Ltd.,Capital Goods,INE810G01011,1,2026-12-17,2026-12-30
-SIEMENS,Siemens Ltd.,Capital Goods,INE003A01024,1,2026-12-17,2026-12-30
-SIGNATURE,Signatureglobal (India) Ltd.,Realty,INE903U01023,1,2026-12-17,2026-12-30
-SJVN,SJVN Ltd.,Power,INE002L01015,1,2026-12-17,2026-12-30
-SOBHA,Sobha Ltd.,Realty,INE671H01015,1,2026-12-17,2026-12-30
-SOLARINDS,Solar Industries India Ltd.,Chemicals,INE343H01029,1,2026-12-17,2026-12-30
-SONACOMS,Sona BLW Precision Forgings Ltd.,Automobile and Auto Components,INE073K01018,1,2026-12-17,2026-12-30
-SRF,SRF Ltd.,Chemicals,INE647A01010,1,2026-12-17,2026-12-30
-STARHEALTH,Star Health and Allied Insurance Company Ltd.,Financial Services,INE575P01011,1,2026-12-17,2026-12-30
-STLTECH,Sterlite Technologies Ltd.,Telecommunication,INE089C01029,1,2026-12-17,2026-12-30
-SUMICHEM,Sumitomo Chemical India Ltd.,Chemicals,INE258G01013,1,2026-12-17,2026-12-30
-SUNDARMFIN,Sundaram Finance Ltd.,Financial Services,INE660A01013,1,2026-12-17,2026-12-30
-SUNPHARMA,Sun Pharmaceutical Industries Ltd.,Healthcare,INE044A01036,1,2026-12-17,2026-12-30
-SUNTV,Sun TV Network Ltd.,Media Entertainment & Publication,INE424H01027,1,2026-12-17,2026-12-30
-SUPREMEIND,Supreme Industries Ltd.,Capital Goods,INE195A01028,1,2026-12-17,2026-12-30
-SUZLON,Suzlon Energy Ltd.,Capital Goods,INE040H01021,1,2026-12-17,2026-12-30
-SWANCORP,Swan Corp Ltd.,Chemicals,INE665A01038,1,2026-12-17,2026-12-30
-SWIGGY,Swiggy Ltd.,Consumer Services,INE00H001014,1,2026-12-17,2026-12-30
-SYNGENE,Syngene International Ltd.,Healthcare,INE398R01022,1,2026-12-17,2026-12-30
-SYRMA,Syrma SGS Technology Ltd.,Capital Goods,INE0DYJ01015,1,2026-12-17,2026-12-30
-TARIL,Transformers And Rectifiers (India) Ltd.,Capital Goods,INE763I01026,1,2026-12-17,2026-12-30
-TATACAP,Tata Capital Ltd.,Financial Services,INE976I01016,1,2026-12-17,2026-12-30
-TATACHEM,Tata Chemicals Ltd.,Chemicals,INE092A01019,1,2026-12-17,2026-12-30
-TATACOMM,Tata Communications Ltd.,Telecommunication,INE151A01013,1,2026-12-17,2026-12-30
-TATACONSUM,Tata Consumer Products Ltd.,Fast Moving Consumer Goods,INE192A01025,1,2026-12-17,2026-12-30
-TATAELXSI,Tata Elxsi Ltd.,Information Technology,INE670A01012,1,2026-12-17,2026-12-30
-TATAINVEST,Tata Investment Corporation Ltd.,Financial Services,INE672A01026,1,2026-12-17,2026-12-30
-TATAPOWER,Tata Power Co. Ltd.,Power,INE245A01021,1,2026-12-17,2026-12-30
-TATASTEEL,Tata Steel Ltd.,Metals & Mining,INE081A01020,1,2026-12-17,2026-12-30
-TATATECH,Tata Technologies Ltd.,Information Technology,INE142M01025,1,2026-12-17,2026-12-30
-TBOTEK,TBO Tek Ltd.,Consumer Services,INE673O01025,1,2026-12-17,2026-12-30
-TCS,Tata Consultancy Services Ltd.,Information Technology,INE467B01029,1,2026-12-17,2026-12-30
-TDPOWERSYS,TD Power Systems Ltd.,Capital Goods,INE419M01035,1,2026-12-17,2026-12-30
-TECHM,Tech Mahindra Ltd.,Information Technology,INE669C01036,1,2026-12-17,2026-12-30
-TECHNOE,Techno Electric & Engineering Company Ltd.,Construction,INE285K01026,1,2026-12-17,2026-12-30
-TEGA,Tega Industries Ltd.,Capital Goods,INE011K01018,1,2026-12-17,2026-12-30
-TEJASNET,Tejas Networks Ltd.,Telecommunication,INE010J01012,1,2026-12-17,2026-12-30
-TENNIND,Tenneco Clean Air India Ltd.,Automobile and Auto Components,INE19RI01016,1,2026-12-17,2026-12-30
-THANGAMAYL,Thangamayil Jewellery Ltd.,Consumer Durables,INE085J01014,1,2026-12-17,2026-12-30
-THERMAX,Thermax Ltd.,Capital Goods,INE152A01029,1,2026-12-17,2026-12-30
-TIINDIA,Tube Investments of India Ltd.,Automobile and Auto Components,INE974X01010,1,2026-12-17,2026-12-30
-TIMKEN,Timken India Ltd.,Capital Goods,INE325A01013,1,2026-12-17,2026-12-30
-TITAGARH,Titagarh Rail Systems Ltd.,Capital Goods,INE615H01020,1,2026-12-17,2026-12-30
-TITAN,Titan Company Ltd.,Consumer Durables,INE280A01028,1,2026-12-17,2026-12-30
-TMCV,Tata Motors Ltd.,Capital Goods,INE1TAE01010,1,2026-12-17,2026-12-30
-TMPV,Tata Motors Passenger Vehicles Ltd.,Automobile and Auto Components,INE155A01022,1,2026-12-17,2026-12-30
-TORNTPHARM,Torrent Pharmaceuticals Ltd.,Healthcare,INE685A01028,1,2026-12-17,2026-12-30
-TORNTPOWER,Torrent Power Ltd.,Power,INE813H01021,1,2026-12-17,2026-12-30
-TRENT,Trent Ltd.,Consumer Services,INE849A01020,1,2026-12-17,2026-12-30
-TRIDENT,Trident Ltd.,Textiles,INE064C01022,1,2026-12-17,2026-12-30
-TRITURBINE,Triveni Turbine Ltd.,Capital Goods,INE152M01016,1,2026-12-17,2026-12-30
-TTML,Tata Teleservices (Maharashtra) Ltd.,Telecommunication,INE517B01013,1,2026-12-17,2026-12-30
-TVSMOTOR,TVS Motor Company Ltd.,Automobile and Auto Components,INE494B01023,1,2026-12-17,2026-12-30
-UBL,United Breweries Ltd.,Fast Moving Consumer Goods,INE686F01025,1,2026-12-17,2026-12-30
-UCOBANK,UCO Bank,Financial Services,INE691A01018,1,2026-12-17,2026-12-30
-ULTRACEMCO,UltraTech Cement Ltd.,Construction Materials,INE481G01011,1,2026-12-17,2026-12-30
-UNIONBANK,Union Bank of India,Financial Services,INE692A01016,1,2026-12-17,2026-12-30
-UNITDSPR,United Spirits Ltd.,Fast Moving Consumer Goods,INE854D01024,1,2026-12-17,2026-12-30
-UNOMINDA,UNO Minda Ltd.,Automobile and Auto Components,INE405E01023,1,2026-12-17,2026-12-30
-UPL,UPL Ltd.,Chemicals,INE628A01036,1,2026-12-17,2026-12-30
-URBANCO,Urban Company Ltd.,Consumer Services,INE0CAZ01013,1,2026-12-17,2026-12-30
-USHAMART,Usha Martin Ltd.,Capital Goods,INE228A01035,1,2026-12-17,2026-12-30
-UTIAMC,UTI Asset Management Company Ltd.,Financial Services,INE094J01016,1,2026-12-17,2026-12-30
-VAML,Vedanta Aluminium Metal Ltd.,Metals & Mining,INE1CDF01017,1,2026-12-17,2026-12-30
-VBL,Varun Beverages Ltd.,Fast Moving Consumer Goods,INE200M01039,1,2026-12-17,2026-12-30
-VEDL,Vedanta Ltd.,Metals & Mining,INE205A01025,1,2026-12-17,2026-12-30
-VEDPOWER,Vedanta Power Ltd.,Power,INE694L01019,1,2026-12-17,2026-12-30
-VIJAYA,Vijaya Diagnostic Centre Ltd.,Healthcare,INE043W01024,1,2026-12-17,2026-12-30
-VISL,Vedanta Iron and Steel Ltd.,Metals & Mining,INE1CLE01013,1,2026-12-17,2026-12-30
-VMM,Vishal Mega Mart Ltd.,Consumer Services,INE01EA01019,1,2026-12-17,2026-12-30
-VOGL,Vedanta Oil and Gas Ltd.,Oil Gas & Consumable Fuels,INE704J01044,1,2026-12-17,2026-12-30
-VOLTAS,Voltas Ltd.,Consumer Durables,INE226A01021,1,2026-12-17,2026-12-30
-VTL,Vardhman Textiles Ltd.,Textiles,INE825A01020,1,2026-12-17,2026-12-30
-WAAREEENER,Waaree Energies Ltd.,Capital Goods,INE377N01017,1,2026-12-17,2026-12-30
-WELCORP,Welspun Corp Ltd.,Capital Goods,INE191B01025,1,2026-12-17,2026-12-30
-WELSPUNLIV,Welspun Living Ltd.,Textiles,INE192B01031,1,2026-12-17,2026-12-30
-WHIRLPOOL,Whirlpool of India Ltd.,Consumer Durables,INE716A01013,1,2026-12-17,2026-12-30
-WIPRO,Wipro Ltd.,Information Technology,INE075A01022,1,2026-12-17,2026-12-30
-WOCKPHARMA,Wockhardt Ltd.,Healthcare,INE049B01025,1,2026-12-17,2026-12-30
-YESBANK,Yes Bank Ltd.,Financial Services,INE528G01035,1,2026-12-17,2026-12-30
-ZEEL,Zee Entertainment Enterprises Ltd.,Media Entertainment & Publication,INE256A01028,1,2026-12-17,2026-12-30
-ZENSARTECH,Zensar Technolgies Ltd.,Information Technology,INE520A01027,1,2026-12-17,2026-12-30
-ZENTEC,Zen Technologies Ltd.,Capital Goods,INE251B01027,1,2026-12-17,2026-12-30
-ZFCVINDIA,ZF Commercial Vehicle Control Systems India Ltd.,Automobile and Auto Components,INE342J01019,1,2026-12-17,2026-12-30
-ZYDUSLIFE,Zydus Lifesciences Ltd.,Healthcare,INE010B01027,1,2026-12-17,2026-12-30
-ZYDUSWELL,Zydus Wellness Ltd.,Fast Moving Consumer Goods,INE768C01028,1,2026-12-17,2026-12-30
+360ONE,360 ONE WAM Ltd.,Financial Services,INE466L01038,1,2026-12-17,2026-12-31
+AADHARHFC,Aadhar Housing Finance Ltd.,Financial Services,INE883F01010,1,2026-12-17,2026-12-31
+AARTIIND,Aarti Industries Ltd.,Chemicals,INE769A01020,1,2026-12-17,2026-12-31
+AAVAS,Aavas Financiers Ltd.,Financial Services,INE216P01012,1,2026-12-17,2026-12-31
+ABB,ABB India Ltd.,Capital Goods,INE117A01022,1,2026-12-17,2026-12-31
+ABBOTINDIA,Abbott India Ltd.,Healthcare,INE358A01014,1,2026-12-17,2026-12-31
+ABCAPITAL,Aditya Birla Capital Ltd.,Financial Services,INE674K01013,1,2026-12-17,2026-12-31
+ABDL,Allied Blenders and Distillers Ltd.,Fast Moving Consumer Goods,INE552Z01027,1,2026-12-17,2026-12-31
+ABREL,Aditya Birla Real Estate Ltd.,Realty,INE055A01016,1,2026-12-17,2026-12-31
+ABSLAMC,Aditya Birla Sun Life AMC Ltd.,Financial Services,INE404A01024,1,2026-12-17,2026-12-31
+ACC,ACC Ltd.,Construction Materials,INE012A01025,1,2026-12-17,2026-12-31
+ACE,Action Construction Equipment Ltd.,Capital Goods,INE731H01025,1,2026-12-17,2026-12-31
+ACMESOLAR,ACME Solar Holdings Ltd.,Power,INE622W01025,1,2026-12-17,2026-12-31
+ACUTAAS,Acutaas Chemicals Ltd.,Healthcare,INE00FF01025,1,2026-12-17,2026-12-31
+ADANIENSOL,Adani Energy Solutions Ltd.,Power,INE931S01010,1,2026-12-17,2026-12-31
+ADANIENT,Adani Enterprises Ltd.,Metals & Mining,INE423A01024,1,2026-12-17,2026-12-31
+ADANIGREEN,Adani Green Energy Ltd.,Power,INE364U01010,1,2026-12-17,2026-12-31
+ADANIPORTS,Adani Ports and Special Economic Zone Ltd.,Services,INE742F01042,1,2026-12-17,2026-12-31
+ADANIPOWER,Adani Power Ltd.,Power,INE814H01029,1,2026-12-17,2026-12-31
+AEGISLOG,Aegis Logistics Ltd.,Oil Gas & Consumable Fuels,INE208C01025,1,2026-12-17,2026-12-31
+AEGISVOPAK,Aegis Vopak Terminals Ltd.,Oil Gas & Consumable Fuels,INE0INX01018,1,2026-12-17,2026-12-31
+AETHER,Aether Industries Ltd.,Chemicals,INE0BWX01014,1,2026-12-17,2026-12-31
+AFCONS,Afcons Infrastructure Ltd.,Construction,INE101I01011,1,2026-12-17,2026-12-31
+AFFLE,Affle 3i Ltd.,Information Technology,INE00WC01027,1,2026-12-17,2026-12-31
+AIAENG,AIA Engineering Ltd.,Capital Goods,INE212H01026,1,2026-12-17,2026-12-31
+AIIL,Authum Investment & Infrastructure Ltd.,Financial Services,INE206F01022,1,2026-12-17,2026-12-31
+AJANTPHARM,Ajanta Pharmaceuticals Ltd.,Healthcare,INE031B01049,1,2026-12-17,2026-12-31
+ALKEM,Alkem Laboratories Ltd.,Healthcare,INE540L01014,1,2026-12-17,2026-12-31
+AMBER,Amber Enterprises India Ltd.,Consumer Durables,INE371P01015,1,2026-12-17,2026-12-31
+AMBUJACEM,Ambuja Cements Ltd.,Construction Materials,INE079A01024,1,2026-12-17,2026-12-31
+ANANDRATHI,Anand Rathi Wealth Ltd.,Financial Services,INE463V01026,1,2026-12-17,2026-12-31
+ANANTRAJ,Anant Raj Ltd.,Realty,INE242C01024,1,2026-12-17,2026-12-31
+ANGELONE,Angel One Ltd.,Financial Services,INE732I01021,1,2026-12-17,2026-12-31
+ANTHEM,Anthem Biosciences Ltd.,Healthcare,INE0CZ201020,1,2026-12-17,2026-12-31
+ANURAS,Anupam Rasayan India Ltd.,Chemicals,INE930P01018,1,2026-12-17,2026-12-31
+APARINDS,Apar Industries Ltd.,Capital Goods,INE372A01015,1,2026-12-17,2026-12-31
+APLAPOLLO,APL Apollo Tubes Ltd.,Capital Goods,INE702C01027,1,2026-12-17,2026-12-31
+APOLLOHOSP,Apollo Hospitals Enterprise Ltd.,Healthcare,INE437A01024,1,2026-12-17,2026-12-31
+APOLLOTYRE,Apollo Tyres Ltd.,Automobile and Auto Components,INE438A01022,1,2026-12-17,2026-12-31
+APTUS,Aptus Value Housing Finance India Ltd.,Financial Services,INE852O01025,1,2026-12-17,2026-12-31
+ARE&M,Amara Raja Energy & Mobility Ltd.,Automobile and Auto Components,INE885A01032,1,2026-12-17,2026-12-31
+ASAHIINDIA,Asahi India Glass Ltd.,Automobile and Auto Components,INE439A01020,1,2026-12-17,2026-12-31
+ASHOKLEY,Ashok Leyland Ltd.,Capital Goods,INE208A01029,1,2026-12-17,2026-12-31
+ASIANPAINT,Asian Paints Ltd.,Consumer Durables,INE021A01026,1,2026-12-17,2026-12-31
+ASTERDM,Aster DM Quality Care Ltd.,Healthcare,INE914M01019,1,2026-12-17,2026-12-31
+ASTRAL,Astral Ltd.,Capital Goods,INE006I01046,1,2026-12-17,2026-12-31
+ATGL,Adani Total Gas Ltd.,Oil Gas & Consumable Fuels,INE399L01023,1,2026-12-17,2026-12-31
+ATHERENERG,Ather Energy Ltd.,Automobile and Auto Components,INE0LEZ01016,1,2026-12-17,2026-12-31
+ATUL,Atul Ltd.,Chemicals,INE100A01010,1,2026-12-17,2026-12-31
+AUBANK,AU Small Finance Bank Ltd.,Financial Services,INE949L01017,1,2026-12-17,2026-12-31
+AUROPHARMA,Aurobindo Pharma Ltd.,Healthcare,INE406A01037,1,2026-12-17,2026-12-31
+AVANTIFEED,Avanti Feeds Ltd.,Fast Moving Consumer Goods,INE871C01038,1,2026-12-17,2026-12-31
+AWL,AWL Agri Business Ltd.,Fast Moving Consumer Goods,INE699H01024,1,2026-12-17,2026-12-31
+AXISBANK,Axis Bank Ltd.,Financial Services,INE238A01034,1,2026-12-17,2026-12-31
+AZAD,Azad Engineering Ltd.,Capital Goods,INE02IJ01035,1,2026-12-17,2026-12-31
+BAGMANE,Bagmane Prime Office REIT,Realty,INE2OVN25015,1,2026-12-17,2026-12-31
+BAJAJ-AUTO,Bajaj Auto Ltd.,Automobile and Auto Components,INE917I01010,1,2026-12-17,2026-12-31
+BAJAJFINSV,Bajaj Finserv Ltd.,Financial Services,INE918I01026,1,2026-12-17,2026-12-31
+BAJAJHFL,Bajaj Housing Finance Ltd.,Financial Services,INE377Y01014,1,2026-12-17,2026-12-31
+BAJAJHLDNG,Bajaj Holdings & Investment Ltd.,Financial Services,INE118A01012,1,2026-12-17,2026-12-31
+BAJFINANCE,Bajaj Finance Ltd.,Financial Services,INE296A01032,1,2026-12-17,2026-12-31
+BALKRISIND,Balkrishna Industries Ltd.,Automobile and Auto Components,INE787D01026,1,2026-12-17,2026-12-31
+BALRAMCHIN,Balrampur Chini Mills Ltd.,Fast Moving Consumer Goods,INE119A01028,1,2026-12-17,2026-12-31
+BANDHANBNK,Bandhan Bank Ltd.,Financial Services,INE545U01014,1,2026-12-17,2026-12-31
+BANKBARODA,Bank of Baroda,Financial Services,INE028A01039,1,2026-12-17,2026-12-31
+BANKINDIA,Bank of India,Financial Services,INE084A01016,1,2026-12-17,2026-12-31
+BATAINDIA,Bata India Ltd.,Consumer Durables,INE176A01028,1,2026-12-17,2026-12-31
+BBOX,Black Box Ltd.,Information Technology,INE676A01027,1,2026-12-17,2026-12-31
+BDL,Bharat Dynamics Ltd.,Capital Goods,INE171Z01026,1,2026-12-17,2026-12-31
+BEL,Bharat Electronics Ltd.,Capital Goods,INE263A01024,1,2026-12-17,2026-12-31
+BELRISE,Belrise Industries Ltd.,Automobile and Auto Components,INE894V01022,1,2026-12-17,2026-12-31
+BEML,BEML Ltd.,Capital Goods,INE258A01024,1,2026-12-17,2026-12-31
+BERGEPAINT,Berger Paints India Ltd.,Consumer Durables,INE463A01038,1,2026-12-17,2026-12-31
+BHARATCOAL,Bharat Coking Coal Ltd.,Oil Gas & Consumable Fuels,INE05XR01022,1,2026-12-17,2026-12-31
+BHARATFORG,Bharat Forge Ltd.,Automobile and Auto Components,INE465A01025,1,2026-12-17,2026-12-31
+BHARTIARTL,Bharti Airtel Ltd.,Telecommunication,INE397D01024,1,2026-12-17,2026-12-31
+BHARTIHEXA,Bharti Hexacom Ltd.,Telecommunication,INE343G01021,1,2026-12-17,2026-12-31
+BHEL,Bharat Heavy Electricals Ltd.,Capital Goods,INE257A01026,1,2026-12-17,2026-12-31
+BIOCON,Biocon Ltd.,Healthcare,INE376G01013,1,2026-12-17,2026-12-31
+BIRET,Brookfield India Real Estate Trust,Realty,INE0FDU25010,1,2026-12-17,2026-12-31
+BLS,BLS International Services Ltd.,Consumer Services,INE153T01027,1,2026-12-17,2026-12-31
+BLUESTARCO,Blue Star Ltd.,Consumer Durables,INE472A01039,1,2026-12-17,2026-12-31
+BOSCHLTD,Bosch Ltd.,Automobile and Auto Components,INE323A01034,1,2026-12-17,2026-12-31
+BPCL,Bharat Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,INE029A01011,1,2026-12-17,2026-12-31
+BRIGADE,Brigade Enterprises Ltd.,Realty,INE791I01019,1,2026-12-17,2026-12-31
+BRITANNIA,Britannia Industries Ltd.,Fast Moving Consumer Goods,INE216A01030,1,2026-12-17,2026-12-31
+BSE,BSE Ltd.,Financial Services,INE118H01025,1,2026-12-17,2026-12-31
+BSOFT,Birlasoft Ltd.,Information Technology,INE836A01035,1,2026-12-17,2026-12-31
+CAMS,Computer Age Management Services Ltd.,Financial Services,INE596I01020,1,2026-12-17,2026-12-31
+CANBK,Canara Bank,Financial Services,INE476A01022,1,2026-12-17,2026-12-31
+CANFINHOME,Can Fin Homes Ltd.,Financial Services,INE477A01020,1,2026-12-17,2026-12-31
+CANHLIFE,Canara HSBC Life Insurance Company Ltd.,Financial Services,INE01TY01017,1,2026-12-17,2026-12-31
+CAPLIPOINT,Caplin Point Laboratories Ltd.,Healthcare,INE475E01026,1,2026-12-17,2026-12-31
+CARBORUNIV,Carborundum Universal Ltd.,Capital Goods,INE120A01034,1,2026-12-17,2026-12-31
+CARTRADE,Cartrade Tech Ltd.,Consumer Services,INE290S01011,1,2026-12-17,2026-12-31
+CASTROLIND,Castrol India Ltd.,Oil Gas & Consumable Fuels,INE172A01027,1,2026-12-17,2026-12-31
+CCL,CCL Products (I) Ltd.,Fast Moving Consumer Goods,INE421D01022,1,2026-12-17,2026-12-31
+CDSL,Central Depository Services (India) Ltd.,Financial Services,INE736A01011,1,2026-12-17,2026-12-31
+CEATLTD,Ceat Ltd.,Automobile and Auto Components,INE482A01020,1,2026-12-17,2026-12-31
+CEMPRO,Cemindia Projects Ltd.,Construction,INE686A01026,1,2026-12-17,2026-12-31
+CENTRALBK,Central Bank of India,Financial Services,INE483A01010,1,2026-12-17,2026-12-31
+CESC,CESC Ltd.,Power,INE486A01021,1,2026-12-17,2026-12-31
+CGCL,Capri Global Capital Ltd.,Financial Services,INE180C01042,1,2026-12-17,2026-12-31
+CGPOWER,CG Power and Industrial Solutions Ltd.,Capital Goods,INE067A01029,1,2026-12-17,2026-12-31
+CHAMBLFERT,Chambal Fertilizers & Chemicals Ltd.,Chemicals,INE085A01013,1,2026-12-17,2026-12-31
+CHENNPETRO,Chennai Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,INE178A01016,1,2026-12-17,2026-12-31
+CHOICEIN,Choice International Ltd.,Financial Services,INE102B01014,1,2026-12-17,2026-12-31
+CHOLAFIN,Cholamandalam Investment and Finance Company Ltd.,Financial Services,INE121A01024,1,2026-12-17,2026-12-31
+CHOLAHLDNG,Cholamandalam Financial Holdings Ltd.,Financial Services,INE149A01033,1,2026-12-17,2026-12-31
+CIEINDIA,CIE Automotive India Ltd.,Automobile and Auto Components,INE536H01010,1,2026-12-17,2026-12-31
+CIPLA,Cipla Ltd.,Healthcare,INE059A01026,1,2026-12-17,2026-12-31
+CLEAN,Clean Science and Technology Ltd.,Chemicals,INE227W01023,1,2026-12-17,2026-12-31
+CLEANMAX,Clean Max Enviro Energy Solutions Ltd.,Power,INE647U01026,1,2026-12-17,2026-12-31
+CMPDI,Central Mine Planning & Design Institute Ltd.,Services,INE05HV01027,1,2026-12-17,2026-12-31
+COALINDIA,Coal India Ltd.,Oil Gas & Consumable Fuels,INE522F01014,1,2026-12-17,2026-12-31
+COCHINSHIP,Cochin Shipyard Ltd.,Capital Goods,INE704P01025,1,2026-12-17,2026-12-31
+COFORGE,Coforge Ltd.,Information Technology,INE591G01025,1,2026-12-17,2026-12-31
+COHANCE,Cohance Lifesciences Ltd.,Healthcare,INE03QK01018,1,2026-12-17,2026-12-31
+COLPAL,Colgate Palmolive (India) Ltd.,Fast Moving Consumer Goods,INE259A01022,1,2026-12-17,2026-12-31
+CONCOR,Container Corporation of India Ltd.,Services,INE111A01025,1,2026-12-17,2026-12-31
+CONCORDBIO,Concord Biotech Ltd.,Healthcare,INE338H01029,1,2026-12-17,2026-12-31
+COROMANDEL,Coromandel International Ltd.,Chemicals,INE169A01031,1,2026-12-17,2026-12-31
+CPPLUS,Aditya Infotech Ltd.,Capital Goods,INE819V01029,1,2026-12-17,2026-12-31
+CRAFTSMAN,Craftsman Automation Ltd.,Automobile and Auto Components,INE00LO01017,1,2026-12-17,2026-12-31
+CREDITACC,CreditAccess Grameen Ltd.,Financial Services,INE741K01010,1,2026-12-17,2026-12-31
+CRISIL,CRISIL Ltd.,Financial Services,INE007A01025,1,2026-12-17,2026-12-31
+CROMPTON,Crompton Greaves Consumer Electricals Ltd.,Consumer Durables,INE299U01018,1,2026-12-17,2026-12-31
+CUB,City Union Bank Ltd.,Financial Services,INE491A01021,1,2026-12-17,2026-12-31
+CUMMINSIND,Cummins India Ltd.,Capital Goods,INE298A01020,1,2026-12-17,2026-12-31
+CUPID,Cupid Ltd.,Fast Moving Consumer Goods,INE509F01029,1,2026-12-17,2026-12-31
+CYIENT,Cyient Ltd.,Information Technology,INE136B01020,1,2026-12-17,2026-12-31
+DABUR,Dabur India Ltd.,Fast Moving Consumer Goods,INE016A01026,1,2026-12-17,2026-12-31
+DALBHARAT,Dalmia Bharat Ltd.,Construction Materials,INE00R701025,1,2026-12-17,2026-12-31
+DATAPATTNS,Data Patterns (India) Ltd.,Capital Goods,INE0IX101010,1,2026-12-17,2026-12-31
+DEEPAKFERT,Deepak Fertilisers & Petrochemicals Corp. Ltd.,Chemicals,INE501A01019,1,2026-12-17,2026-12-31
+DEEPAKNTR,Deepak Nitrite Ltd.,Chemicals,INE288B01029,1,2026-12-17,2026-12-31
+DELHIVERY,Delhivery Ltd.,Services,INE148O01028,1,2026-12-17,2026-12-31
+DEVYANI,Devyani International Ltd.,Consumer Services,INE872J01023,1,2026-12-17,2026-12-31
+DHOOTTRANS,Dhoot Transmission Ltd.,Automobile and Auto Components,INE01NH01023,1,2026-12-31,2026-12-31
+DIVISLAB,Divi's Laboratories Ltd.,Healthcare,INE361B01024,1,2026-12-17,2026-12-31
+DIXON,Dixon Technologies (India) Ltd.,Consumer Durables,INE935N01020,1,2026-12-17,2026-12-31
+DLF,DLF Ltd.,Realty,INE271C01023,1,2026-12-17,2026-12-31
+DMART,Avenue Supermarts Ltd.,Consumer Services,INE192R01011,1,2026-12-17,2026-12-31
+DOMS,DOMS Industries Ltd.,Fast Moving Consumer Goods,INE321T01012,1,2026-12-17,2026-12-31
+DRREDDY,Dr. Reddy's Laboratories Ltd.,Healthcare,INE089A01031,1,2026-12-17,2026-12-31
+ECLERX,eClerx Services Ltd.,Services,INE738I01010,1,2026-12-17,2026-12-31
+EICHERMOT,Eicher Motors Ltd.,Automobile and Auto Components,INE066A01021,1,2026-12-17,2026-12-31
+EIDPARRY,E.I.D. Parry (India) Ltd.,Fast Moving Consumer Goods,INE126A01031,1,2026-12-17,2026-12-31
+EIHOTEL,EIH Ltd.,Consumer Services,INE230A01023,1,2026-12-17,2026-12-31
+ELECON,Elecon Engineering Co. Ltd.,Capital Goods,INE205B01031,1,2026-12-17,2026-12-31
+ELGIEQUIP,Elgi Equipments Ltd.,Capital Goods,INE285A01027,1,2026-12-17,2026-12-31
+EMAMILTD,Emami Ltd.,Fast Moving Consumer Goods,INE548C01032,1,2026-12-17,2026-12-31
+EMBASSY,EMBASSY OFFICE PARKS REIT,Realty,INE041025011,1,2026-12-17,2026-12-31
+EMCURE,Emcure Pharmaceuticals Ltd.,Healthcare,INE168P01015,1,2026-12-17,2026-12-31
+EMMVEE,Emmvee Photovoltaic Power Ltd.,Capital Goods,INE1C6T01020,1,2026-12-17,2026-12-31
+ENDURANCE,Endurance Technologies Ltd.,Automobile and Auto Components,INE913H01037,1,2026-12-17,2026-12-31
+ENGINERSIN,Engineers India Ltd.,Construction,INE510A01028,1,2026-12-17,2026-12-31
+ENRIN,Siemens Energy India Ltd.,Capital Goods,INE1NPP01017,1,2026-12-17,2026-12-31
+ESCORTS,Escorts Kubota Ltd.,Capital Goods,INE042A01014,1,2026-12-17,2026-12-31
+ETERNAL,Eternal Ltd.,Consumer Services,INE758T01015,1,2026-12-17,2026-12-31
+EXIDEIND,Exide Industries Ltd.,Automobile and Auto Components,INE302A01020,1,2026-12-17,2026-12-31
+FACT,Fertilisers and Chemicals Travancore Ltd.,Chemicals,INE188A01015,1,2026-12-17,2026-12-31
+FEDERALBNK,Federal Bank Ltd.,Financial Services,INE171A01029,1,2026-12-17,2026-12-31
+FINCABLES,Finolex Cables Ltd.,Capital Goods,INE235A01022,1,2026-12-17,2026-12-31
+FIRSTCRY,Brainbees Solutions Ltd.,Consumer Services,INE02RE01045,1,2026-12-17,2026-12-31
+FIVESTAR,Five-Star Business Finance Ltd.,Financial Services,INE128S01021,1,2026-12-17,2026-12-31
+FLUOROCHEM,Gujarat Fluorochemicals Ltd.,Chemicals,INE09N301011,1,2026-12-17,2026-12-31
+FORCEMOT,Force Motors Ltd.,Automobile and Auto Components,INE451A01017,1,2026-12-17,2026-12-31
+FORTIS,Fortis Healthcare Ltd.,Healthcare,INE061F01013,1,2026-12-17,2026-12-31
+FRACTAL,Fractal Analytics Ltd.,Information Technology,INE212S01015,1,2026-12-17,2026-12-31
+FSL,Firstsource Solutions Ltd.,Services,INE684F01012,1,2026-12-17,2026-12-31
+GABRIEL,Gabriel India Ltd.,Automobile and Auto Components,INE524A01029,1,2026-12-17,2026-12-31
+GAIL,GAIL (India) Ltd.,Oil Gas & Consumable Fuels,INE129A01019,1,2026-12-17,2026-12-31
+GALLANTT,Gallantt Ispat Ltd.,Capital Goods,INE297H01019,1,2026-12-17,2026-12-31
+GESHIP,Great Eastern Shipping Co. Ltd.,Services,INE017A01032,1,2026-12-17,2026-12-31
+GICRE,General Insurance Corporation of India,Financial Services,INE481Y01014,1,2026-12-17,2026-12-31
+GILLETTE,Gillette India Ltd.,Fast Moving Consumer Goods,INE322A01010,1,2026-12-17,2026-12-31
+GLAND,Gland Pharma Ltd.,Healthcare,INE068V01023,1,2026-12-17,2026-12-31
+GLAXO,Glaxosmithkline Pharmaceuticals Ltd.,Healthcare,INE159A01016,1,2026-12-17,2026-12-31
+GLENMARK,Glenmark Pharmaceuticals Ltd.,Healthcare,INE935A01035,1,2026-12-17,2026-12-31
+GMDCLTD,Gujarat Mineral Development Corporation Ltd.,Metals & Mining,INE131A01031,1,2026-12-17,2026-12-31
+GMRAIRPORT,GMR Airports Ltd.,Services,INE776C01039,1,2026-12-17,2026-12-31
+GODFRYPHLP,Godfrey Phillips India Ltd.,Fast Moving Consumer Goods,INE260B01028,1,2026-12-17,2026-12-31
+GODREJCP,Godrej Consumer Products Ltd.,Fast Moving Consumer Goods,INE102D01028,1,2026-12-17,2026-12-31
+GODREJIND,Godrej Industries Ltd.,Diversified,INE233A01035,1,2026-12-17,2026-12-31
+GODREJPROP,Godrej Properties Ltd.,Realty,INE484J01027,1,2026-12-17,2026-12-31
+GPIL,Godawari Power & Ispat Ltd.,Capital Goods,INE177H01039,1,2026-12-17,2026-12-31
+GRANULES,Granules India Ltd.,Healthcare,INE101D01020,1,2026-12-17,2026-12-31
+GRAPHITE,Graphite India Ltd.,Capital Goods,INE371A01025,1,2026-12-17,2026-12-31
+GRASIM,Grasim Industries Ltd.,Construction Materials,INE047A01021,1,2026-12-17,2026-12-31
+GRAVITA,Gravita India Ltd.,Metals & Mining,INE024L01027,1,2026-12-17,2026-12-31
+GROWW,Billionbrains Garage Ventures Ltd.,Financial Services,INE0HOQ01053,1,2026-12-17,2026-12-31
+GRSE,Garden Reach Shipbuilders & Engineers Ltd.,Capital Goods,INE382Z01011,1,2026-12-17,2026-12-31
+GVT&D,GE Vernova T&D India Ltd.,Capital Goods,INE200A01026,1,2026-12-17,2026-12-31
+HAL,Hindustan Aeronautics Ltd.,Capital Goods,INE066F01020,1,2026-12-17,2026-12-31
+HAVELLS,Havells India Ltd.,Consumer Durables,INE176B01034,1,2026-12-17,2026-12-31
+HBLENGINE,HBL Engineering Ltd.,Capital Goods,INE292B01021,1,2026-12-17,2026-12-31
+HCLTECH,HCL Technologies Ltd.,Information Technology,INE860A01027,1,2026-12-17,2026-12-31
+HDBFS,HDB Financial Services Ltd.,Financial Services,INE756I01012,1,2026-12-17,2026-12-31
+HDFCAMC,HDFC Asset Management Company Ltd.,Financial Services,INE127D01025,1,2026-12-17,2026-12-31
+HDFCBANK,HDFC Bank Ltd.,Financial Services,INE040A01034,1,2026-12-17,2026-12-31
+HDFCLIFE,HDFC Life Insurance Company Ltd.,Financial Services,INE795G01014,1,2026-12-17,2026-12-31
+HEGAM,HEG Advanced Materials Ltd.,Capital Goods,INE545A01024,0,2026-12-17,2026-12-30
+HEROMOTOCO,Hero MotoCorp Ltd.,Automobile and Auto Components,INE158A01026,1,2026-12-17,2026-12-31
+HEXT,Hexaware Technologies Ltd.,Information Technology,INE093A01041,1,2026-12-17,2026-12-31
+HFCL,HFCL Ltd.,Telecommunication,INE548A01028,1,2026-12-17,2026-12-31
+HINDALCO,Hindalco Industries Ltd.,Metals & Mining,INE038A01020,1,2026-12-17,2026-12-31
+HINDCOPPER,Hindustan Copper Ltd.,Metals & Mining,INE531E01026,1,2026-12-17,2026-12-31
+HINDPETRO,Hindustan Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,INE094A01015,1,2026-12-17,2026-12-31
+HINDUNILVR,Hindustan Unilever Ltd.,Fast Moving Consumer Goods,INE030A01027,1,2026-12-17,2026-12-31
+HINDZINC,Hindustan Zinc Ltd.,Metals & Mining,INE267A01025,1,2026-12-17,2026-12-31
+HOMEFIRST,Home First Finance Company India Ltd.,Financial Services,INE481N01025,1,2026-12-17,2026-12-31
+HONASA,Honasa Consumer Ltd.,Fast Moving Consumer Goods,INE0J5401028,1,2026-12-17,2026-12-31
+HONAUT,Honeywell Automation India Ltd.,Capital Goods,INE671A01010,1,2026-12-17,2026-12-31
+HSCL,Himadri Speciality Chemical Ltd.,Chemicals,INE019C01026,1,2026-12-17,2026-12-31
+HUDCO,Housing & Urban Development Corporation Ltd.,Financial Services,INE031A01017,1,2026-12-17,2026-12-31
+HYUNDAI,Hyundai Motor India Ltd.,Automobile and Auto Components,INE0V6F01027,1,2026-12-17,2026-12-31
+ICICIAMC,ICICI Prudential Asset Management Company Ltd.,Financial Services,INE346A01027,1,2026-12-17,2026-12-31
+ICICIBANK,ICICI Bank Ltd.,Financial Services,INE090A01021,1,2026-12-17,2026-12-31
+ICICIGI,ICICI Lombard General Insurance Company Ltd.,Financial Services,INE765G01017,1,2026-12-17,2026-12-31
+ICICILIFE,ICICI Life Insurance Ltd.,Financial Services,INE726G01019,1,2026-12-17,2026-12-31
+IDBI,IDBI Bank Ltd.,Financial Services,INE008A01015,1,2026-12-17,2026-12-31
+IDEA,Vodafone Idea Ltd.,Telecommunication,INE669E01016,1,2026-12-17,2026-12-31
+IDFCFIRSTB,IDFC First Bank Ltd.,Financial Services,INE092T01019,1,2026-12-17,2026-12-31
+IEX,Indian Energy Exchange Ltd.,Financial Services,INE022Q01020,1,2026-12-17,2026-12-31
+IFCI,IFCI Ltd.,Financial Services,INE039A01010,1,2026-12-17,2026-12-31
+IGIL,International Gemological Institute Ltd.,Services,INE0Q9301021,1,2026-12-17,2026-12-31
+IGL,Indraprastha Gas Ltd.,Oil Gas & Consumable Fuels,INE203G01027,1,2026-12-17,2026-12-31
+IIFL,IIFL Finance Ltd.,Financial Services,INE530B01024,1,2026-12-17,2026-12-31
+IKS,Inventurus Knowledge Solutions Ltd.,Information Technology,INE115Q01022,1,2026-12-17,2026-12-31
+INDHOTEL,Indian Hotels Co. Ltd.,Consumer Services,INE053A01029,1,2026-12-17,2026-12-31
+INDIACEM,India Cements Ltd.,Construction Materials,INE383A01012,1,2026-12-17,2026-12-31
+INDIAMART,Indiamart Intermesh Ltd.,Consumer Services,INE933S01016,1,2026-12-17,2026-12-31
+INDIANB,Indian Bank,Financial Services,INE562A01011,1,2026-12-17,2026-12-31
+INDIGO,InterGlobe Aviation Ltd.,Services,INE646L01027,1,2026-12-17,2026-12-31
+INDUSINDBK,IndusInd Bank Ltd.,Financial Services,INE095A01012,1,2026-12-17,2026-12-31
+INDUSTOWER,Indus Towers Ltd.,Telecommunication,INE121J01017,1,2026-12-17,2026-12-31
+INFY,Infosys Ltd.,Information Technology,INE009A01021,1,2026-12-17,2026-12-31
+INOXINDIA,INOX India Ltd.,Capital Goods,INE616N01034,1,2026-12-17,2026-12-31
+INOXWIND,Inox Wind Ltd.,Capital Goods,INE066P01011,1,2026-12-17,2026-12-31
+INTELLECT,Intellect Design Arena Ltd.,Information Technology,INE306R01017,1,2026-12-17,2026-12-31
+IOB,Indian Overseas Bank,Financial Services,INE565A01014,1,2026-12-17,2026-12-31
+IOC,Indian Oil Corporation Ltd.,Oil Gas & Consumable Fuels,INE242A01010,1,2026-12-17,2026-12-31
+IPCALAB,Ipca Laboratories Ltd.,Healthcare,INE571A01038,1,2026-12-17,2026-12-31
+IRB,IRB Infrastructure Developers Ltd.,Construction,INE821I01022,1,2026-12-17,2026-12-31
+IRCON,IRCON International Ltd.,Construction,INE962Y01021,1,2026-12-17,2026-12-31
+IRCTC,Indian Railway Catering And Tourism Corporation Ltd.,Consumer Services,INE335Y01020,1,2026-12-17,2026-12-31
+IREDA,Indian Renewable Energy Development Agency Ltd.,Financial Services,INE202E01016,1,2026-12-17,2026-12-31
+IRFC,Indian Railway Finance Corporation Ltd.,Financial Services,INE053F01010,1,2026-12-17,2026-12-31
+ITC,ITC Ltd.,Fast Moving Consumer Goods,INE154A01025,1,2026-12-17,2026-12-31
+ITCHOTELS,ITC Hotels Ltd.,Consumer Services,INE379A01028,1,2026-12-17,2026-12-31
+ITI,ITI Ltd.,Telecommunication,INE248A01017,1,2026-12-17,2026-12-31
+J&KBANK,Jammu & Kashmir Bank Ltd.,Financial Services,INE168A01041,1,2026-12-17,2026-12-31
+JAINREC,Jain Resource Recycling Ltd.,Metals & Mining,INE0YD401026,1,2026-12-17,2026-12-31
+JBMA,JBM Auto Ltd.,Automobile and Auto Components,INE927D01051,1,2026-12-17,2026-12-31
+JINDALSAW,Jindal Saw Ltd.,Capital Goods,INE324A01032,1,2026-12-17,2026-12-31
+JINDALSTEL,Jindal Steel Ltd.,Metals & Mining,INE749A01030,1,2026-12-17,2026-12-31
+JIOFIN,Jio Financial Services Ltd.,Financial Services,INE758E01017,1,2026-12-17,2026-12-31
+JKCEMENT,J.K. Cement Ltd.,Construction Materials,INE823G01014,1,2026-12-17,2026-12-31
+JKTYRE,JK Tyre & Industries Ltd.,Automobile and Auto Components,INE573A01042,1,2026-12-17,2026-12-31
+JMFINANCIL,JM Financial Ltd.,Financial Services,INE780C01023,1,2026-12-17,2026-12-31
+JPPOWER,Jaiprakash Power Ventures Ltd.,Power,INE351F01018,1,2026-12-17,2026-12-31
+JSL,Jindal Stainless Ltd.,Metals & Mining,INE220G01021,1,2026-12-17,2026-12-31
+JSWCEMENT,JSW Cement Ltd.,Construction Materials,INE718I01012,1,2026-12-17,2026-12-31
+JSWENERGY,JSW Energy Ltd.,Power,INE121E01018,1,2026-12-17,2026-12-31
+JSWINFRA,JSW Infrastructure Ltd.,Services,INE880J01026,1,2026-12-17,2026-12-31
+JSWSTEEL,JSW Steel Ltd.,Metals & Mining,INE019A01038,1,2026-12-17,2026-12-31
+JUBLFOOD,Jubilant Foodworks Ltd.,Consumer Services,INE797F01020,1,2026-12-17,2026-12-31
+JUBLINGREA,Jubilant Ingrevia Ltd.,Chemicals,INE0BY001018,1,2026-12-17,2026-12-31
+JWL,Jupiter Wagons Ltd.,Capital Goods,INE209L01016,1,2026-12-17,2026-12-31
+JYOTICNC,Jyoti CNC Automation Ltd.,Capital Goods,INE980O01024,1,2026-12-17,2026-12-31
+KAJARIACER,Kajaria Ceramics Ltd.,Consumer Durables,INE217B01036,1,2026-12-17,2026-12-31
+KALYANKJIL,Kalyan Jewellers India Ltd.,Consumer Durables,INE303R01014,1,2026-12-17,2026-12-31
+KARURVYSYA,Karur Vysya Bank Ltd.,Financial Services,INE036D01028,1,2026-12-17,2026-12-31
+KAYNES,Kaynes Technology India Ltd.,Capital Goods,INE918Z01012,1,2026-12-17,2026-12-31
+KEC,Kec International Ltd.,Construction,INE389H01022,1,2026-12-17,2026-12-31
+KEI,KEI Industries Ltd.,Capital Goods,INE878B01027,1,2026-12-17,2026-12-31
+KFINTECH,Kfin Technologies Ltd.,Financial Services,INE138Y01010,1,2026-12-17,2026-12-31
+KIMS,Krishna Institute of Medical Sciences Ltd.,Healthcare,INE967H01025,1,2026-12-17,2026-12-31
+KIRLOSBROS,Kirloskar Brothers Ltd.,Capital Goods,INE732A01036,1,2026-12-17,2026-12-31
+KIRLOSENG,Kirloskar Oil Eng Ltd.,Capital Goods,INE146L01010,1,2026-12-17,2026-12-31
+KOTAKBANK,Kotak Mahindra Bank Ltd.,Financial Services,INE237A01036,1,2026-12-17,2026-12-31
+KPIL,Kalpataru Projects International Ltd.,Construction,INE220B01022,1,2026-12-17,2026-12-31
+KPITTECH,KPIT Technologies Ltd.,Information Technology,INE04I401011,1,2026-12-17,2026-12-31
+KPRMILL,K.P.R. Mill Ltd.,Textiles,INE930H01031,1,2026-12-17,2026-12-31
+KSB,KSB Ltd.,Capital Goods,INE999A01023,1,2026-12-17,2026-12-31
+LALPATHLAB,Dr. Lal Path Labs Ltd.,Healthcare,INE600L01024,1,2026-12-17,2026-12-31
+LAURUSLABS,Laurus Labs Ltd.,Healthcare,INE947Q01028,1,2026-12-17,2026-12-31
+LEMONTREE,Lemon Tree Hotels Ltd.,Consumer Services,INE970X01018,1,2026-12-17,2026-12-31
+LENSKART,Lenskart Solutions Ltd.,Consumer Services,INE956O01016,1,2026-12-17,2026-12-31
+LGEINDIA,LG Electronics India Ltd.,Consumer Durables,INE324D01010,1,2026-12-17,2026-12-31
+LICHSGFIN,LIC Housing Finance Ltd.,Financial Services,INE115A01026,1,2026-12-17,2026-12-31
+LICI,Life Insurance Corporation of India,Financial Services,INE0J1Y01017,1,2026-12-17,2026-12-31
+LINDEINDIA,Linde India Ltd.,Chemicals,INE473A01011,1,2026-12-17,2026-12-31
+LLOYDSME,Lloyds Metals And Energy Ltd.,Metals & Mining,INE281B01032,1,2026-12-17,2026-12-31
+LODHA,Lodha Developers Ltd.,Realty,INE670K01029,1,2026-12-17,2026-12-31
+LT,Larsen & Toubro Ltd.,Construction,INE018A01030,1,2026-12-17,2026-12-31
+LTF,L&T Finance Ltd.,Financial Services,INE498L01015,1,2026-12-17,2026-12-31
+LTFOODS,LT Foods Ltd.,Fast Moving Consumer Goods,INE818H01020,1,2026-12-17,2026-12-31
+LTM,LTM Ltd.,Information Technology,INE214T01019,1,2026-12-17,2026-12-31
+LTTS,L&T Technology Services Ltd.,Information Technology,INE010V01017,1,2026-12-17,2026-12-31
+LUPIN,Lupin Ltd.,Healthcare,INE326A01037,1,2026-12-17,2026-12-31
+M&M,Mahindra & Mahindra Ltd.,Automobile and Auto Components,INE101A01026,1,2026-12-17,2026-12-31
+M&MFIN,Mahindra & Mahindra Financial Services Ltd.,Financial Services,INE774D01024,1,2026-12-17,2026-12-31
+MAHABANK,Bank of Maharashtra,Financial Services,INE457A01014,1,2026-12-17,2026-12-31
+MANAPPURAM,Manappuram Finance Ltd.,Financial Services,INE522D01027,1,2026-12-17,2026-12-31
+MANKIND,Mankind Pharma Ltd.,Healthcare,INE634S01028,1,2026-12-17,2026-12-31
+MARICO,Marico Ltd.,Fast Moving Consumer Goods,INE196A01026,1,2026-12-17,2026-12-31
+MARUTI,Maruti Suzuki India Ltd.,Automobile and Auto Components,INE585B01010,1,2026-12-17,2026-12-31
+MAXHEALTH,Max Healthcare Institute Ltd.,Healthcare,INE027H01010,1,2026-12-17,2026-12-31
+MAZDOCK,Mazagoan Dock Shipbuilders Ltd.,Capital Goods,INE249Z01020,1,2026-12-17,2026-12-31
+MCX,Multi Commodity Exchange of India Ltd.,Financial Services,INE745G01043,1,2026-12-17,2026-12-31
+MEDANTA,Global Health Ltd.,Healthcare,INE474Q01031,1,2026-12-17,2026-12-31
+MEESHO,Meesho Ltd.,Consumer Services,INE0VDM01015,1,2026-12-17,2026-12-31
+MFSL,Max Financial Services Ltd.,Financial Services,INE180A01020,1,2026-12-17,2026-12-31
+MGL,Mahanagar Gas Ltd.,Oil Gas & Consumable Fuels,INE002S01010,1,2026-12-17,2026-12-31
+MINDACORP,Minda Corporation Ltd.,Automobile and Auto Components,INE842C01021,1,2026-12-17,2026-12-31
+MMTC,MMTC Ltd.,Services,INE123F01029,1,2026-12-17,2026-12-31
+MOTHERSON,Samvardhana Motherson International Ltd.,Automobile and Auto Components,INE775A01035,1,2026-12-17,2026-12-31
+MOTILALOFS,Motilal Oswal Financial Services Ltd.,Financial Services,INE338I01027,1,2026-12-17,2026-12-31
+MPHASIS,MphasiS Ltd.,Information Technology,INE356A01018,1,2026-12-17,2026-12-31
+MRF,MRF Ltd.,Automobile and Auto Components,INE883A01011,1,2026-12-17,2026-12-31
+MRPL,Mangalore Refinery & Petrochemicals Ltd.,Oil Gas & Consumable Fuels,INE103A01014,1,2026-12-17,2026-12-31
+MSUMI,Motherson Sumi Wiring India Ltd.,Automobile and Auto Components,INE0FS801015,1,2026-12-17,2026-12-31
+MTARTECH,MTAR Technologies Ltd.,Capital Goods,INE864I01014,1,2026-12-17,2026-12-31
+MUTHOOTFIN,Muthoot Finance Ltd.,Financial Services,INE414G01012,1,2026-12-17,2026-12-31
+NAM-INDIA,Nippon Life India Asset Management Ltd.,Financial Services,INE298J01013,1,2026-12-17,2026-12-31
+NATCOPHARM,NATCO Pharma Ltd.,Healthcare,INE987B01026,1,2026-12-17,2026-12-31
+NATIONALUM,National Aluminium Co. Ltd.,Metals & Mining,INE139A01034,1,2026-12-17,2026-12-31
+NAUKRI,Info Edge (India) Ltd.,Consumer Services,INE663F01032,1,2026-12-17,2026-12-31
+NAVA,Nava Ltd.,Power,INE725A01030,1,2026-12-17,2026-12-31
+NAVINFLUOR,Navin Fluorine International Ltd.,Chemicals,INE048G01026,1,2026-12-17,2026-12-31
+NBCC,NBCC (India) Ltd.,Construction,INE095N01031,1,2026-12-17,2026-12-31
+NCC,NCC Ltd.,Construction,INE868B01028,1,2026-12-17,2026-12-31
+NESTLEIND,Nestle India Ltd.,Fast Moving Consumer Goods,INE239A01024,1,2026-12-17,2026-12-31
+NETWEB,Netweb Technologies India Ltd.,Information Technology,INE0NT901020,1,2026-12-17,2026-12-31
+NEULANDLAB,Neuland Laboratories Ltd.,Healthcare,INE794A01010,1,2026-12-17,2026-12-31
+NH,Narayana Hrudayalaya Ltd.,Healthcare,INE410P01011,1,2026-12-17,2026-12-31
+NHPC,NHPC Ltd.,Power,INE848E01016,1,2026-12-17,2026-12-31
+NIACL,The New India Assurance Company Ltd.,Financial Services,INE470Y01017,1,2026-12-17,2026-12-31
+NLCINDIA,NLC India Ltd.,Power,INE589A01014,1,2026-12-17,2026-12-31
+NMDC,NMDC Ltd.,Metals & Mining,INE584A01023,1,2026-12-17,2026-12-31
+NSLNISP,NMDC Steel Ltd.,Metals & Mining,INE0NNS01018,1,2026-12-17,2026-12-31
+NTPC,NTPC Ltd.,Power,INE733E01010,1,2026-12-17,2026-12-31
+NTPCGREEN,NTPC Green Energy Ltd.,Power,INE0ONG01011,1,2026-12-17,2026-12-31
+NUVAMA,Nuvama Wealth Management Ltd.,Financial Services,INE531F01023,1,2026-12-17,2026-12-31
+NUVOCO,Nuvoco Vistas Corporation Ltd.,Construction Materials,INE118D01016,1,2026-12-17,2026-12-31
+NYKAA,FSN E-Commerce Ventures Ltd.,Consumer Services,INE388Y01029,1,2026-12-17,2026-12-31
+OBEROIRLTY,Oberoi Realty Ltd.,Realty,INE093I01010,1,2026-12-17,2026-12-31
+OFSS,Oracle Financial Services Software Ltd.,Information Technology,INE881D01027,1,2026-12-17,2026-12-31
+OIL,Oil India Ltd.,Oil Gas & Consumable Fuels,INE274J01014,1,2026-12-17,2026-12-31
+OLAELEC,Ola Electric Mobility Ltd.,Automobile and Auto Components,INE0LXG01040,1,2026-12-17,2026-12-31
+OLECTRA,Olectra Greentech Ltd.,Automobile and Auto Components,INE260D01016,1,2026-12-17,2026-12-31
+ONESOURCE,Onesource Specialty Pharma Ltd.,Healthcare,INE013P01021,1,2026-12-17,2026-12-31
+ONGC,Oil & Natural Gas Corporation Ltd.,Oil Gas & Consumable Fuels,INE213A01029,1,2026-12-17,2026-12-31
+PAGEIND,Page Industries Ltd.,Textiles,INE761H01022,1,2026-12-17,2026-12-31
+PARADEEP,Paradeep Phosphates Ltd.,Chemicals,INE088F01024,1,2026-12-17,2026-12-31
+PATANJALI,Patanjali Foods Ltd.,Fast Moving Consumer Goods,INE619A01035,1,2026-12-17,2026-12-31
+PAYTM,One 97 Communications Ltd.,Financial Services,INE982J01020,1,2026-12-17,2026-12-31
+PCBL,PCBL Chemical Ltd.,Chemicals,INE602A01031,1,2026-12-17,2026-12-31
+PERSISTENT,Persistent Systems Ltd.,Information Technology,INE262H01021,1,2026-12-17,2026-12-31
+PETRONET,Petronet LNG Ltd.,Oil Gas & Consumable Fuels,INE347G01014,1,2026-12-17,2026-12-31
+PFC,Power Finance Corporation Ltd.,Financial Services,INE134E01011,1,2026-12-17,2026-12-31
+PFOCUS,Prime Focus Ltd.,Media Entertainment & Publication,INE367G01038,1,2026-12-17,2026-12-31
+PGEL,PG Electroplast Ltd.,Consumer Durables,INE457L01029,1,2026-12-17,2026-12-31
+PHOENIXLTD,Phoenix Mills Ltd.,Realty,INE211B01039,1,2026-12-17,2026-12-31
+PIDILITIND,Pidilite Industries Ltd.,Chemicals,INE318A01026,1,2026-12-17,2026-12-31
+PIIND,PI Industries Ltd.,Chemicals,INE603J01030,1,2026-12-17,2026-12-31
+PINELABS,Pine Labs Ltd.,Financial Services,INE15B701018,1,2026-12-17,2026-12-31
+PIRAMALFIN,Piramal Finance Ltd.,Financial Services,INE202B01038,1,2026-12-17,2026-12-31
+PNB,Punjab National Bank,Financial Services,INE160A01022,1,2026-12-17,2026-12-31
+PNBHOUSING,PNB Housing Finance Ltd.,Financial Services,INE572E01012,1,2026-12-17,2026-12-31
+POLICYBZR,PB Fintech Ltd.,Financial Services,INE417T01026,1,2026-12-17,2026-12-31
+POLYCAB,Polycab India Ltd.,Capital Goods,INE455K01017,1,2026-12-17,2026-12-31
+POLYMED,Poly Medicure Ltd.,Healthcare,INE205C01021,1,2026-12-17,2026-12-31
+POONAWALLA,Poonawalla Fincorp Ltd.,Financial Services,INE511C01022,1,2026-12-17,2026-12-31
+POWERGRID,Power Grid Corporation of India Ltd.,Power,INE752E01010,1,2026-12-17,2026-12-31
+POWERINDIA,Hitachi Energy India Ltd.,Capital Goods,INE07Y701011,1,2026-12-17,2026-12-31
+PPLPHARMA,Piramal Pharma Ltd.,Healthcare,INE0DK501011,1,2026-12-17,2026-12-31
+PREMIERENE,Premier Energies Ltd.,Capital Goods,INE0BS701011,1,2026-12-17,2026-12-31
+PRESTIGE,Prestige Estates Projects Ltd.,Realty,INE811K01011,1,2026-12-17,2026-12-31
+PRIVISCL,Privi Speciality Chemicals Ltd.,Chemicals,INE959A01019,1,2026-12-17,2026-12-31
+PTCIL,PTC Industries Ltd.,Capital Goods,INE596F01018,1,2026-12-17,2026-12-31
+PVRINOX,PVR INOX Ltd.,Media Entertainment & Publication,INE191H01014,1,2026-12-17,2026-12-31
+PWL,Physicswallah Ltd.,Consumer Services,INE0LP301011,1,2026-12-17,2026-12-31
+RADICO,Radico Khaitan Ltd,Fast Moving Consumer Goods,INE944F01028,1,2026-12-17,2026-12-31
+RAILTEL,Railtel Corporation Of India Ltd.,Telecommunication,INE0DD101019,1,2026-12-17,2026-12-31
+RAINBOW,Rainbow Childrens Medicare Ltd.,Healthcare,INE961O01016,1,2026-12-17,2026-12-31
+RAMCOCEM,The Ramco Cements Ltd.,Construction Materials,INE331A01037,1,2026-12-17,2026-12-31
+RBLBANK,RBL Bank Ltd.,Financial Services,INE976G01028,1,2026-12-17,2026-12-31
+RECLTD,REC Ltd.,Financial Services,INE020B01018,1,2026-12-17,2026-12-31
+REDINGTON,Redington Ltd.,Services,INE891D01026,1,2026-12-17,2026-12-31
+RELIANCE,Reliance Industries Ltd.,Oil Gas & Consumable Fuels,INE002A01018,1,2026-12-17,2026-12-31
+RHIM,RHI MAGNESITA INDIA LTD.,Capital Goods,INE743M01012,1,2026-12-17,2026-12-31
+RITES,RITES Ltd.,Construction,INE320J01015,1,2026-12-17,2026-12-31
+RKFORGE,Ramkrishna Forgings Ltd.,Automobile and Auto Components,INE399G01023,1,2026-12-17,2026-12-31
+RPOWER,Reliance Power Ltd.,Power,INE614G01033,1,2026-12-17,2026-12-31
+RRKABEL,R R Kabel Ltd.,Capital Goods,INE777K01022,1,2026-12-17,2026-12-31
+RUBICON,Rubicon Research Ltd.,Healthcare,INE506V01022,1,2026-12-17,2026-12-31
+RVNL,Rail Vikas Nigam Ltd.,Construction,INE415G01027,1,2026-12-17,2026-12-31
+SAGILITY,Sagility Ltd.,Information Technology,INE0W2G01015,1,2026-12-17,2026-12-31
+SAIL,Steel Authority of India Ltd.,Metals & Mining,INE114A01011,1,2026-12-17,2026-12-31
+SAILIFE,Sai Life Sciences Ltd.,Healthcare,INE570L01029,1,2026-12-17,2026-12-31
+SAMMAANCAP,Sammaan Capital Ltd.,Financial Services,INE148I01020,1,2026-12-17,2026-12-31
+SANSERA,Sansera Engineering Ltd.,Automobile and Auto Components,INE953O01021,1,2026-12-17,2026-12-31
+SARDAEN,Sarda Energy and Minerals Ltd.,Metals & Mining,INE385C01021,1,2026-12-17,2026-12-31
+SBICARD,SBI Cards and Payment Services Ltd.,Financial Services,INE018E01016,1,2026-12-17,2026-12-31
+SBILIFE,SBI Life Insurance Company Ltd.,Financial Services,INE123W01016,1,2026-12-17,2026-12-31
+SBIN,State Bank of India,Financial Services,INE062A01020,1,2026-12-17,2026-12-31
+SCHAEFFLER,Schaeffler India Ltd.,Automobile and Auto Components,INE513A01022,1,2026-12-17,2026-12-31
+SCHNEIDER,Schneider Electric Infrastructure Ltd.,Capital Goods,INE839M01018,1,2026-12-17,2026-12-31
+SCI,Shipping Corporation of India Ltd.,Services,INE109A01011,1,2026-12-17,2026-12-31
+SHREECEM,Shree Cement Ltd.,Construction Materials,INE070A01015,1,2026-12-17,2026-12-31
+SHRIPISTON,SPR Auto Technologies Ltd.,Automobile and Auto Components,INE526E01018,1,2026-12-17,2026-12-31
+SHRIRAMFIN,Shriram Finance Ltd.,Financial Services,INE721A01047,1,2026-12-17,2026-12-31
+SHYAMMETL,Shyam Metalics and Energy Ltd.,Capital Goods,INE810G01011,1,2026-12-17,2026-12-31
+SIEMENS,Siemens Ltd.,Capital Goods,INE003A01024,1,2026-12-17,2026-12-31
+SIGNATURE,Signatureglobal (India) Ltd.,Realty,INE903U01023,1,2026-12-17,2026-12-31
+SJVN,SJVN Ltd.,Power,INE002L01015,1,2026-12-17,2026-12-31
+SOBHA,Sobha Ltd.,Realty,INE671H01015,1,2026-12-17,2026-12-31
+SOLARINDS,Solar Industries India Ltd.,Chemicals,INE343H01029,1,2026-12-17,2026-12-31
+SONACOMS,Sona BLW Precision Forgings Ltd.,Automobile and Auto Components,INE073K01018,1,2026-12-17,2026-12-31
+SRF,SRF Ltd.,Chemicals,INE647A01010,1,2026-12-17,2026-12-31
+STARHEALTH,Star Health and Allied Insurance Company Ltd.,Financial Services,INE575P01011,1,2026-12-17,2026-12-31
+STLTECH,Sterlite Technologies Ltd.,Telecommunication,INE089C01029,1,2026-12-17,2026-12-31
+SUMICHEM,Sumitomo Chemical India Ltd.,Chemicals,INE258G01013,1,2026-12-17,2026-12-31
+SUNDARMFIN,Sundaram Finance Ltd.,Financial Services,INE660A01013,1,2026-12-17,2026-12-31
+SUNPHARMA,Sun Pharmaceutical Industries Ltd.,Healthcare,INE044A01036,1,2026-12-17,2026-12-31
+SUNTV,Sun TV Network Ltd.,Media Entertainment & Publication,INE424H01027,1,2026-12-17,2026-12-31
+SUPREMEIND,Supreme Industries Ltd.,Capital Goods,INE195A01028,1,2026-12-17,2026-12-31
+SUZLON,Suzlon Energy Ltd.,Capital Goods,INE040H01021,1,2026-12-17,2026-12-31
+SWANCORP,Swan Corp Ltd.,Chemicals,INE665A01038,1,2026-12-17,2026-12-31
+SWIGGY,Swiggy Ltd.,Consumer Services,INE00H001014,1,2026-12-17,2026-12-31
+SYNGENE,Syngene International Ltd.,Healthcare,INE398R01022,1,2026-12-17,2026-12-31
+SYRMA,Syrma SGS Technology Ltd.,Capital Goods,INE0DYJ01015,1,2026-12-17,2026-12-31
+TARIL,Transformers And Rectifiers (India) Ltd.,Capital Goods,INE763I01026,1,2026-12-17,2026-12-31
+TATACAP,Tata Capital Ltd.,Financial Services,INE976I01016,1,2026-12-17,2026-12-31
+TATACHEM,Tata Chemicals Ltd.,Chemicals,INE092A01019,1,2026-12-17,2026-12-31
+TATACOMM,Tata Communications Ltd.,Telecommunication,INE151A01013,1,2026-12-17,2026-12-31
+TATACONSUM,Tata Consumer Products Ltd.,Fast Moving Consumer Goods,INE192A01025,1,2026-12-17,2026-12-31
+TATAELXSI,Tata Elxsi Ltd.,Information Technology,INE670A01012,1,2026-12-17,2026-12-31
+TATAINVEST,Tata Investment Corporation Ltd.,Financial Services,INE672A01026,1,2026-12-17,2026-12-31
+TATAPOWER,Tata Power Co. Ltd.,Power,INE245A01021,1,2026-12-17,2026-12-31
+TATASTEEL,Tata Steel Ltd.,Metals & Mining,INE081A01020,1,2026-12-17,2026-12-31
+TATATECH,Tata Technologies Ltd.,Information Technology,INE142M01025,1,2026-12-17,2026-12-31
+TBOTEK,TBO Tek Ltd.,Consumer Services,INE673O01025,1,2026-12-17,2026-12-31
+TCS,Tata Consultancy Services Ltd.,Information Technology,INE467B01029,1,2026-12-17,2026-12-31
+TDPOWERSYS,TD Power Systems Ltd.,Capital Goods,INE419M01035,1,2026-12-17,2026-12-31
+TECHM,Tech Mahindra Ltd.,Information Technology,INE669C01036,1,2026-12-17,2026-12-31
+TECHNOE,Techno Electric & Engineering Company Ltd.,Construction,INE285K01026,1,2026-12-17,2026-12-31
+TEGA,Tega Industries Ltd.,Capital Goods,INE011K01018,1,2026-12-17,2026-12-31
+TEJASNET,Tejas Networks Ltd.,Telecommunication,INE010J01012,1,2026-12-17,2026-12-31
+TENNIND,Tenneco Clean Air India Ltd.,Automobile and Auto Components,INE19RI01016,1,2026-12-17,2026-12-31
+THANGAMAYL,Thangamayil Jewellery Ltd.,Consumer Durables,INE085J01014,1,2026-12-17,2026-12-31
+THERMAX,Thermax Ltd.,Capital Goods,INE152A01029,1,2026-12-17,2026-12-31
+TIINDIA,Tube Investments of India Ltd.,Automobile and Auto Components,INE974X01010,1,2026-12-17,2026-12-31
+TIMKEN,Timken India Ltd.,Capital Goods,INE325A01013,1,2026-12-17,2026-12-31
+TITAGARH,Titagarh Rail Systems Ltd.,Capital Goods,INE615H01020,1,2026-12-17,2026-12-31
+TITAN,Titan Company Ltd.,Consumer Durables,INE280A01028,1,2026-12-17,2026-12-31
+TMCV,Tata Motors Ltd.,Capital Goods,INE1TAE01010,1,2026-12-17,2026-12-31
+TMPV,Tata Motors Passenger Vehicles Ltd.,Automobile and Auto Components,INE155A01022,1,2026-12-17,2026-12-31
+TORNTPHARM,Torrent Pharmaceuticals Ltd.,Healthcare,INE685A01028,1,2026-12-17,2026-12-31
+TORNTPOWER,Torrent Power Ltd.,Power,INE813H01021,1,2026-12-17,2026-12-31
+TRENT,Trent Ltd.,Consumer Services,INE849A01020,1,2026-12-17,2026-12-31
+TRIDENT,Trident Ltd.,Textiles,INE064C01022,1,2026-12-17,2026-12-31
+TRITURBINE,Triveni Turbine Ltd.,Capital Goods,INE152M01016,1,2026-12-17,2026-12-31
+TTML,Tata Teleservices (Maharashtra) Ltd.,Telecommunication,INE517B01013,1,2026-12-17,2026-12-31
+TVSMOTOR,TVS Motor Company Ltd.,Automobile and Auto Components,INE494B01023,1,2026-12-17,2026-12-31
+UBL,United Breweries Ltd.,Fast Moving Consumer Goods,INE686F01025,1,2026-12-17,2026-12-31
+UCOBANK,UCO Bank,Financial Services,INE691A01018,1,2026-12-17,2026-12-31
+ULTRACEMCO,UltraTech Cement Ltd.,Construction Materials,INE481G01011,1,2026-12-17,2026-12-31
+UNIONBANK,Union Bank of India,Financial Services,INE692A01016,1,2026-12-17,2026-12-31
+UNITDSPR,United Spirits Ltd.,Fast Moving Consumer Goods,INE854D01024,1,2026-12-17,2026-12-31
+UNOMINDA,UNO Minda Ltd.,Automobile and Auto Components,INE405E01023,1,2026-12-17,2026-12-31
+UPL,UPL Ltd.,Chemicals,INE628A01036,1,2026-12-17,2026-12-31
+URBANCO,Urban Company Ltd.,Consumer Services,INE0CAZ01013,1,2026-12-17,2026-12-31
+USHAMART,Usha Martin Ltd.,Capital Goods,INE228A01035,1,2026-12-17,2026-12-31
+UTIAMC,UTI Asset Management Company Ltd.,Financial Services,INE094J01016,1,2026-12-17,2026-12-31
+VAML,Vedanta Aluminium Metal Ltd.,Metals & Mining,INE1CDF01017,1,2026-12-17,2026-12-31
+VBL,Varun Beverages Ltd.,Fast Moving Consumer Goods,INE200M01039,1,2026-12-17,2026-12-31
+VEDL,Vedanta Ltd.,Metals & Mining,INE205A01025,1,2026-12-17,2026-12-31
+VEDPOWER,Vedanta Power Ltd.,Power,INE694L01019,1,2026-12-17,2026-12-31
+VIJAYA,Vijaya Diagnostic Centre Ltd.,Healthcare,INE043W01024,1,2026-12-17,2026-12-31
+VISL,Vedanta Iron and Steel Ltd.,Metals & Mining,INE1CLE01013,1,2026-12-17,2026-12-31
+VMM,Vishal Mega Mart Ltd.,Consumer Services,INE01EA01019,1,2026-12-17,2026-12-31
+VOGL,Vedanta Oil and Gas Ltd.,Oil Gas & Consumable Fuels,INE704J01044,1,2026-12-17,2026-12-31
+VOLTAS,Voltas Ltd.,Consumer Durables,INE226A01021,1,2026-12-17,2026-12-31
+VTL,Vardhman Textiles Ltd.,Textiles,INE825A01020,1,2026-12-17,2026-12-31
+WAAREEENER,Waaree Energies Ltd.,Capital Goods,INE377N01017,1,2026-12-17,2026-12-31
+WELCORP,Welspun Corp Ltd.,Capital Goods,INE191B01025,1,2026-12-17,2026-12-31
+WELSPUNLIV,Welspun Living Ltd.,Textiles,INE192B01031,1,2026-12-17,2026-12-31
+WHIRLPOOL,Whirlpool of India Ltd.,Consumer Durables,INE716A01013,1,2026-12-17,2026-12-31
+WIPRO,Wipro Ltd.,Information Technology,INE075A01022,1,2026-12-17,2026-12-31
+WOCKPHARMA,Wockhardt Ltd.,Healthcare,INE049B01025,1,2026-12-17,2026-12-31
+YESBANK,Yes Bank Ltd.,Financial Services,INE528G01035,1,2026-12-17,2026-12-31
+ZEEL,Zee Entertainment Enterprises Ltd.,Media Entertainment & Publication,INE256A01028,1,2026-12-17,2026-12-31
+ZENSARTECH,Zensar Technolgies Ltd.,Information Technology,INE520A01027,1,2026-12-17,2026-12-31
+ZENTEC,Zen Technologies Ltd.,Capital Goods,INE251B01027,1,2026-12-17,2026-12-31
+ZFCVINDIA,ZF Commercial Vehicle Control Systems India Ltd.,Automobile and Auto Components,INE342J01019,1,2026-12-17,2026-12-31
+ZYDUSLIFE,Zydus Lifesciences Ltd.,Healthcare,INE010B01027,1,2026-12-17,2026-12-31
+ZYDUSWELL,Zydus Wellness Ltd.,Fast Moving Consumer Goods,INE768C01028,1,2026-12-17,2026-12-31
